@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor 2027 - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9tXczr28NdDmKSRi7iCqPUN3HJH4KyfW-cCIfYW5XwcalKGrO_sBLFluQXZ59tMK9St2d2U5XD9xh-qzrewK9lYUABBZ-F3dYZX1hNpFXMs5vpOt7bXaSZKGdhwp5EyMiY3BzSQQktRYJtnEnaH7GEYN7PhTI8sFm3mTYlcsTx_tIkb32Eo7Gq4dVHTwBckMIjRDIEMZXCazjMcGiFHDRwse7hRwR1m-jBiE9iUP1kKA6yDYiVLDae3BNHQjKVYL_qdRp_tLP1qQm7cGXEP43946hJEpqTZV6Jgdt77TQ7QmL0LY9cGhtgkNfqQ01Ftnuq-XYm9KvtTBU9CtZoihNA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMU9EUTNPR00zT0RkbU5XVTVOVEF6TURBd05qWXlOakJoWXpkbE1EWTBaREE0T0RSaFpXWTFaR0V6TmpOa09ESVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><style>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=r65-sKg4CixumqzYKyq_58W862LWKRw-WF7L7sAZUK1aIzJX2STYvJZGxrxzIbcdW5YNgc1AFDC4aACIv5FFY5ElGaAz-dXW7swWex7W1m61e3qG6APK6xwQTw0C0bRDB1aRpdVxiLWN2_CUjdGyw5fHeOPRtZMf1nvbomfBuq3ZwVTUuUamHk2gHNBONe3EermeXRsAFyT4GuAYdamOrkgSRA_GoffbtZZ29VZzfrNuwAmD1_wQW_C6fOFwES5j3ylspTthvwxN0aqpMuunDol8_VEJhnmBAEBtjr17_3HMzAEZYlx6RMSsZnh8yGFomPUsevuval9kI96JGNN-hQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBd01qbGxNbUU1TXpKa05qY3paV05qTURBd05qWXlOakkyT1RrMU5HRXpZakE0T0RSaFpUYzNOMk15WXpnd05EWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><style>
     :root {
       --primary: #1e3a8a;
       --primary-light: #2563eb;
@@ -60,6 +60,51 @@
     .btn-sm { padding: 7px 11px; font-size: 0.8rem; min-height: 34px; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-danger:hover { background: #fecaca; }
+    .btn-warn { background: #f59e0b; color: white; }
+    .btn-warn:hover { background: #d97706; }
+
+    /* Modal Aviso Cliente */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-box h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.08rem; }
+    .modal-box p { margin: 0 0 12px; font-size: 0.83rem; color: var(--muted); }
+    .modal-box textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
 
     .container { max-width: 1440px; margin: 0 auto; padding: 14px 16px; }
 
@@ -1515,6 +1560,65 @@
     document.getElementById('factCancelBtn').style.display = 'none';
   }
 
+  function abrirAvisoCliente(factId) {
+    const f = state.facturas.find(x => x.id === factId);
+    if (!f) return;
+
+    const facturaNo = f.numero || '-';
+    const exportador = f.exportador || '-';
+    const montoFact = fmtMoney(f.monto);
+    const fechaEmbarque = f.fechaEmbarque || f.etd || '-';
+    const credito = (f.credito !== undefined && f.credito !== '') ? `${f.credito} días` : '-';
+    const vencimiento = f.fechaVencimiento || '-';
+
+    const asunto = `Aviso de próximo vencimiento - Factura No. ${facturaNo} (${exportador})`;
+    const mensaje = [
+      `Estimado cliente (${f.cliente || ''}),`,
+      ``,
+      `Le recordamos amablemente que la siguiente factura se encuentra próxima a vencer:`,
+      ``,
+      `• Factura No.: ${facturaNo}`,
+      `• Exportador: ${exportador}`,
+      `• Monto Fact.: ${montoFact}`,
+      `• Fecha Embarque: ${fechaEmbarque}`,
+      `• Crédito: ${credito}`,
+      `• Vencimiento: ${vencimiento}`,
+      ``,
+      `Agradecemos de antemano su gestión para el pago oportuno.`,
+      ``,
+      `Saludos cordiales,`,
+      `AUTOFLEX S.A.`
+    ].join('\n');
+
+    document.getElementById('avisoModalTitle').textContent = `Avisar a Cliente — ${f.cliente || ''} (Factura ${facturaNo})`;
+    document.getElementById('avisoEmailSubject').value = asunto;
+    document.getElementById('avisoEmailBody').value = mensaje;
+
+    const mailtoHref = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje)}`;
+    document.getElementById('btnAbrirMailto').setAttribute('href', mailtoHref);
+
+    const btnCopy = document.getElementById('btnCopiarAviso');
+    btnCopy.textContent = '📋 Copiar Texto';
+    document.getElementById('avisoClienteModal').classList.add('open');
+  }
+
+  function copiarTextoAviso() {
+    const bodyEl = document.getElementById('avisoEmailBody');
+    bodyEl.select();
+    bodyEl.setSelectionRange(0, 99999);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(bodyEl.value);
+    } else {
+      document.execCommand('copy');
+    }
+    const btnCopy = document.getElementById('btnCopiarAviso');
+    btnCopy.textContent = '✓ ¡Copiado!';
+  }
+
+  function cerrarModalAviso() {
+    document.getElementById('avisoClienteModal').classList.remove('open');
+  }
+
   function editFactura(id) {
     const f = state.facturas.find(x => x.id === id);
     if (!f) return;
@@ -1743,6 +1847,7 @@
         <td><strong>${f.fechaCobroCom || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
+          ${vencInfo.status === 'POR_VENCER' ? `<button class="btn btn-warn btn-sm" onclick="abrirAvisoCliente('${f.id}')">✉️ Avisar a Cliente</button>` : ''}
           <button class="btn btn-primary btn-sm" onclick="editFactura('${f.id}')">Editar</button>
           <button class="btn btn-danger btn-sm" onclick="deleteFactura('${f.id}')">X</button>
         </td>
@@ -3010,5 +3115,26 @@
     }
   }, 45000);
 </script>
+<!-- MODAL AVISAR A CLIENTE -->
+<div id="avisoClienteModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalAviso()">
+  <div class="modal-box">
+    <h3 id="avisoModalTitle">Aviso de Vencimiento de Factura</h3>
+    <p id="avisoModalSub">Texto listo para copiar o enviar por email al cliente:</p>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>Asunto del Correo</label>
+      <input type="text" id="avisoEmailSubject" readonly style="background:#f8fafc; font-weight:600;">
+    </div>
+    <div class="form-group">
+      <label>Mensaje para el Cliente</label>
+      <textarea id="avisoEmailBody"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger btn-sm" onclick="cerrarModalAviso()">Cerrar</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnCopiarAviso" onclick="copiarTextoAviso()">📋 Copiar Texto</button>
+      <a id="btnAbrirMailto" href="#" class="btn btn-success btn-sm" style="text-decoration:none;">✉️ Abrir en Correo</a>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
