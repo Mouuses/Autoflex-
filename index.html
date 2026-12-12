@@ -656,8 +656,10 @@
   </div>
   <div class="header-actions">
     <button class="btn btn-success" id="btnSyncNow" onclick="syncFromCloud(true)">↻ Sincronizar Nube</button>
+    <button class="btn btn-outline" title="Copia el enlace del gestor incluyendo la conexión a tu nube para compartirlo con compañeros u otros dispositivos" onclick="copiarLinkConNube()">🔗 Copiar Link Compartible</button>
     <button class="btn btn-outline" title="Forzar subida de los datos actuales hacia Google Sheets" onclick="forzarSubidaNube()">☁↑ Subir a Nube</button>
     <button class="btn btn-outline" onclick="configurarUrlNube()">⚙️ URL Nube</button>
+    <button class="btn btn-outline" title="Restaurar confirmaciones base si la nube se vació por error" onclick="restaurarConfirmacionesBase()">♻️ Restaurar Conf.</button>
     <button class="btn btn-outline" title="Desconectar URL de prueba y pasar a Modo Local" onclick="quitarUrlNube()">🔌 Quitar URL</button>
     <button class="btn btn-outline" onclick="exportExcel('confirmaciones')">📊 Excel Confirmaciones</button>
     <button class="btn btn-outline" onclick="exportExcel('facturas')">📊 Excel Facturas</button>
@@ -1465,10 +1467,36 @@
   // =========================================================================
   const DEFAULT_APPS_SCRIPT_URL = "";
 
-  let state = JSON.parse(localStorage.getItem('autoflex_2027_nube_v6')) || {
-    confirmaciones: INITIAL_CONFIRMACIONES,
-    facturas: INITIAL_FACTURAS,
-    catalogo: DEFAULT_CATALOG
+  // Detectar si el enlace compartido trae la URL de la nube en ?cloud=... o #cloud=...
+  (function captureCloudUrlFromLink() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      let sharedUrl = params.get('cloud');
+      if (!sharedUrl && window.location.hash && window.location.hash.includes('cloud=')) {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        sharedUrl = hashParams.get('cloud');
+      }
+      if (sharedUrl && sharedUrl.trim().startsWith('http')) {
+        localStorage.setItem('autoflex_cloud_url', sharedUrl.trim());
+      }
+    } catch (e) {}
+  })();
+
+  let rawSavedState = null;
+  try {
+    rawSavedState = JSON.parse(localStorage.getItem('autoflex_2027_nube_v6'));
+  } catch (e) {}
+
+  let state = {
+    confirmaciones: (rawSavedState && Array.isArray(rawSavedState.confirmaciones) && rawSavedState.confirmaciones.length > 0)
+      ? rawSavedState.confirmaciones
+      : INITIAL_CONFIRMACIONES,
+    facturas: (rawSavedState && Array.isArray(rawSavedState.facturas) && rawSavedState.facturas.length > 0)
+      ? rawSavedState.facturas
+      : INITIAL_FACTURAS,
+    catalogo: (rawSavedState && Array.isArray(rawSavedState.catalogo) && rawSavedState.catalogo.length > 0)
+      ? rawSavedState.catalogo
+      : DEFAULT_CATALOG
   };
 
   let isSyncing = false;
@@ -1483,6 +1511,34 @@
       el.textContent = text;
       el.style.color = color || '#ffffff';
     }
+  }
+
+  function copiarLinkConNube() {
+    const url = getCloudUrl();
+    if (!url) {
+      alert('Primero configura tu URL de Google Apps Script en "⚙️ URL Nube".');
+      return;
+    }
+    const baseHref = window.location.href.split('#')[0].split('?')[0];
+    const shareableLink = `${baseHref}#cloud=${encodeURIComponent(url)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareableLink).then(() => {
+        alert('¡Enlace compartible copiado!\n\nCualquier compañero u otro dispositivo que abra este enlace quedará conectado automáticamente a tu Google Sheets y Google Drive.');
+      }).catch(() => {
+        prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
+      });
+    } else {
+      prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
+    }
+  }
+
+  function restaurarConfirmacionesBase() {
+    if (!confirm(`¿Restaurar las ${INITIAL_CONFIRMACIONES.length} confirmaciones base y combinarlas con cualquier confirmación nueva que tengas?`)) return;
+    const existingIds = new Set(state.confirmaciones.map(c => c.id));
+    const missing = INITIAL_CONFIRMACIONES.filter(c => !existingIds.has(c.id));
+    state.confirmaciones = [...state.confirmaciones, ...missing];
+    saveState();
+    alert(`¡Listo! Ahora tienes ${state.confirmaciones.length} confirmaciones registradas y sincronizadas con la nube.`);
   }
 
   function quitarUrlNube() {
@@ -1535,14 +1591,25 @@
       }
 
       if (data && Array.isArray(data.confirmaciones) && Array.isArray(data.facturas)) {
+        // Protección anti-pérdida: si la nube devuelve 0 confirmaciones por un guardado incompleto previo, conservar las locales/iniciales y reparar la nube
+        const cloudConfs = data.confirmaciones;
+        const cloudFacts = data.facturas;
+        const needRepairCloud = (cloudConfs.length === 0 && state.confirmaciones.length > 0);
+
         state = {
-          confirmaciones: data.confirmaciones,
-          facturas: data.facturas,
+          confirmaciones: cloudConfs.length > 0 ? cloudConfs : state.confirmaciones,
+          facturas: cloudFacts.length > 0 ? cloudFacts : state.facturas,
           catalogo: Array.isArray(data.catalogo) && data.catalogo.length > 0 ? data.catalogo : state.catalogo
         };
         localStorage.setItem('autoflex_2027_nube_v6', JSON.stringify(state));
         renderFactDocSlots();
-  refreshAll();
+        refreshAll();
+
+        if (needRepairCloud) {
+          isSyncing = false;
+          await pushToCloud();
+        }
+
         const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSyncStatus('Conectado a Google Sheets • Última lectura: ' + hora, '#86efac');
         if (showAlert) alert('Datos sincronizados correctamente desde Google Sheets.');
@@ -2302,7 +2369,11 @@
 
   async function uploadFileToGoogleDrive(fileObj, folderCategory, subFolderLabel) {
     const url = getCloudUrl();
-    if (!url || !fileObj || !fileObj.buffer) return '';
+    if (!url) {
+      alert('⚠️ No hay URL Nube configurada en este dispositivo.\nEl archivo quedó guardado solo localmente. Configura "⚙️ URL Nube" o abre el gestor con el "🔗 Copiar Link Compartible".');
+      return '';
+    }
+    if (!fileObj || !fileObj.buffer) return '';
     try {
       setSyncStatus(`Subiendo "${fileObj.fileName}" a Google Drive...`, '#fde047');
       const base64Data = arrayBufferToBase64(fileObj.buffer);
@@ -2321,10 +2392,15 @@
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const res = await resp.json();
       if (res && res.status === 'ok' && res.fileUrl) {
+        setSyncStatus(`✓ Archivo "${fileObj.fileName}" guardado en Google Drive`, '#86efac');
         return res.fileUrl;
+      } else {
+        throw new Error(res && res.message ? res.message : 'El Apps Script aún no tiene activada la función uploadFile');
       }
     } catch (err) {
       console.error('Error subiendo archivo a Google Drive:', err);
+      setSyncStatus('Error subiendo archivo a Google Drive', '#fca5a5');
+      alert(`⚠️ No se pudo subir "${fileObj.fileName}" a Google Drive.\n\nAsegúrate de haber actualizado el código de Google Apps Script y publicado una "Nueva versión" (Implementar -> Administrar implementaciones -> Editar -> Nueva versión).\n\nDetalle: ${err.message}`);
     }
     return '';
   }
