@@ -1585,13 +1585,12 @@
         // La hoja de Google Sheets aún está vacía: subimos los datos iniciales automáticamente
         setSyncStatus('Inicializando Google Sheets con los datos actuales...', '#fde047');
         isSyncing = false;
-        await pushToCloud();
+        await pushToCloud(showAlert);
         if (showAlert) alert('Google Sheets estaba vacío y se cargaron todos tus registros iniciales automáticamente.');
         return;
       }
 
       if (data && Array.isArray(data.confirmaciones) && Array.isArray(data.facturas)) {
-        // Protección anti-pérdida: si la nube devuelve 0 confirmaciones por un guardado incompleto previo, conservar las locales/iniciales y reparar la nube
         const cloudConfs = data.confirmaciones;
         const cloudFacts = data.facturas;
         const needRepairCloud = (cloudConfs.length === 0 && state.confirmaciones.length > 0);
@@ -1607,19 +1606,19 @@
 
         if (needRepairCloud) {
           isSyncing = false;
-          await pushToCloud();
+          await pushToCloud(showAlert);
         }
 
         const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSyncStatus('Conectado a Google Sheets • Última lectura: ' + hora, '#86efac');
-        if (showAlert) alert('Datos sincronizados correctamente desde Google Sheets.');
+        if (showAlert) alert(`Datos sincronizados correctamente desde Google Sheets (${state.confirmaciones.length} confirmaciones y ${state.facturas.length} facturas).`);
       } else {
         throw new Error('Formato de respuesta inválido');
       }
     } catch (err) {
       console.error('Error sincronizando desde nube:', err);
       setSyncStatus('Error al conectar con Google Sheets (revisa URL/permisos)', '#fca5a5');
-      if (showAlert) alert('No se pudo conectar con Google Sheets. Verifica que la URL termine en /exec y tenga acceso para "Cualquier usuario".');
+      if (showAlert) alert('No se pudo conectar con Google Sheets: ' + err.message);
     } finally {
       isSyncing = false;
     }
@@ -1632,20 +1631,37 @@
       return;
     }
     if (!confirm(`¿Subir los ${state.confirmaciones.length} registros de confirmaciones y ${state.facturas.length} facturas actuales a Google Sheets (sobrescribiendo la nube)?`)) return;
-    await pushToCloud();
-    alert('¡Listo! Todos los datos locales se subieron correctamente a Google Sheets.');
+    const ok = await pushToCloud(true);
+    if (ok) {
+      alert(`¡Listo! Se subieron correctamente ${state.confirmaciones.length} confirmaciones y ${state.facturas.length} facturas a Google Sheets.`);
+    }
   }
 
-  async function pushToCloud() {
+  async function pushToCloud(showErrorAlert = false) {
     const url = getCloudUrl();
-    if (!url) return;
+    if (!url) return false;
     setSyncStatus('Guardando cambios en Google Sheets...', '#fde047');
     try {
+      const fullJson = JSON.stringify({
+        confirmaciones: state.confirmaciones || [],
+        facturas: state.facturas || [],
+        catalogo: state.catalogo || [],
+        updatedAt: new Date().toISOString()
+      });
+
+      // Dividir en bloques de 40,000 caracteres para superar el límite de 50,000 caracteres por celda de Google Sheets
+      const CHUNK_SIZE = 40000;
+      const chunks = [];
+      for (let i = 0; i < fullJson.length; i += CHUNK_SIZE) {
+        chunks.push(fullJson.slice(i, i + CHUNK_SIZE));
+      }
+
       const resp = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'saveAll',
+          chunks: chunks,
           state: state,
           updatedAt: new Date().toISOString()
         })
@@ -1655,12 +1671,17 @@
       if (res && res.status === 'ok') {
         const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSyncStatus('Guardado en Google Sheets • ' + hora, '#86efac');
+        return true;
       } else {
-        throw new Error(res.message || 'Error al guardar en Sheets');
+        throw new Error(res && res.message ? res.message : 'Error al guardar en Sheets');
       }
     } catch (err) {
       console.error('Error guardando en nube:', err);
       setSyncStatus('Guardado local (Error al subir a Google Sheets)', '#fca5a5');
+      if (showErrorAlert) {
+        alert('❌ Error al subir a Google Sheets:\n' + err.message + '\n\nAsegúrate de haber actualizado el código de Google Apps Script y publicado una "Nueva versión".');
+      }
+      return false;
     }
   }
 
