@@ -1927,7 +1927,7 @@
         chip.innerHTML = `
           <span title="${doc.fileName}">📄 ${doc.fileName}</span>
           <div style="display:flex; align-items:center; gap:2px;">
-            <button type="button" style="color:#16a34a;" title="Descargar" onclick="downloadStagedOrStoredDoc('${doc.fileId}', '${doc.fileName.replace(/'/g, '')}')">⬇</button>
+            <button type="button" style="color:#16a34a;" title="Descargar" onclick="downloadStagedOrStoredDoc('${doc.fileId}', '${doc.fileName.replace(/'/g, '')}', '${(doc.fileUrl || '').replace(/'/g, '')}')">⬇</button>
             <button type="button" title="Quitar archivo" onclick="removeFactDocFromStaging('${doc.fileId}')">✕</button>
           </div>
         `;
@@ -2200,7 +2200,7 @@
     renderFactDocSlots();
   }
 
-  async function downloadStagedOrStoredDoc(fileId, fileName) {
+  async function downloadStagedOrStoredDoc(fileId, fileName, cloudUrl) {
     const inStage = stagedFactDocs.find(d => d.fileId === fileId && d.buffer);
     if (inStage) {
       const blob = new Blob([inStage.buffer], { type: inStage.mimeType || 'application/octet-stream' });
@@ -2214,7 +2214,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       return;
     }
-    await downloadAttachedFile(fileId, fileName);
+    await downloadAttachedFile(fileId, fileName, cloudUrl);
   }
 
   function toggleDocMenu(menuId) {
@@ -2290,6 +2290,45 @@
     });
   }
 
+  function arrayBufferToBase64(buffer) {
+    let binary = '';
+    const bytes = new Uint8Array(buffer);
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  async function uploadFileToGoogleDrive(fileObj, folderCategory, subFolderLabel) {
+    const url = getCloudUrl();
+    if (!url || !fileObj || !fileObj.buffer) return '';
+    try {
+      setSyncStatus(`Subiendo "${fileObj.fileName}" a Google Drive...`, '#fde047');
+      const base64Data = arrayBufferToBase64(fileObj.buffer);
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'uploadFile',
+          fileName: fileObj.fileName,
+          mimeType: fileObj.mimeType || 'application/octet-stream',
+          base64Data: base64Data,
+          category: folderCategory || 'Documentos',
+          subFolder: subFolderLabel || ''
+        })
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const res = await resp.json();
+      if (res && res.status === 'ok' && res.fileUrl) {
+        return res.fileUrl;
+      }
+    } catch (err) {
+      console.error('Error subiendo archivo a Google Drive:', err);
+    }
+    return '';
+  }
+
   async function saveAttachedFileToDB(recordId, fileObj) {
     if (!recordId || !fileObj || !fileObj.buffer) return;
     try {
@@ -2311,7 +2350,13 @@
     }
   }
 
-  async function downloadAttachedFile(recordId, fallbackName) {
+  async function downloadAttachedFile(recordId, fallbackName, cloudFileUrl) {
+    // 1. Si el documento ya tiene enlace en Google Drive, abrirlo directamente para cualquier usuario/dispositivo
+    if (cloudFileUrl && String(cloudFileUrl).startsWith('http')) {
+      window.open(cloudFileUrl, '_blank', 'noopener');
+      return;
+    }
+    // 2. Fallback: buscar en la memoria local del navegador (IndexedDB)
     try {
       const db = await openFilesDB();
       const entry = await new Promise((resolve, reject) => {
@@ -2321,7 +2366,7 @@
         req.onerror = () => reject(req.error);
       });
       if (!entry || !entry.buffer) {
-        alert('El archivo adjunto no se encuentra en este navegador (los archivos subidos se guardan localmente en el navegador donde fueron cargados).');
+        alert('Este archivo se subió antes de activar el guardado en Google Drive o no está en este navegador. Edita el registro y vuelve a subirlo para guardarlo en Google Drive.');
         return;
       }
       const blob = new Blob([entry.buffer], { type: entry.mimeType || 'application/octet-stream' });
@@ -2335,7 +2380,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (err) {
       console.error('Error descargando archivo:', err);
-      alert('No se pudo descargar el archivo adjunto.');
+      alert('No se pudo abrir ni descargar el archivo adjunto.');
     }
   }
 
@@ -3211,6 +3256,8 @@
         });
         if (stagedFile.conf) {
           await saveAttachedFileToDB(newId, stagedFile.conf);
+          const uUrl = await uploadFileToGoogleDrive(stagedFile.conf, 'Confirmaciones', `${p.orden || ''} - ${(p.cliente || '').toUpperCase()}`);
+          if (uUrl) state.confirmaciones[0].fileUrl = uUrl;
         }
       }
       resetConfForm();
@@ -3258,6 +3305,8 @@
         });
         if (stagedFile.fact) {
           await saveAttachedFileToDB(newId, stagedFile.fact);
+          const uUrl = await uploadFileToGoogleDrive(stagedFile.fact, 'Facturas', `${p.numero || ''} - ${(p.cliente || '').toUpperCase()}`);
+          if (uUrl) state.facturas[0].fileUrl = uUrl;
         }
       }
       resetFactForm();
@@ -3274,7 +3323,7 @@
     document.getElementById('confComUsd').value = formatNumberDisplay(monto * (pct / 100));
   }
 
-  function saveConfirmacion(e) {
+  async function saveConfirmacion(e) {
     e.preventDefault();
     const editId = document.getElementById('confEditId').value;
     const monto = parseMoney(document.getElementById('confMonto').value);
@@ -3283,15 +3332,24 @@
 
     const existingConf = editId ? state.confirmaciones.find(c => c.id === editId) : null;
     const recordId = editId || 'CONF-' + Date.now();
+    const ordenVal = document.getElementById('confOrden').value.trim();
+    const clienteVal = document.getElementById('confCliente').value.trim().toUpperCase();
     const hasAttached = Boolean(stagedFile.conf) || Boolean(existingConf && existingConf.hasFile);
     const attachedName = stagedFile.conf ? stagedFile.conf.fileName : (existingConf ? (existingConf.fileName || '') : '');
+    let cloudFileUrl = existingConf ? (existingConf.fileUrl || '') : '';
+
+    if (stagedFile.conf) {
+      await saveAttachedFileToDB(recordId, stagedFile.conf);
+      const uploadedUrl = await uploadFileToGoogleDrive(stagedFile.conf, 'Confirmaciones', `${ordenVal} - ${clienteVal}`);
+      if (uploadedUrl) cloudFileUrl = uploadedUrl;
+    }
 
     const item = {
       id: recordId,
       fecha: document.getElementById('confFecha').value,
-      orden: document.getElementById('confOrden').value.trim(),
+      orden: ordenVal,
       salesNote: document.getElementById('confSalesNote').value.trim(),
-      cliente: document.getElementById('confCliente').value.trim().toUpperCase(),
+      cliente: clienteVal,
       codigoAU: codigoAU,
       marca: document.getElementById('confMarca').value.trim().toUpperCase(),
       mercaderia: document.getElementById('confMercaderia').value.trim().toUpperCase(),
@@ -3304,14 +3362,11 @@
       etd: document.getElementById('confETD').value,
       obs: document.getElementById('confObs').value.trim(),
       hasFile: hasAttached,
-      fileName: attachedName
+      fileName: attachedName,
+      fileUrl: cloudFileUrl
     };
 
     ensureCatalogEntry(item.codigoAU, item.marca, item.mercaderia, item.exportador);
-
-    if (stagedFile.conf) {
-      saveAttachedFileToDB(recordId, stagedFile.conf);
-    }
 
     if (editId) {
       const idx = state.confirmaciones.findIndex(c => c.id === editId);
@@ -3466,20 +3521,33 @@
     const existingFact = editId ? state.facturas.find(f => f.id === editId) : null;
     const recordId = editId || 'FACT-' + Date.now();
 
-    // Guardar en IndexedDB todos los archivos nuevos de stagedFactDocs
+    const factNumVal = document.getElementById('factNumero').value.trim();
+    const factCliVal = document.getElementById('factCliente').value.trim().toUpperCase();
+    let mainCloudUrl = existingFact ? (existingFact.fileUrl || '') : '';
+
+    // Guardar en IndexedDB y subir a Google Drive todos los archivos nuevos de stagedFactDocs
     const savedDocsMeta = [];
     for (const d of stagedFactDocs) {
+      let docUrl = d.fileUrl || '';
       if (d.buffer) {
         await saveAttachedFileToDB(d.fileId, {
           fileName: d.fileName,
           mimeType: d.mimeType,
           buffer: d.buffer
         });
+        const uploadedUrl = await uploadFileToGoogleDrive(
+          { fileName: d.fileName, mimeType: d.mimeType, buffer: d.buffer },
+          'Facturas',
+          `${factNumVal} - ${factCliVal}`
+        );
+        if (uploadedUrl) docUrl = uploadedUrl;
       }
+      if (!mainCloudUrl && docUrl) mainCloudUrl = docUrl;
       savedDocsMeta.push({
         fileId: d.fileId,
         docType: d.docType,
-        fileName: d.fileName
+        fileName: d.fileName,
+        fileUrl: docUrl
       });
     }
 
@@ -3490,6 +3558,8 @@
 
     if (stagedFile.fact && savedDocsMeta.length === 0) {
       await saveAttachedFileToDB(recordId, stagedFile.fact);
+      const uploadedUrl = await uploadFileToGoogleDrive(stagedFile.fact, 'Facturas', `${factNumVal} - ${factCliVal}`);
+      if (uploadedUrl) mainCloudUrl = uploadedUrl;
     }
 
     const item = {
@@ -3523,6 +3593,7 @@
       estadoDoc: document.getElementById('factEstadoDoc').value,
       hasFile: hasAttached,
       fileName: attachedName,
+      fileUrl: mainCloudUrl,
       docs: savedDocsMeta
     };
 
@@ -3797,8 +3868,8 @@
       if (q && !blob.includes(q)) return;
 
       const tr = document.createElement('tr');
-      const ordenCellHtml = c.hasFile
-        ? `<button type="button" class="file-link-btn" title="Clic para descargar archivo adjunto: ${c.fileName || ordenVal}" onclick="downloadAttachedFile('${c.id}', '${(c.fileName || ordenVal).replace(/'/g, '')}')">📎 ${ordenVal}</button>`
+      const ordenCellHtml = (c.hasFile || c.fileUrl)
+        ? `<button type="button" class="file-link-btn" title="Ver / Descargar documento adjunto: ${c.fileName || ordenVal}" onclick="downloadAttachedFile('${c.id}', '${(c.fileName || ordenVal).replace(/'/g, '')}', '${(c.fileUrl || '').replace(/'/g, '')}')">📎 ${ordenVal}</button>`
         : `<strong>${ordenVal}</strong>`;
 
       tr.innerHTML = `
@@ -3872,25 +3943,29 @@
         f.docs.forEach(d => docEntries.push({
           fileId: d.fileId,
           label: DOC_TYPE_LABELS[d.docType] || 'Doc.',
-          fileName: d.fileName || 'documento'
+          fileName: d.fileName || 'documento',
+          fileUrl: d.fileUrl || f.fileUrl || ''
         }));
-      } else if (f.hasFile) {
+      } else if (f.hasFile || f.fileUrl) {
         docEntries.push({
           fileId: f.id,
           label: 'Factura',
-          fileName: f.fileName || f.numero
+          fileName: f.fileName || f.numero,
+          fileUrl: f.fileUrl || ''
         });
       }
 
       if (docEntries.length === 1) {
         const d = docEntries[0];
         const safeName = d.fileName.replace(/'/g, '');
-        docsBadgesHtml = `<span class="docs-popover-wrap"><button type="button" class="docs-compact-btn" title="Descargar ${d.label}: ${safeName}" onclick="event.stopPropagation(); downloadAttachedFile('${d.fileId}', '${safeName}')">📎 ${d.label}</button></span>`;
+        const safeUrl = (d.fileUrl || '').replace(/'/g, '');
+        docsBadgesHtml = `<span class="docs-popover-wrap"><button type="button" class="docs-compact-btn" title="Abrir / Descargar ${d.label}: ${safeName}" onclick="event.stopPropagation(); downloadAttachedFile('${d.fileId}', '${safeName}', '${safeUrl}')">📎 ${d.label}</button></span>`;
       } else if (docEntries.length > 1) {
         const menuId = `docs-menu-${f.id}`;
         const itemsHtml = docEntries.map(d => {
           const safeName = d.fileName.replace(/'/g, '');
-          return `<button type="button" class="docs-popover-item" title="${safeName}" onclick="event.stopPropagation(); closeAllDocMenus(); downloadAttachedFile('${d.fileId}', '${safeName}')"><span>📄 ${d.label}</span><span style="color:#16a34a;">⬇</span></button>`;
+          const safeUrl = (d.fileUrl || '').replace(/'/g, '');
+          return `<button type="button" class="docs-popover-item" title="${safeName}" onclick="event.stopPropagation(); closeAllDocMenus(); downloadAttachedFile('${d.fileId}', '${safeName}', '${safeUrl}')"><span>📄 ${d.label}</span><span style="color:#16a34a;">⬇</span></button>`;
         }).join('');
         docsBadgesHtml = `
           <span class="docs-popover-wrap">
