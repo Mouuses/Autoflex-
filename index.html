@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pheHlzbPhqM2ZjrR5f3QL_JSz9eEMHEsDbXozPtXIYlzu1sR4DWj4JwP4NCC5-M6RdWh4Ai46ODSXUzn_8VHwbVhUfHu1M146-09llhF9ai84iCB1aWMfv3UPUzkMITpComOzxwKiPldgUUrQrCBLXgI2XWcbXTWIZ5Km5ielbT5hrswn8bIpFd_9gBR6lfmFGKeCzLyXLLzKWWfxKt5Lbn7qyzaYIUdLH8bMUf7V30-7D9aFwxdIwthP3-DsRz8MkHHAqLAsEr0DPF3XfgFT9gaRdNF5r1c6_mU4sBrBBDt29m9t8s_8O50BXXmNuF_SPg23jZ0rr-YEN25zQV-L5S9Av6XCE94m4vyYCarX0HWWaib0zygErx7dK2gUdbL" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbE9EQTJNemN3T0dGaFptSmxNR0ptTURBd05qWXlPV1ZsWlRabU5XSmlNVEF4TXpBM01ETmpOekl3TUdNek5XSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjEzLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pyqTQAqXbxJrzzQLIbUiPT6PuN4Tuw8IOcReOy3sa_N3WwOn_7cJJ0BNhFfqgE7IK2yfYp_cOW770u3VTV7FapNgC3GDxzRASExybHfirwGyzIGxpfBv3tvl-uDKQVWrFLSAeEQ30kpaNTLI7S0X4cPN1-FggoWVYJTl5_0da1tnwI6DAw0Ev0olvaENfXdUGfvARCBvouzBFI-CZUb_gYMtmCoh-uNdIcZEMk1mgTa0fhL4UHD6T3IfiRU4QDsdG6A96ED6e6hGvAXPood3I3SrCHBbplrEIqhlchSTqG--VsbercmTm0lJgD4whq5xAPSSRDuz1qDXJV3OF9HwfynW4npY5LOzxT9n-6K8H-x3Q6XPXXOfu575nqQ7Jihc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM05USTNPR015Tm1Kak5ESXlOV1poTURBd05qWXlPV1l5TTJJNFlUVXlNekF3WWpBMVpURTFObU13TVRJNVlqWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE1Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -6166,19 +6166,11 @@
 
     const headers = [
       'Fecha', 'N.º Orden', 'Sales Note', 'Exportador', 'Cliente', 'Vendedor',
-      'Código AU', 'Marca', 'Mercadería', 'Confirmado (USD)', '% Com.',
-      'Comisión Est. (USD)', 'Facturado (USD)', 'Saldo Pendiente (USD)',
-      'Estado', 'Forma de Pago', 'ETD', 'Observaciones'
+      'Código AU', 'Marca', 'Mercadería', 'Confirmado (USD)', 'Forma de Pago', 'ETD'
     ];
 
     const rows = lista.map(c => {
-      const fact = getFacturadoPorConf(c.id);
       const monto = Number(c.monto) || 0;
-      const saldo = Math.max(0, parseFloat((monto - fact).toFixed(2)));
-      let estado = 'PENDIENTE';
-      if (fact >= monto - 0.01 && monto > 0) estado = 'COMPLETO';
-      else if (fact > 0) estado = 'PARCIAL';
-
       return [
         c.fecha || '',
         c.orden || c.proforma || '',
@@ -6190,14 +6182,8 @@
         c.marca || '',
         c.mercaderia || '',
         monto,
-        Number(c.comPct) || 0,
-        getConfComUsd(c),
-        fact,
-        saldo,
-        estado,
         c.pago || '',
-        c.etd || '',
-        c.obs || ''
+        c.etd || ''
       ];
     });
 
@@ -6206,9 +6192,9 @@
       subtituloFiltro,
       headers,
       rows,
-      [9, 11, 12, 13],
-      [9, 11, 12, 13],
-      [10]
+      [9],
+      [9],
+      []
     );
     XLSX.utils.book_append_sheet(wb, ws, 'Confirmaciones Filtradas');
 
