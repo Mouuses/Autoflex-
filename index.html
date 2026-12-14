@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TzK9oIaml22bQa7Ykd_Ut8lye_YzLjQaxER0BP1407o-jldn6xxq5H6T15RzttHjvIHmDCD04K9ODIHvF9uWevjCuZysXPXfi-E36R-gPSnh4mnz2I-5US0otbTCpQFK3yWOZQjXAFWUUmCrYxFnozkK4L6kX-FG-hs8Hl_5uhnWqfqGyTlMjocA-5pjOlgx4iZruK3e9xwG2iYbqnP0Dnk3hHP2YIoHn9ew8355wxDNyYc5NKU8cs_durGEsvLJgQCmEJrZ_63LRyTI9VRkZHjmbTtS-VGAobuD-3T3DUbsiUyjJKCOgk6TP_ET6nApM1LhJIdPKkGzpls2NoPGH8JzLRK16R8EFnM00Pzr_vA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBME5HUTNaVEJrWkRWaE9XSTNOalUzTURBd05qWXlPVGxsTldVM05URmlPVEE0T0RRNE9HUTNZMlF3WldZeU9ERVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjIuaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=J7Hn-ffIoJfosFlxT61KUiyYd-A94C5oPQ-5abFcJY6WwTVWGOvLPR0tvqnXE2aaygNKxWU9hCSQkpgpHGjJ5TrbiRJPFKQSiKdAp1fpAKSJvjFiIFyTOCpPJ0RUoTPYP_yK_dmT1p53DoZpkAtV87mitZ8kuR4pFeQk_XA9_d07-XjDjrkPHHjOBXf8ehGJrgT3CbVLh7fY6NRb79cv3OkqzmtexvInN8cmJREzG5LU36QTlbuqQsfEd8tD3N9bcXeswQiVED5KSYAWtiVJK86_74FzWWq3miOgRnuqLUN29OqKHglorxcUKrSQoQmrUUr__mOGv3v5juWXqDuuK4fQigA2-9pEysRD37K4QvY" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeFlXUmxZekk0WTJZd1pETXhZelU0TURBd05qWXlPV0ZsTkdFNE1UUXhZekF4TXpBMllqTm1PVEF3TVRZeU5XVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjMuaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -1095,14 +1095,36 @@
             <input type="text" class="money-input" id="factSaldo" readonly style="background:#fffbeb; color:#b45309; font-weight:700;">
           </div>
 
-          <div class="form-section-title">Comisiones, Embarque y Crédito</div>
-          <div class="form-group">
-            <label>% Comisión</label>
-            <input type="text" inputmode="decimal" class="money-input" id="factComPct" value="3.00" oninput="onMoneyInput(this, calcComision)" onblur="formatPctInput(this, calcComision)">
+          <div class="form-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>Comisiones, Embarque y Crédito</span>
+            <label style="font-size:0.78rem; font-weight:700; color:var(--primary-light); text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 10px; border-radius:6px; border:1px solid #bfdbfe;">
+              <input type="checkbox" id="factMultiComToggle" onchange="toggleFactMultiCom()">
+              Dividir en varios % de comisión (Ej. LP 2% y 5%)
+            </label>
           </div>
-          <div class="form-group">
-            <label>Comisión (USD)</label>
-            <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
+          <div id="factComSingleRow" style="grid-column: 1 / -1; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+            <div class="form-group">
+              <label>% Comisión</label>
+              <input type="text" inputmode="decimal" class="money-input" id="factComPct" value="3.00" oninput="onMoneyInput(this, calcComision)" onblur="formatPctInput(this, calcComision)">
+            </div>
+            <div class="form-group">
+              <label>Comisión (USD)</label>
+              <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
+            </div>
+          </div>
+          <div id="factComMultiBox" style="display:none; grid-column: 1 / -1; background:#f8fafc; border:1px solid #93c5fd; border-radius:8px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">Desglose de Comisiones por Tramo (Base en USD)</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px; min-height:28px; font-size:0.76rem;" onclick="addFactComTierRow(0, 5)">+ Agregar %</button>
+                <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:4px 10px; min-height:28px; font-size:0.76rem;" onclick="completarRestoComTier()">Completar saldo restante</button>
+              </div>
+            </div>
+            <div id="factComTiersList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="factComMultiSummary" style="margin-top:8px; font-size:0.8rem; font-weight:700; color:#1e3a8a; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px dashed #cbd5e1; padding-top:8px;">
+              <span>Base asignada: $0.00 / Factura: $0.00</span>
+              <span style="color:var(--success);">Comisión Total: $0.00</span>
+            </div>
           </div>
           <div class="form-group">
             <label>Fecha Cobro Comisión</label>
@@ -3633,10 +3655,145 @@
     document.getElementById('factSaldo').value = formatNumberDisplay(saldo);
   }
 
+  let factComTiersState = [];
+
+  function toggleFactMultiCom(keepExisting = false) {
+    const isMulti = document.getElementById('factMultiComToggle').checked;
+    document.getElementById('factComSingleRow').style.display = isMulti ? 'none' : 'grid';
+    document.getElementById('factComMultiBox').style.display = isMulti ? 'block' : 'none';
+    if (isMulti) {
+      if (!keepExisting || factComTiersState.length === 0) {
+        const montoTotal = parseMoney(document.getElementById('factMonto').value);
+        const pctActual = parseMoney(document.getElementById('factComPct').value) || 2;
+        factComTiersState = [
+          { baseUsd: montoTotal, pct: pctActual },
+          { baseUsd: 0, pct: 5 }
+        ];
+      }
+      renderFactComTiers();
+    }
+    calcComision();
+  }
+
+  function addFactComTierRow(baseUsd = 0, pct = 5) {
+    factComTiersState.push({ baseUsd: Number(baseUsd) || 0, pct: Number(pct) || 0 });
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function removeFactComTierRow(idx) {
+    if (factComTiersState.length <= 1) return;
+    factComTiersState.splice(idx, 1);
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function completarRestoComTier() {
+    if (factComTiersState.length === 0) return;
+    const montoTotal = parseMoney(document.getElementById('factMonto').value);
+    const lastIdx = factComTiersState.length - 1;
+    let sumPrev = 0;
+    for (let i = 0; i < lastIdx; i++) {
+      sumPrev += Number(factComTiersState[i].baseUsd) || 0;
+    }
+    factComTiersState[lastIdx].baseUsd = Math.max(0, parseFloat((montoTotal - sumPrev).toFixed(2)));
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function onFactComTierInput(idx, field, el) {
+    el.value = el.value.replace(/[^0-9.,]/g, '');
+    if (!factComTiersState[idx]) return;
+    factComTiersState[idx][field] = parseMoney(el.value);
+    updateFactComTiersCalculated(idx);
+  }
+
+  function formatFactComTierBlur(idx, field, el) {
+    const val = parseMoney(el.value);
+    if (factComTiersState[idx]) factComTiersState[idx][field] = val;
+    el.value = field === 'pct' ? val.toFixed(2) : formatNumberDisplay(val);
+    updateFactComTiersCalculated(idx);
+  }
+
+  function updateFactComTiersCalculated(changedIdx) {
+    if (changedIdx !== undefined && factComTiersState[changedIdx]) {
+      const t = factComTiersState[changedIdx];
+      const subEl = document.getElementById('factComTierSub_' + changedIdx);
+      if (subEl) {
+        subEl.value = formatNumberDisplay((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100));
+      }
+    }
+    calcComision();
+  }
+
+  function renderFactComTiers() {
+    const listEl = document.getElementById('factComTiersList');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    factComTiersState.forEach((t, idx) => {
+      const subCom = (Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid; grid-template-columns: 1.4fr 0.9fr 1.1fr auto; gap:8px; align-items:end; background:#ffffff; padding:8px; border-radius:6px; border:1px solid #cbd5e1;';
+      row.innerHTML = `
+        <div class="form-group">
+          <label style="font-size:0.72rem;">Base Monto (USD) — Tramo ${idx + 1}</label>
+          <input type="text" inputmode="decimal" class="money-input" value="${t.baseUsd ? formatNumberDisplay(t.baseUsd) : ''}" placeholder="0.00"
+                 oninput="onFactComTierInput(${idx}, 'baseUsd', this)"
+                 onblur="formatFactComTierBlur(${idx}, 'baseUsd', this)">
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.72rem;">% Comisión</label>
+          <input type="text" inputmode="decimal" class="money-input" value="${(Number(t.pct) || 0).toFixed(2)}" placeholder="5.00"
+                 oninput="onFactComTierInput(${idx}, 'pct', this)"
+                 onblur="formatFactComTierBlur(${idx}, 'pct', this)">
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.72rem;">Comisión Tramo (USD)</label>
+          <input type="text" class="money-input" id="factComTierSub_${idx}" value="${formatNumberDisplay(subCom)}" readonly style="background:#f0fdf4; color:#166534; font-weight:700;">
+        </div>
+        <div>
+          <button type="button" class="btn btn-danger btn-sm" style="padding:8px 10px;" title="Quitar tramo" ${factComTiersState.length <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} onclick="removeFactComTierRow(${idx})">✕</button>
+        </div>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+
   function calcComision() {
     const monto = parseMoney(document.getElementById('factMonto').value);
-    const pct = parseMoney(document.getElementById('factComPct').value);
-    document.getElementById('factComUsd').value = formatNumberDisplay(monto * (pct / 100));
+    const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
+    if (isMulti) {
+      let sumBase = 0;
+      let sumCom = 0;
+      factComTiersState.forEach(t => {
+        const b = Number(t.baseUsd) || 0;
+        const p = Number(t.pct) || 0;
+        sumBase += b;
+        sumCom += b * (p / 100);
+      });
+      document.getElementById('factComUsd').value = formatNumberDisplay(sumCom);
+      const effPct = monto > 0 ? ((sumCom / monto) * 100) : 0;
+      document.getElementById('factComPct').value = effPct.toFixed(2);
+      const sumEl = document.getElementById('factComMultiSummary');
+      if (sumEl) {
+        const diff = parseFloat((monto - sumBase).toFixed(2));
+        let diffHtml = '';
+        if (Math.abs(diff) <= 0.02) {
+          diffHtml = '<span style="color:#16a34a;">✓ Cuadra con el total de factura</span>';
+        } else if (diff > 0) {
+          diffHtml = `<span style="color:#d97706;">Falta asignar: ${fmtMoney(diff)}</span>`;
+        } else {
+          diffHtml = `<span style="color:#dc2626;">Excede factura por: ${fmtMoney(Math.abs(diff))}</span>`;
+        }
+        sumEl.innerHTML = `
+          <span>Base asignada: <strong>${fmtMoney(sumBase)}</strong> / Factura: <strong>${fmtMoney(monto)}</strong> (${diffHtml})</span>
+          <span style="color:#166534; font-size:0.86rem;">Comisión Total: ${fmtMoney(sumCom)}</span>
+        `;
+      }
+    } else {
+      const pct = parseMoney(document.getElementById('factComPct').value);
+      document.getElementById('factComUsd').value = formatNumberDisplay(monto * (pct / 100));
+    }
   }
 
   function recalcFacturaAll() {
@@ -3739,8 +3896,22 @@
       notaCreditoJpy: factNotaCreditoJpy,
       notaCreditoTc: factNotaCreditoTc,
       notaCredito: notaCredito,
-      comPct: comPct,
-      comUsd: parseFloat((monto * (comPct / 100)).toFixed(2)),
+      comTiers: document.getElementById('factMultiComToggle').checked
+        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0 || (Number(t.pct) || 0) > 0).map(t => ({
+            baseUsd: parseFloat((Number(t.baseUsd) || 0).toFixed(2)),
+            pct: parseFloat((Number(t.pct) || 0).toFixed(2)),
+            comUsd: parseFloat(((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100)).toFixed(2))
+          }))
+        : [],
+      comPct: document.getElementById('factMultiComToggle').checked
+        ? (monto > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / monto) * 100).toFixed(2)) : 0)
+        : comPct,
+      comPctLabel: document.getElementById('factMultiComToggle').checked
+        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${Number(t.pct).toFixed(2).replace(/\.00$/, '')}%`).join(' + ')
+        : '',
+      comUsd: document.getElementById('factMultiComToggle').checked
+        ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
+        : parseFloat((monto * (comPct / 100)).toFixed(2)),
       fechaCobroCom: document.getElementById('factFechaCobroCom').value,
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
@@ -3771,6 +3942,11 @@
     document.getElementById('factForm').reset();
     document.getElementById('factEditId').value = '';
     document.getElementById('factComPct').value = '3.00';
+    factComTiersState = [];
+    if (document.getElementById('factMultiComToggle')) {
+      document.getElementById('factMultiComToggle').checked = false;
+      toggleFactMultiCom(false);
+    }
     document.getElementById('factEstadoCom').value = 'PENDIENTE';
     document.getElementById('factSaldo').value = '0.00';
     document.getElementById('factMoneda').value = 'USD';
@@ -3913,8 +4089,17 @@
     document.getElementById('factFechaPago').value = f.fechaPago || '';
     document.getElementById('factNotaCredito').value = f.notaCredito ? formatNumberDisplay(f.notaCredito) : '';
     document.getElementById('factSaldo').value = formatNumberDisplay(getFacturaSaldo(f));
-    document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
-    document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+    if (Array.isArray(f.comTiers) && f.comTiers.length > 0) {
+      factComTiersState = f.comTiers.map(t => ({ baseUsd: Number(t.baseUsd) || 0, pct: Number(t.pct) || 0 }));
+      document.getElementById('factMultiComToggle').checked = true;
+      toggleFactMultiCom(true);
+    } else {
+      factComTiersState = [];
+      document.getElementById('factMultiComToggle').checked = false;
+      toggleFactMultiCom(false);
+      document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
+      document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+    }
     document.getElementById('factFechaCobroCom').value = f.fechaCobroCom || '';
     document.getElementById('factEstadoCom').value = f.estadoCom || 'PENDIENTE';
     document.getElementById('factFechaEmbarque').value = f.fechaEmbarque || f.etd || '';
@@ -4173,7 +4358,7 @@
         <td>${f.bl || '-'} / ${f.contenedor || '-'}</td>
         <td>${f.eta || '-'}</td>
         <td><span class="badge badge-partial">${f.estadoDoc}</span></td>
-        <td class="num">${fmtMoney(f.comUsd)} (${f.comPct}%)</td>
+        <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
         <td><strong>${f.fechaCobroCom || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
@@ -4233,7 +4418,7 @@
           <td>${vencVal}</td>
           <td>${f.fechaCobroCom || '-'}</td>
           <td>${estadoBadge}</td>
-          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPct}%)</td>
+          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
           <td>${btnAccion}</td>
         </tr>
       `;
