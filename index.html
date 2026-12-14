@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=PEq_AIB4AYlcNy3SCWt4ZhAMBoI-Rt5AE1hu2a--Q2-tVGpHbvVLEC8yDxT4UP0dcOoYy6SfFJe0C1mGtI1TDWGFYj-YqlxxcLoXlVWFjlh5XpQPxCN03EsH2nrCi4-eDBjzgCY2e6KUNhv8k5CsazzzfPkliIovu70mxi52wzulyw-9nWX7UGm8Z-OIB2zQYyn6k729mlzrgING9oZnACguVwtgZZ8CpGQhLHdEQn9hw6iJoL-giy1skJwYevzqgmKR2Q7AWtw1k1wzIO_7QQ831Cp0X1w61qT4o82fU885ZbHpmyu91M2d34vtztLHDVv_8v8p5vrLauVa6acPh4am_PmvjMrIyjAMMRtwll-rRNVopP2U5HNgvCF5nxM7" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBellUSm1OV05sTjJNNFpXRTRaalk0TURBd05qWXlPV1U0TldFek5qRTNOekE0T0dVNU56UTRaVEV3T1RNMlkyTVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjExLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pheHlzbPhqM2ZjrR5f3QL_JSz9eEMHEsDbXozPtXIYlzu1sR4DWj4JwP4NCC5-M6RdWh4Ai46ODSXUzn_8VHwbVhUfHu1M146-09llhF9ai84iCB1aWMfv3UPUzkMITpComOzxwKiPldgUUrQrCBLXgI2XWcbXTWIZ5Km5ielbT5hrswn8bIpFd_9gBR6lfmFGKeCzLyXLLzKWWfxKt5Lbn7qyzaYIUdLH8bMUf7V30-7D9aFwxdIwthP3-DsRz8MkHHAqLAsEr0DPF3XfgFT9gaRdNF5r1c6_mU4sBrBBDt29m9t8s_8O50BXXmNuF_SPg23jZ0rr-YEN25zQV-L5S9Av6XCE94m4vyYCarX0HWWaib0zygErx7dK2gUdbL" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbE9EQTJNemN3T0dGaFptSmxNR0ptTURBd05qWXlPV1ZsWlRabU5XSmlNVEF4TXpBM01ETmpOekl3TUdNek5XSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjEzLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -962,6 +962,7 @@
           <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda para Vendedores</span>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span id="confFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 órdenes • Total: $0.00</span>
+            <button type="button" class="btn btn-success btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem;" onclick="exportConfirmacionesFiltradasExcel()">📊 Descargar en Excel</button>
             <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosConfirmaciones()">✕ Limpiar Filtros</button>
           </div>
         </div>
@@ -1707,6 +1708,7 @@
   const AUTH_REMEMBER_KEY = "autoflex_auth_unlocked_hash";
   const PROTECTED_TABS = ["facturas", "comisiones", "comisiones_vendedor", "facturas_exportador"];
   let pendingProtectedAction = null;
+  let forceStrictPrompt = false;
 
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -1767,15 +1769,20 @@
     }
   }
 
-  function requireProtectedAccess(callback, subtitleMsg) {
-    if (isProtectedUnlocked()) {
-      if (typeof callback === "function") callback();
-      return true;
-    }
+  function openAuthPromptModal(callback, subtitleMsg, strictMode = false) {
     pendingProtectedAction = callback || null;
+    forceStrictPrompt = strictMode;
+    const titleEl = document.querySelector("#authLockOverlay .auth-card h2");
+    if (titleEl) {
+      titleEl.textContent = strictMode ? "⚠️ Confirmación de Seguridad — AUTOFLEX S.A." : "🔒 Sección Protegida — AUTOFLEX S.A.";
+    }
     const subEl = document.getElementById("authModalSubtitle");
     if (subEl) {
       subEl.textContent = subtitleMsg || "Ingresa la contraseña para acceder a Facturas y Comisiones.";
+    }
+    const remWrap = document.getElementById("authRememberCheck")?.closest("div");
+    if (remWrap) {
+      remWrap.style.display = strictMode ? "none" : "flex";
     }
     document.getElementById("authErrorMsg").textContent = "";
     const overlay = document.getElementById("authLockOverlay");
@@ -1787,11 +1794,25 @@
         inp.focus();
       }
     }, 80);
+  }
+
+  function requireProtectedAccess(callback, subtitleMsg) {
+    if (isProtectedUnlocked()) {
+      if (typeof callback === "function") callback();
+      return true;
+    }
+    openAuthPromptModal(callback, subtitleMsg, false);
+    return false;
+  }
+
+  function requireAlwaysPassword(callback, subtitleMsg) {
+    openAuthPromptModal(callback, subtitleMsg, true);
     return false;
   }
 
   function cerrarModalAuth() {
     pendingProtectedAction = null;
+    forceStrictPrompt = false;
     const overlay = document.getElementById("authLockOverlay");
     if (overlay) overlay.classList.remove("open");
   }
@@ -1816,12 +1837,15 @@
     if (enteredHash === activeHash || (!localStorage.getItem(AUTH_HASH_STORAGE_KEY) && val === "AUTOFLEX2027")) {
       errEl.textContent = "";
       inp.value = "";
-      sessionStorage.setItem(AUTH_SESSION_KEY, activeHash);
-      if (remember) {
-        localStorage.setItem(AUTH_REMEMBER_KEY, activeHash);
-      } else {
-        localStorage.removeItem(AUTH_REMEMBER_KEY);
+      if (!forceStrictPrompt) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, activeHash);
+        if (remember) {
+          localStorage.setItem(AUTH_REMEMBER_KEY, activeHash);
+        } else {
+          localStorage.removeItem(AUTH_REMEMBER_KEY);
+        }
       }
+      forceStrictPrompt = false;
       document.getElementById("authLockOverlay").classList.remove("open");
       updateProtectedTabsUI();
       refreshAll();
@@ -4625,7 +4649,7 @@
     return (Number(c.monto) || 0) * (pct / 100);
   }
 
-  function renderConfirmaciones() {
+  function getFilteredConfirmaciones() {
     const yearFilter = document.getElementById('filterConfYear').value;
     const expFilter = (document.getElementById('filterConfExportador').value || '').trim().toUpperCase();
     const cliFilter = (document.getElementById('filterConfCliente').value || '').trim().toUpperCase();
@@ -4633,18 +4657,42 @@
     const prodFilter = (document.getElementById('filterConfProducto').value || '').trim().toUpperCase();
     const q = document.getElementById('filterConfSearch').value.toLowerCase();
     const estFilter = document.getElementById('filterConfEstado').value;
-    const tbody = document.getElementById('confTableBody');
-    tbody.innerHTML = '';
 
-    let filteredCount = 0;
-    let filteredTotalMonto = 0;
-
+    const results = [];
     state.confirmaciones.forEach(c => {
       if (yearFilter && !(c.fecha || '').startsWith(yearFilter)) return;
       if (expFilter && (c.exportador || '').trim().toUpperCase() !== expFilter) return;
       if (cliFilter && (c.cliente || '').trim().toUpperCase() !== cliFilter) return;
       if (marFilter && (c.marca || '').trim().toUpperCase() !== marFilter) return;
       if (prodFilter && (c.mercaderia || '').trim().toUpperCase() !== prodFilter) return;
+
+      const ordenVal = c.orden || c.proforma || '-';
+      const snVal = c.salesNote || '-';
+      const facturado = getFacturadoPorConf(c.id);
+      let estado = 'PENDIENTE';
+      if (facturado >= c.monto - 0.01 && c.monto > 0) {
+        estado = 'COMPLETO';
+      } else if (facturado > 0) {
+        estado = 'PARCIAL';
+      }
+
+      if (estFilter && estado !== estFilter) return;
+      const blob = `${ordenVal} ${snVal} ${c.cliente} ${c.vendedor || ''} ${c.codigoAU} ${c.marca} ${c.mercaderia} ${c.exportador}`.toLowerCase();
+      if (q && !blob.includes(q)) return;
+
+      results.push(c);
+    });
+    return results;
+  }
+
+  function renderConfirmaciones() {
+    const tbody = document.getElementById('confTableBody');
+    tbody.innerHTML = '';
+
+    let filteredCount = 0;
+    let filteredTotalMonto = 0;
+
+    getFilteredConfirmaciones().forEach(c => {
       const ordenVal = c.orden || c.proforma || '-';
       const snVal = c.salesNote || '-';
       const comPct = c.comPct !== undefined ? Number(c.comPct) : 0;
@@ -4660,10 +4708,6 @@
         estado = 'PARCIAL';
         badgeClass = 'badge-partial';
       }
-
-      if (estFilter && estado !== estFilter) return;
-      const blob = `${ordenVal} ${snVal} ${c.cliente} ${c.vendedor || ''} ${c.codigoAU} ${c.marca} ${c.mercaderia} ${c.exportador}`.toLowerCase();
-      if (q && !blob.includes(q)) return;
 
       const tr = document.createElement('tr');
       const ordenCellHtml = c.hasFile
@@ -6088,6 +6132,94 @@
     XLSX.writeFile(wb, filename);
   }
 
+  function exportConfirmacionesFiltradasExcel() {
+    const lista = getFilteredConfirmaciones();
+    if (!lista || lista.length === 0) {
+      alert('No hay confirmaciones que coincidan con el filtro actual para descargar.');
+      return;
+    }
+
+    const wb = XLSX.utils.book_new();
+    const fechaHoy = new Date().toISOString().slice(0, 10);
+
+    // Construir descripción legible de los filtros aplicados
+    const filtrosActivos = [];
+    const expF = (document.getElementById('filterConfExportador').value || '').trim();
+    const cliF = (document.getElementById('filterConfCliente').value || '').trim();
+    const marF = (document.getElementById('filterConfMarca').value || '').trim();
+    const prodF = (document.getElementById('filterConfProducto').value || '').trim();
+    const yearF = (document.getElementById('filterConfYear').value || '').trim();
+    const estF = (document.getElementById('filterConfEstado').value || '').trim();
+    const qF = (document.getElementById('filterConfSearch').value || '').trim();
+
+    if (expF) filtrosActivos.push(`Exportador: ${expF}`);
+    if (cliF) filtrosActivos.push(`Cliente: ${cliF}`);
+    if (marF) filtrosActivos.push(`Marca: ${marF}`);
+    if (prodF) filtrosActivos.push(`Producto: ${prodF}`);
+    if (yearF) filtrosActivos.push(`Año: ${yearF}`);
+    if (estF) filtrosActivos.push(`Estado: ${estF}`);
+    if (qF) filtrosActivos.push(`Búsqueda: "${qF}"`);
+
+    const subtituloFiltro = filtrosActivos.length > 0
+      ? `Generado el ${fechaHoy} | Filtros: ${filtrosActivos.join(' • ')} | Órdenes: ${lista.length}`
+      : `Generado el ${fechaHoy} | Todas las confirmaciones | Órdenes: ${lista.length}`;
+
+    const headers = [
+      'Fecha', 'N.º Orden', 'Sales Note', 'Exportador', 'Cliente', 'Vendedor',
+      'Código AU', 'Marca', 'Mercadería', 'Confirmado (USD)', '% Com.',
+      'Comisión Est. (USD)', 'Facturado (USD)', 'Saldo Pendiente (USD)',
+      'Estado', 'Forma de Pago', 'ETD', 'Observaciones'
+    ];
+
+    const rows = lista.map(c => {
+      const fact = getFacturadoPorConf(c.id);
+      const monto = Number(c.monto) || 0;
+      const saldo = Math.max(0, parseFloat((monto - fact).toFixed(2)));
+      let estado = 'PENDIENTE';
+      if (fact >= monto - 0.01 && monto > 0) estado = 'COMPLETO';
+      else if (fact > 0) estado = 'PARCIAL';
+
+      return [
+        c.fecha || '',
+        c.orden || c.proforma || '',
+        c.salesNote || '',
+        c.exportador || '',
+        c.cliente || '',
+        c.vendedor || '',
+        c.codigoAU || '',
+        c.marca || '',
+        c.mercaderia || '',
+        monto,
+        Number(c.comPct) || 0,
+        getConfComUsd(c),
+        fact,
+        saldo,
+        estado,
+        c.pago || '',
+        c.etd || '',
+        c.obs || ''
+      ];
+    });
+
+    const ws = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — CONFIRMACIONES FILTRADAS',
+      subtituloFiltro,
+      headers,
+      rows,
+      [9, 11, 12, 13],
+      [9, 11, 12, 13],
+      [10]
+    );
+    XLSX.utils.book_append_sheet(wb, ws, 'Confirmaciones Filtradas');
+
+    const tagArchivo = [expF, cliF, marF].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 35);
+    const nombreArchivo = tagArchivo
+      ? `AUTOFLEX_CONFIRMACIONES_${tagArchivo}_${fechaHoy}.xlsx`
+      : `AUTOFLEX_CONFIRMACIONES_FILTRADAS_${fechaHoy}.xlsx`;
+
+    downloadWorkbook(wb, nombreArchivo);
+  }
+
   function exportExcel(type) {
     if (['facturas', 'comisiones', 'comisiones_vendedor', 'facturas_exportador'].includes(type) && !isProtectedUnlocked()) {
       requireProtectedAccess(() => exportExcel(type), 'Ingresa la contraseña para exportar reportes de Facturas y Comisiones.');
@@ -6664,50 +6796,48 @@
   }
 
   function vaciarConfirmaciones() {
-    if (state.confirmaciones.length === 0) {
-      alert('No hay confirmaciones registradas para vaciar.');
-      return;
-    }
-    if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS CONFIRMACIONES (${state.confirmaciones.length} registros)?\n\nEsta acción eliminará todas las órdenes de la tabla (el Catálogo AU y las Facturas se conservarán).`)) return;
-    state.confirmaciones = [];
-    resetConfForm(false);
-    saveState();
-    alert('✓ Todas las confirmaciones han sido eliminadas.');
+    requireAlwaysPassword(() => {
+      if (state.confirmaciones.length === 0) {
+        alert('No hay confirmaciones registradas para vaciar.');
+        return;
+      }
+      if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS CONFIRMACIONES (${state.confirmaciones.length} registros)?\n\nEsta acción eliminará todas las órdenes de la tabla (el Catálogo AU y las Facturas se conservarán).`)) return;
+      state.confirmaciones = [];
+      resetConfForm(false);
+      saveState();
+      alert('✓ Todas las confirmaciones han sido eliminadas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODAS LAS CONFIRMACIONES.');
   }
 
   function vaciarFacturas() {
-    if (!isProtectedUnlocked()) {
-      requireProtectedAccess(() => vaciarFacturas(), 'Ingresa la contraseña para modificar Facturas.');
-      return;
-    }
-    if (state.facturas.length === 0) {
-      alert('No hay facturas registradas para vaciar.');
-      return;
-    }
-    if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS FACTURAS (${state.facturas.length} registros)?\n\nEsta acción eliminará todas las facturas emitidas (el Catálogo AU y las Confirmaciones se conservarán).`)) return;
-    state.facturas = [];
-    resetFactForm(false);
-    saveState();
-    alert('✓ Todas las facturas han sido eliminadas.');
+    requireAlwaysPassword(() => {
+      if (state.facturas.length === 0) {
+        alert('No hay facturas registradas para vaciar.');
+        return;
+      }
+      if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS FACTURAS (${state.facturas.length} registros)?\n\nEsta acción eliminará todas las facturas emitidas (el Catálogo AU y las Confirmaciones se conservarán).`)) return;
+      state.facturas = [];
+      resetFactForm(false);
+      saveState();
+      alert('✓ Todas las facturas han sido eliminadas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODAS LAS FACTURAS.');
   }
 
   function vaciarTodo() {
-    if (!isProtectedUnlocked()) {
-      requireProtectedAccess(() => vaciarTodo(), 'Ingresa la contraseña para vaciar toda la información.');
-      return;
-    }
-    const total = state.confirmaciones.length + state.facturas.length;
-    if (total === 0) {
-      alert('El gestor ya está vacío.');
-      return;
-    }
-    if (!confirm(`⚠️ ATENCIÓN: ¿Deseas VACIAR TODO el gestor?\n\nSe eliminarán:\n• ${state.confirmaciones.length} Confirmaciones\n• ${state.facturas.length} Facturas\n\n(Tu Catálogo Maestro de Códigos AU se mantendrá intacto).`)) return;
-    state.confirmaciones = [];
-    state.facturas = [];
-    resetConfForm(false);
-    resetFactForm(false);
-    saveState();
-    alert('✓ Se vaciaron todas las confirmaciones y facturas.');
+    requireAlwaysPassword(() => {
+      const total = state.confirmaciones.length + state.facturas.length;
+      if (total === 0) {
+        alert('El gestor ya está vacío.');
+        return;
+      }
+      if (!confirm(`⚠️ ATENCIÓN: ¿Deseas VACIAR TODO el gestor?\n\nSe eliminarán:\n• ${state.confirmaciones.length} Confirmaciones\n• ${state.facturas.length} Facturas\n\n(Tu Catálogo Maestro de Códigos AU se mantendrá intacto).`)) return;
+      state.confirmaciones = [];
+      state.facturas = [];
+      resetConfForm(false);
+      resetFactForm(false);
+      saveState();
+      alert('✓ Se vaciaron todas las confirmaciones y facturas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODO EL GESTOR.');
   }
 
   function descargarPlantillaExcel(tipo) {
