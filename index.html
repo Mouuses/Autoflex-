@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=J7Hn-ffIoJfosFlxT61KUiyYd-A94C5oPQ-5abFcJY6WwTVWGOvLPR0tvqnXE2aaygNKxWU9hCSQkpgpHGjJ5TrbiRJPFKQSiKdAp1fpAKSJvjFiIFyTOCpPJ0RUoTPYP_yK_dmT1p53DoZpkAtV87mitZ8kuR4pFeQk_XA9_d07-XjDjrkPHHjOBXf8ehGJrgT3CbVLh7fY6NRb79cv3OkqzmtexvInN8cmJREzG5LU36QTlbuqQsfEd8tD3N9bcXeswQiVED5KSYAWtiVJK86_74FzWWq3miOgRnuqLUN29OqKHglorxcUKrSQoQmrUUr__mOGv3v5juWXqDuuK4fQigA2-9pEysRD37K4QvY" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeFlXUmxZekk0WTJZd1pETXhZelU0TURBd05qWXlPV0ZsTkdFNE1UUXhZekF4TXpBMllqTm1PVEF3TVRZeU5XVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjMuaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=aEsrnRNDm2stbLpZZGXIvCU-4bfCjwaEXEVIgu4_eNe3ps-L2iQAbxwvdcQL4lbqieTkz4UCFEkkurjIWjtJmq8G9MTuN7b-NoEg5ZHuAT0sxypOaVhuYX5R930Xmi2D-D8nSuKu-q9hknrBXXMcEDi8NCEmGdI6sznYovcqiZhvGBzQk6FjdJyLSoxHtCj7cnjBwETZR4UzV8xz4DevpQfPOnsIv402a4nCIhlnQl7tfIwjg2C56CxsKzjFlIhLS_8yzx8e1dmIS1Qqwv35hRLofcITfIPCLJDf3eaDGyujF0hZ18a1TvO9IZ_6jFBIS_eLkplnfyq-SSAzm32SxRm2jE1NWUOu8vLzO10hoXg" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBME5qQTRNR05sWW1ReU9UQXlOVEpoTURBd05qWXlPV0k0WlRVeVkyTTFaVEE0T0RSaVlUTmtNemN3TVdZd1pHSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjguaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -656,7 +656,6 @@
   </div>
   <div class="header-actions">
     <button class="btn btn-success" id="btnSyncNow" onclick="syncFromCloud(true)">↻ Sincronizar Nube</button>
-    <button class="btn btn-outline" title="Forzar subida de los datos actuales hacia Google Sheets" onclick="forzarSubidaNube()">☁↑ Subir a Nube</button>
     <button class="btn btn-outline" onclick="configurarUrlNube()">⚙️ URL Nube</button>
     <button class="btn btn-outline" title="Desconectar URL de prueba y pasar a Modo Local" onclick="quitarUrlNube()">🔌 Quitar URL</button>
     <button class="btn btn-outline" onclick="exportExcel('confirmaciones')">📊 Excel Confirmaciones</button>
@@ -670,6 +669,9 @@
       Cargar JSON
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
     </label>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las facturas" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
+    <button class="btn btn-sm" style="background:#991b1b; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones y facturas" onclick="vaciarTodo()">🗑️ Vaciar Todo</button>
   </div>
 </header>
 
@@ -733,10 +735,17 @@
           <button type="button" class="ocr-debug-toggle" id="confDebugToggle" style="display:none;" onclick="document.getElementById('confDebugBox').classList.toggle('open')">🔍 Ver texto/datos leídos del archivo</button>
           <div id="confDebugBox" class="ocr-debug-box"></div>
         </div>
-        <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-          📂 Seleccionar PDF / Excel
-          <input type="file" id="confSmartFileInput" accept=".pdf,.xlsx,.xls,.csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'conf')">
-        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#1e3a8a; border:1px solid #93c5fd;" onclick="descargarPlantillaExcel('conf')">📥 Plantilla Excel</button>
+          <label class="btn btn-success btn-sm" style="cursor:pointer;">
+            📊 Subir Plantilla Excel
+            <input type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'conf')">
+          </label>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            📂 Seleccionar PDF / Excel
+            <input type="file" id="confSmartFileInput" accept=".pdf,.xlsx,.xls,.csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'conf')">
+          </label>
+        </div>
       </div>
       <div id="confBatchBox" class="batch-preview-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -844,7 +853,10 @@
     </div>
 
     <div class="card">
-      <h2>Listado de Confirmaciones</h2>
+      <h2>
+        <span>Listado de Confirmaciones</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
+      </h2>
       <div class="filter-bar">
         <select id="filterConfYear" onchange="renderConfirmaciones()">
           <option value="">Todos los años</option>
@@ -892,7 +904,12 @@
       <div class="fact-docs-grid" id="factDocsContainer" style="margin-bottom:14px;">
         <div style="grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
           <span class="smart-import-sub" id="factImportStatus" style="font-weight:600; color:var(--primary);">📂 Sube o arrastra cada documento en su casilla correspondiente para leer sus datos y adjuntarlo:</span>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#1e3a8a; border:1px solid #93c5fd; padding:4px 10px; min-height:28px; font-size:0.75rem;" onclick="descargarPlantillaExcel('fact')">📥 Plantilla Excel</button>
+            <label class="btn btn-success btn-sm" style="cursor:pointer; padding:4px 10px; min-height:28px; font-size:0.75rem;">
+              📊 Subir Plantilla Excel
+              <input type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'fact')">
+            </label>
             <span id="factAttachedBadge" style="display:none; font-size:0.76rem; color:#166534; font-weight:700;"></span>
             <button type="button" class="ocr-debug-toggle" id="factDebugToggle" style="display:none; margin-top:0;" onclick="document.getElementById('factDebugBox').classList.toggle('open')">🔍 Ver datos leídos</button>
           </div>
@@ -1088,7 +1105,7 @@
           </div>
           <div class="form-group">
             <label id="factNotaCreditoUsdLabel">Notas de Crédito (USD)</label>
-            <input type="text" inputmode="decimal" class="money-input" id="factNotaCredito" placeholder="0.00" oninput="onMoneyInput(this, calcSaldoFactura)" onblur="formatMoneyInput(this, calcSaldoFactura)">
+            <input type="text" inputmode="decimal" class="money-input" id="factNotaCredito" placeholder="0.00" oninput="onMoneyInput(this, recalcFacturaAll)" onblur="formatMoneyInput(this, recalcFacturaAll)">
           </div>
           <div class="form-group">
             <label>Saldo Pendiente Factura (USD)</label>
@@ -1097,10 +1114,16 @@
 
           <div class="form-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <span>Comisiones, Embarque y Crédito</span>
-            <label style="font-size:0.78rem; font-weight:700; color:var(--primary-light); text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 10px; border-radius:6px; border:1px solid #bfdbfe;">
-              <input type="checkbox" id="factMultiComToggle" onchange="toggleFactMultiCom()">
-              Dividir en varios % de comisión (Ej. LP 2% y 5%)
-            </label>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="font-size:0.78rem; font-weight:700; color:#b45309; text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#fffbeb; padding:4px 10px; border-radius:6px; border:1px solid #fcd34d;">
+                <input type="checkbox" id="factComDescontarNcToggle" onchange="onToggleComDescontarNc()">
+                Descontar Nota de Crédito de la comisión
+              </label>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--primary-light); text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 10px; border-radius:6px; border:1px solid #bfdbfe;">
+                <input type="checkbox" id="factMultiComToggle" onchange="toggleFactMultiCom()">
+                Dividir en varios % de comisión (Ej. LP 2% y 5%)
+              </label>
+            </div>
           </div>
           <div id="factComSingleRow" style="grid-column: 1 / -1; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
             <div class="form-group">
@@ -1108,7 +1131,7 @@
               <input type="text" inputmode="decimal" class="money-input" id="factComPct" value="3.00" oninput="onMoneyInput(this, calcComision)" onblur="formatPctInput(this, calcComision)">
             </div>
             <div class="form-group">
-              <label>Comisión (USD)</label>
+              <label id="factComUsdLabel">Comisión (USD)</label>
               <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
             </div>
           </div>
@@ -1179,7 +1202,10 @@
     </div>
 
     <div class="card">
-      <h2>Listado de Facturas Emitidas</h2>
+      <h2>
+        <span>Listado de Facturas Emitidas</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
+      </h2>
       <div class="filter-bar">
         <input type="text" id="filterFactSearch" placeholder="Buscar factura, orden, cliente, vendedor, BL..." oninput="renderFacturas()">
         <select id="filterFactSaldo" onchange="renderFacturas()">
@@ -1826,7 +1852,8 @@
     }
     const usd = (jpy > 0 && tc > 0) ? (jpy / tc) : 0;
     document.getElementById('fact' + fieldKey).value = jpy > 0 ? formatNumberDisplay(usd) : '';
-    calcSaldoFactura();
+    if (fieldKey === 'NotaCredito') recalcFacturaAll();
+    else calcSaldoFactura();
   }
 
   function calcMonedaConversion(prefix) {
@@ -3033,6 +3060,14 @@
     let comPct = pctRaw !== '' ? parseFloat(String(pctRaw).replace('%', '').replace(',', '.')) : 0;
     if (comPct > 0 && comPct < 1) comPct = parseFloat((comPct * 100).toFixed(2));
 
+    const monedaRaw = String(pick('moneda', 'currency')).trim().toUpperCase();
+    const montoJpyVal = parseSmartNumber(pick('montoyenes', 'montojpy', 'yenes', 'jpy'));
+    const tcVal = parseSmartNumber(pick('tipodecambio', 'tipocambio', 'tc', 'rate'));
+    const isJpy = monedaRaw === 'JPY' || (montoJpyVal > 0 && tcVal > 0);
+    const finalMontoUsd = (isJpy && montoJpyVal > 0 && tcVal > 0 && !montoVal)
+      ? parseFloat((montoJpyVal / tcVal).toFixed(2))
+      : montoVal;
+
     const catEntry = matchCatalogFromKeywords(`${expIn} ${marcaIn} ${mercIn}`, codigoAU);
     const finalCodigo = codigoAU || (catEntry ? catEntry.codigo : '');
     const finalMarca = marcaIn || (catEntry ? catEntry.marca : '');
@@ -3041,14 +3076,14 @@
     const finalVend = vendedorIn || detectVendedorFromCliente(clienteIn);
 
     if (targetType === 'conf') {
-      const orden = String(pick('ndepedido', 'numeroorden', 'pedido', 'orderno', 'order')).trim();
+      const orden = String(pick('ndeorden', 'ndepedido', 'numeroorden', 'pedido', 'orderno', 'order')).trim();
       const salesNote = String(pick('salesnote', 'orden', 'proforma', 'sn', 'scno')).trim();
       const pago = String(pick('formadepago', 'pago', 'payment', 'paymentterms', 'terminos')).trim();
       const etd = normalizeDateValue(pick('fechaentrega', 'etd', 'deliverydate', 'embarque'));
       const oc = String(pick('ocno', 'noc', 'oc', 'po')).trim();
       const obs = String(pick('observaciones', 'obs', 'notas')).trim() || (oc ? `OC: ${oc}` : '');
 
-      if (!orden && !salesNote && !montoVal && !clienteIn) return null;
+      if (!orden && !salesNote && !finalMontoUsd && !montoJpyVal && !clienteIn) return null;
       return {
         fecha: fechaVal || new Date().toISOString().slice(0, 10),
         orden: orden || salesNote,
@@ -3058,8 +3093,11 @@
         marca: finalMarca,
         mercaderia: finalMerc,
         exportador: finalExp,
-        monto: montoVal,
-        comPct: comPct || 5,
+        moneda: isJpy ? 'JPY' : 'USD',
+        montoJpy: isJpy ? montoJpyVal : 0,
+        tipoCambio: isJpy ? tcVal : 0,
+        monto: finalMontoUsd,
+        comPct: pctRaw !== '' ? comPct : 5,
         pago: pago,
         vendedor: finalVend,
         etd: etd,
@@ -3067,19 +3105,25 @@
       };
     } else {
       const numero = String(pick('numerofactura', 'nfactura', 'factura', 'invoice', 'invoiceno')).trim();
-      const pedidoRef = String(pick('ndepedido', 'pedido', 'orden', 'orderno', 'referencia')).trim();
+      const pedidoRef = String(pick('ndeorden', 'ndepedido', 'pedido', 'orden', 'orderno', 'referencia')).trim();
       const anticipo = parseSmartNumber(pick('anticipo', 'advance'));
+      const fechaPagoAnticipo = normalizeDateValue(pick('fechapagoanticipo', 'fechadepagoanticipo', 'fechaanticipo'));
       const pagos = parseSmartNumber(pick('pagos', 'abonos', 'paid'));
+      const fechaPago = normalizeDateValue(pick('fechapago', 'fechadepago', 'fechapagoabono'));
       const notaCredito = parseSmartNumber(pick('notascredito', 'notacredito', 'creditnote', 'nc'));
       const fechaEmb = normalizeDateValue(pick('fechaembarque', 'embarque', 'etd', 'shippeddate', 'onboard'));
       const credRaw = String(pick('creditodias', 'credito', 'dias', 'days')).replace(/[^0-9]/g, '');
       const fechaVenc = normalizeDateValue(pick('fechavencimiento', 'vencimiento', 'duedate'));
       const fechaCobroCom = normalizeDateValue(pick('fechacobrocomision', 'fechacobrocom', 'mescobro'));
-      const contenedor = String(pick('contenedor', 'container')).trim();
+      const estadoComRaw = String(pick('estadocomision', 'estadocom')).trim().toUpperCase();
+      const estadoCom = estadoComRaw.includes('COBRAD') ? 'COBRADA' : 'PENDIENTE';
+      const contenedor = String(pick('contenedor', 'carga', 'container')).trim();
       const bl = String(pick('bl', 'blawb', 'awb')).trim();
       const eta = normalizeDateValue(pick('eta', 'arribo'));
+      const estadoDocRaw = String(pick('estadodocumental', 'estadodoc')).trim().toUpperCase();
+      const estadoDoc = ['EN TRANSITO', 'DOCS ENVIADOS', 'TELEX RELEASE', 'ENTREGADO'].includes(estadoDocRaw) ? estadoDocRaw : 'EN TRANSITO';
 
-      if (!numero && !montoVal && !clienteIn) return null;
+      if (!numero && !finalMontoUsd && !montoJpyVal && !clienteIn) return null;
       return {
         fecha: fechaVal || new Date().toISOString().slice(0, 10),
         numero: numero,
@@ -3090,18 +3134,25 @@
         marca: finalMarca,
         mercaderia: finalMerc,
         exportador: finalExp,
-        monto: montoVal,
+        moneda: isJpy ? 'JPY' : 'USD',
+        montoJpy: isJpy ? montoJpyVal : 0,
+        tipoCambio: isJpy ? tcVal : 0,
+        monto: finalMontoUsd,
         anticipo: anticipo,
+        fechaPagoAnticipo: fechaPagoAnticipo,
         pagos: pagos,
+        fechaPago: fechaPago,
         notaCredito: notaCredito,
-        comPct: comPct || 5,
+        comPct: pctRaw !== '' ? comPct : 5,
         fechaCobroCom: fechaCobroCom,
+        estadoCom: estadoCom,
         fechaEmbarque: fechaEmb,
         credito: credRaw ? parseInt(credRaw, 10) : '',
         fechaVencimiento: fechaVenc,
         contenedor: contenedor,
         bl: bl,
-        eta: eta
+        eta: eta,
+        estadoDoc: estadoDoc
       };
     }
   }
@@ -3657,16 +3708,32 @@
 
   let factComTiersState = [];
 
+  function getFactBaseComisionable() {
+    const monto = parseMoney(document.getElementById('factMonto').value);
+    const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+    const nc = descontarNc ? parseMoney(document.getElementById('factNotaCredito').value) : 0;
+    return Math.max(0, parseFloat((monto - nc).toFixed(2)));
+  }
+
+  function onToggleComDescontarNc() {
+    const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
+    if (isMulti && factComTiersState.length > 0) {
+      completarRestoComTier();
+    } else {
+      calcComision();
+    }
+  }
+
   function toggleFactMultiCom(keepExisting = false) {
     const isMulti = document.getElementById('factMultiComToggle').checked;
     document.getElementById('factComSingleRow').style.display = isMulti ? 'none' : 'grid';
     document.getElementById('factComMultiBox').style.display = isMulti ? 'block' : 'none';
     if (isMulti) {
       if (!keepExisting || factComTiersState.length === 0) {
-        const montoTotal = parseMoney(document.getElementById('factMonto').value);
+        const baseNeta = getFactBaseComisionable();
         const pctActual = parseMoney(document.getElementById('factComPct').value) || 2;
         factComTiersState = [
-          { baseUsd: montoTotal, pct: pctActual },
+          { baseUsd: baseNeta, pct: pctActual },
           { baseUsd: 0, pct: 5 }
         ];
       }
@@ -3690,13 +3757,13 @@
 
   function completarRestoComTier() {
     if (factComTiersState.length === 0) return;
-    const montoTotal = parseMoney(document.getElementById('factMonto').value);
+    const baseNeta = getFactBaseComisionable();
     const lastIdx = factComTiersState.length - 1;
     let sumPrev = 0;
     for (let i = 0; i < lastIdx; i++) {
       sumPrev += Number(factComTiersState[i].baseUsd) || 0;
     }
-    factComTiersState[lastIdx].baseUsd = Math.max(0, parseFloat((montoTotal - sumPrev).toFixed(2)));
+    factComTiersState[lastIdx].baseUsd = Math.max(0, parseFloat((baseNeta - sumPrev).toFixed(2)));
     renderFactComTiers();
     calcComision();
   }
@@ -3760,7 +3827,7 @@
   }
 
   function calcComision() {
-    const monto = parseMoney(document.getElementById('factMonto').value);
+    const baseNeta = getFactBaseComisionable();
     const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
     if (isMulti) {
       let sumBase = 0;
@@ -3772,27 +3839,36 @@
         sumCom += b * (p / 100);
       });
       document.getElementById('factComUsd').value = formatNumberDisplay(sumCom);
-      const effPct = monto > 0 ? ((sumCom / monto) * 100) : 0;
+      const effPct = baseNeta > 0 ? ((sumCom / baseNeta) * 100) : 0;
       document.getElementById('factComPct').value = effPct.toFixed(2);
+      const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+      const baseLabel = descontarNc ? 'Neto (Fact. - NC)' : 'Factura';
       const sumEl = document.getElementById('factComMultiSummary');
       if (sumEl) {
-        const diff = parseFloat((monto - sumBase).toFixed(2));
+        const diff = parseFloat((baseNeta - sumBase).toFixed(2));
         let diffHtml = '';
         if (Math.abs(diff) <= 0.02) {
-          diffHtml = '<span style="color:#16a34a;">✓ Cuadra con el total de factura</span>';
+          diffHtml = `<span style="color:#16a34a;">✓ Cuadra con ${baseLabel}</span>`;
         } else if (diff > 0) {
           diffHtml = `<span style="color:#d97706;">Falta asignar: ${fmtMoney(diff)}</span>`;
         } else {
-          diffHtml = `<span style="color:#dc2626;">Excede factura por: ${fmtMoney(Math.abs(diff))}</span>`;
+          diffHtml = `<span style="color:#dc2626;">Excede ${baseLabel} por: ${fmtMoney(Math.abs(diff))}</span>`;
         }
         sumEl.innerHTML = `
-          <span>Base asignada: <strong>${fmtMoney(sumBase)}</strong> / Factura: <strong>${fmtMoney(monto)}</strong> (${diffHtml})</span>
+          <span>Base asignada: <strong>${fmtMoney(sumBase)}</strong> / ${baseLabel}: <strong>${fmtMoney(baseNeta)}</strong> (${diffHtml})</span>
           <span style="color:#166534; font-size:0.86rem;">Comisión Total: ${fmtMoney(sumCom)}</span>
         `;
       }
     } else {
       const pct = parseMoney(document.getElementById('factComPct').value);
-      document.getElementById('factComUsd').value = formatNumberDisplay(monto * (pct / 100));
+      document.getElementById('factComUsd').value = formatNumberDisplay(baseNeta * (pct / 100));
+      const lbl = document.getElementById('factComUsdLabel');
+      const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+      if (lbl) {
+        lbl.innerHTML = descontarNc
+          ? 'Comisión (USD) <span style="font-weight:400; color:#b45309;">(Fact. − Nota Créd.)</span>'
+          : 'Comisión (USD)';
+      }
     }
   }
 
@@ -3896,6 +3972,7 @@
       notaCreditoJpy: factNotaCreditoJpy,
       notaCreditoTc: factNotaCreditoTc,
       notaCredito: notaCredito,
+      comDescontarNc: document.getElementById('factComDescontarNcToggle').checked,
       comTiers: document.getElementById('factMultiComToggle').checked
         ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0 || (Number(t.pct) || 0) > 0).map(t => ({
             baseUsd: parseFloat((Number(t.baseUsd) || 0).toFixed(2)),
@@ -3904,14 +3981,14 @@
           }))
         : [],
       comPct: document.getElementById('factMultiComToggle').checked
-        ? (monto > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / monto) * 100).toFixed(2)) : 0)
+        ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(2)) : 0)
         : comPct,
       comPctLabel: document.getElementById('factMultiComToggle').checked
         ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${Number(t.pct).toFixed(2).replace(/\.00$/, '')}%`).join(' + ')
         : '',
       comUsd: document.getElementById('factMultiComToggle').checked
         ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
-        : parseFloat((monto * (comPct / 100)).toFixed(2)),
+        : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2)),
       fechaCobroCom: document.getElementById('factFechaCobroCom').value,
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
@@ -3943,6 +4020,9 @@
     document.getElementById('factEditId').value = '';
     document.getElementById('factComPct').value = '3.00';
     factComTiersState = [];
+    if (document.getElementById('factComDescontarNcToggle')) {
+      document.getElementById('factComDescontarNcToggle').checked = false;
+    }
     if (document.getElementById('factMultiComToggle')) {
       document.getElementById('factMultiComToggle').checked = false;
       toggleFactMultiCom(false);
@@ -4089,6 +4169,12 @@
     document.getElementById('factFechaPago').value = f.fechaPago || '';
     document.getElementById('factNotaCredito').value = f.notaCredito ? formatNumberDisplay(f.notaCredito) : '';
     document.getElementById('factSaldo').value = formatNumberDisplay(getFacturaSaldo(f));
+    const inferredDescontarNc = f.comDescontarNc !== undefined
+      ? Boolean(f.comDescontarNc)
+      : (Number(f.notaCredito) > 0 && Math.abs((Number(f.comUsd) || 0) - ((Number(f.monto) - Number(f.notaCredito)) * ((Number(f.comPct) || 0) / 100))) < 0.05);
+    if (document.getElementById('factComDescontarNcToggle')) {
+      document.getElementById('factComDescontarNcToggle').checked = inferredDescontarNc;
+    }
     if (Array.isArray(f.comTiers) && f.comTiers.length > 0) {
       factComTiersState = f.comTiers.map(t => ({ baseUsd: Number(t.baseUsd) || 0, pct: Number(t.pct) || 0 }));
       document.getElementById('factMultiComToggle').checked = true;
@@ -4099,6 +4185,12 @@
       toggleFactMultiCom(false);
       document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
       document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+      const lbl = document.getElementById('factComUsdLabel');
+      if (lbl) {
+        lbl.innerHTML = inferredDescontarNc
+          ? 'Comisión (USD) <span style="font-weight:400; color:#b45309;">(Fact. − Nota Créd.)</span>'
+          : 'Comisión (USD)';
+      }
     }
     document.getElementById('factFechaCobroCom').value = f.fechaCobroCom || '';
     document.getElementById('factEstadoCom').value = f.estadoCom || 'PENDIENTE';
@@ -6106,6 +6198,197 @@
       }
     };
     reader.readAsText(file);
+  }
+
+  function vaciarConfirmaciones() {
+    if (state.confirmaciones.length === 0) {
+      alert('No hay confirmaciones registradas para vaciar.');
+      return;
+    }
+    if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS CONFIRMACIONES (${state.confirmaciones.length} registros)?\n\nEsta acción eliminará todas las órdenes de la tabla (el Catálogo AU y las Facturas se conservarán).`)) return;
+    state.confirmaciones = [];
+    resetConfForm(false);
+    saveState();
+    alert('✓ Todas las confirmaciones han sido eliminadas.');
+  }
+
+  function vaciarFacturas() {
+    if (state.facturas.length === 0) {
+      alert('No hay facturas registradas para vaciar.');
+      return;
+    }
+    if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS FACTURAS (${state.facturas.length} registros)?\n\nEsta acción eliminará todas las facturas emitidas (el Catálogo AU y las Confirmaciones se conservarán).`)) return;
+    state.facturas = [];
+    resetFactForm(false);
+    saveState();
+    alert('✓ Todas las facturas han sido eliminadas.');
+  }
+
+  function vaciarTodo() {
+    const total = state.confirmaciones.length + state.facturas.length;
+    if (total === 0) {
+      alert('El gestor ya está vacío.');
+      return;
+    }
+    if (!confirm(`⚠️ ATENCIÓN: ¿Deseas VACIAR TODO el gestor?\n\nSe eliminarán:\n• ${state.confirmaciones.length} Confirmaciones\n• ${state.facturas.length} Facturas\n\n(Tu Catálogo Maestro de Códigos AU se mantendrá intacto).`)) return;
+    state.confirmaciones = [];
+    state.facturas = [];
+    resetConfForm(false);
+    resetFactForm(false);
+    saveState();
+    alert('✓ Se vaciaron todas las confirmaciones y facturas.');
+  }
+
+  function descargarPlantillaExcel(tipo) {
+    if (!window.XLSX) {
+      alert('La librería Excel no está disponible.');
+      return;
+    }
+    const wb = XLSX.utils.book_new();
+    if (tipo === 'conf') {
+      const rows = [
+        [
+          'Fecha Confirmacion',
+          'N. Orden',
+          'Sales Note',
+          'Cliente',
+          'Codigo AU',
+          'Marca',
+          'Mercaderia',
+          'Exportador',
+          'Moneda',
+          'Monto Yenes',
+          'Tipo de Cambio',
+          'Monto Confirmado',
+          '% Comision',
+          'Forma de Pago',
+          'Vendedor',
+          'Fecha Entrega ETD',
+          'Observaciones'
+        ],
+        [
+          '2026-12-15',
+          'CT-26-180',
+          'S131909-0000860',
+          'COJAPAN',
+          'AU00006',
+          'GMB',
+          'MISCELANEOS CENTRAL',
+          'CENTRAL',
+          'USD',
+          '',
+          '',
+          25400.50,
+          5.00,
+          'T/T 120 DIAS',
+          'DANIEL',
+          '2027-03-15',
+          'EJEMPLO EN DOLARES'
+        ],
+        [
+          '2026-12-16',
+          'CT-26-181',
+          'S131909-0000861',
+          'HIVIMAR',
+          'AU00019',
+          'TP',
+          'JGO RINES',
+          'CENTRAL',
+          'JPY',
+          4500000,
+          155.00,
+          29032.26,
+          5.00,
+          'T/T 120 DIAS',
+          'DANIEL',
+          '2027-03-20',
+          'EJEMPLO EN YENES'
+        ]
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 18 }, { wch: 15 }, { wch: 18 }, { wch: 18 }, { wch: 12 },
+        { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 10 }, { wch: 15 },
+        { wch: 15 }, { wch: 18 }, { wch: 12 }, { wch: 18 }, { wch: 15 },
+        { wch: 18 }, { wch: 25 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla_Confirmaciones');
+      XLSX.writeFile(wb, 'PLANTILLA_CONFIRMACIONES_AUTOFLEX.xlsx');
+    } else {
+      const rows = [
+        [
+          'Fecha Factura',
+          'N. Factura',
+          'N. Orden',
+          'Cliente',
+          'Vendedor',
+          'Codigo AU',
+          'Marca',
+          'Mercaderia',
+          'Exportador',
+          'Moneda',
+          'Monto Yenes',
+          'Tipo de Cambio',
+          'Monto Facturado',
+          'Anticipo',
+          'Fecha Pago Anticipo',
+          'Pagos',
+          'Fecha Pago',
+          'Notas Credito',
+          '% Comision',
+          'Fecha Cobro Comision',
+          'Estado Comision',
+          'Fecha Embarque',
+          'Credito Dias',
+          'Fecha Vencimiento',
+          'Contenedor',
+          'BL',
+          'ETA',
+          'Estado Documental'
+        ],
+        [
+          '2026-12-15',
+          'I131909-0000180',
+          'CT-26-180',
+          'COJAPAN',
+          'DANIEL',
+          'AU00006',
+          'GMB',
+          'MISCELANEOS CENTRAL',
+          'CENTRAL',
+          'USD',
+          '',
+          '',
+          25400.50,
+          0,
+          '',
+          0,
+          '',
+          0,
+          5.00,
+          '2027-04-01',
+          'PENDIENTE',
+          '2026-12-15',
+          120,
+          '2027-04-14',
+          '1x40HQ / MSKU1234567',
+          'MEDU1234567',
+          '2027-01-20',
+          'EN TRANSITO'
+        ]
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 15 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 },
+        { wch: 12 }, { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 10 },
+        { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 12 }, { wch: 18 },
+        { wch: 12 }, { wch: 15 }, { wch: 14 }, { wch: 12 }, { wch: 18 },
+        { wch: 16 }, { wch: 16 }, { wch: 13 }, { wch: 18 }, { wch: 22 },
+        { wch: 16 }, { wch: 14 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla_Facturas');
+      XLSX.writeFile(wb, 'PLANTILLA_FACTURAS_AUTOFLEX.xlsx');
+    }
   }
 
   renderFactDocSlots();
