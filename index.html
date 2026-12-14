@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pyqTQAqXbxJrzzQLIbUiPT6PuN4Tuw8IOcReOy3sa_N3WwOn_7cJJ0BNhFfqgE7IK2yfYp_cOW770u3VTV7FapNgC3GDxzRASExybHfirwGyzIGxpfBv3tvl-uDKQVWrFLSAeEQ30kpaNTLI7S0X4cPN1-FggoWVYJTl5_0da1tnwI6DAw0Ev0olvaENfXdUGfvARCBvouzBFI-CZUb_gYMtmCoh-uNdIcZEMk1mgTa0fhL4UHD6T3IfiRU4QDsdG6A96ED6e6hGvAXPood3I3SrCHBbplrEIqhlchSTqG--VsbercmTm0lJgD4whq5xAPSSRDuz1qDXJV3OF9HwfynW4npY5LOzxT9n-6K8H-x3Q6XPXXOfu575nqQ7Jihc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM05USTNPR015Tm1Kak5ESXlOV1poTURBd05qWXlPV1l5TTJJNFlUVXlNekF3WWpBMVpURTFObU13TVRJNVlqWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE1Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=IC0ZhWWR7eJsofdomgjOLO_9w2X6TKDL519uxqbyzoCtyOI8SmK2ye5wqHWUuRgjqhfpbcS8RljpLZYUUUqt0uV2DUNrlaVJJCv0UkQ-atE5CmsDeg4kWSgUmk2_np2lp_-eHJydBR1dXlv7nLHZu_7RZaXbywLc21fBVNB7JTnVebIg9D3828idpVv5ldch5aFMqrPuTTmL6K5-HTgPqJxWTxQI1vYmjsxmv-3RcL0oJogHkACwxew69f0th56LDxZVGY4r7l2IZiFT9qkQ35a0sYv55AHv4q0e8D1XfYQCafneRzArzCBTst8Bp2QkzbGvXUVhd-BFXSxcB1d73lO9ELMQQoFwsGDSrf5Jiol-_pmjtaZZYhhQx8-ogZDD" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeU1tRTFNVEEwWWpNM05UWm1OREl6TURBd05qWXlPV1l6WmpCaU5USXhNakExWWpCaE0yRmtORFV5T0dReU9XTVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE2Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -4046,6 +4046,42 @@
     return 'SIN ASIGNAR';
   }
 
+  function isFacturaJpy(f) {
+    if (!f) return false;
+    if (f.moneda === 'JPY') return true;
+    return (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+  }
+
+  function fmtJpy(n) {
+    return '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
+  }
+
+  function getFacturaSaldoJpy(f) {
+    const isLegacy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+    const montoJpy = Number(f.montoJpy) || (isLegacy ? Number(f.monto) : 0);
+    const tcMain = Number(f.tipoCambio) || 0;
+    const antJpy = Number(f.anticipoJpy) || ((Number(f.anticipo) > 0 && tcMain > 0) ? Number(f.anticipo) * tcMain : (isLegacy ? Number(f.anticipo || 0) : 0));
+    const pagJpy = Number(f.pagosJpy) || ((Number(f.pagos) > 0 && tcMain > 0) ? Number(f.pagos) * tcMain : (isLegacy ? Number(f.pagos || 0) : 0));
+    const ncJpy = Number(f.notaCreditoJpy) || ((Number(f.notaCredito) > 0 && tcMain > 0) ? Number(f.notaCredito) * tcMain : (isLegacy ? Number(f.notaCredito || 0) : 0));
+    return Math.max(0, Math.round(montoJpy - antJpy - pagJpy - ncJpy));
+  }
+
+  function getFacturaMontoDisplay(f) {
+    if (isFacturaJpy(f)) {
+      const isLegacy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+      const jpy = Number(f.montoJpy) || (isLegacy ? Number(f.monto) : 0);
+      return fmtJpy(jpy);
+    }
+    return fmtMoney(f.monto);
+  }
+
+  function getFacturaSaldoDisplay(f) {
+    if (isFacturaJpy(f)) {
+      return fmtJpy(getFacturaSaldoJpy(f));
+    }
+    return fmtMoney(getFacturaSaldo(f));
+  }
+
   function getFacturaSaldo(f) {
     const monto = Number(f.monto) || 0;
     const anticipo = Number(f.anticipo) || 0;
@@ -4407,8 +4443,8 @@
     const facturaNo = f.numero || '-';
     const exportador = f.exportador || '-';
     const cliente = f.cliente || '-';
-    const montoFact = fmtMoney(f.monto);
-    const saldoPendiente = fmtMoney(getFacturaSaldo(f));
+    const montoFact = getFacturaMontoDisplay(f);
+    const saldoPendiente = getFacturaSaldoDisplay(f);
     const fechaEmbarque = f.fechaEmbarque || f.etd || '-';
     const credito = (f.credito !== undefined && f.credito !== '') ? `${f.credito} días` : '-';
     const vencimiento = f.fechaVencimiento || '-';
@@ -4450,6 +4486,7 @@
         `• Factura No.: ${facturaNo}`,
         `• Exportador: ${exportador}`,
         `• Monto Fact.: ${montoFact}`,
+        `• Saldo Pendiente: ${saldoPendiente}`,
         `• Fecha Embarque: ${fechaEmbarque}`,
         `• Crédito: ${credito}`,
         `• Vencimiento: ${vencimiento}`,
@@ -5853,15 +5890,20 @@
     }
     const overdueFacts = state.facturas.filter(f => getFacturaVencimientoStatus(f).status === 'VENCIDA');
     const banner = document.getElementById('overdueAlertBanner');
-    const totalVenc = overdueFacts.reduce((acc, f) => acc + getFacturaSaldo(f), 0);
+    const totalVencUsd = overdueFacts.filter(f => !isFacturaJpy(f)).reduce((acc, f) => acc + getFacturaSaldo(f), 0);
+    const totalVencJpy = overdueFacts.filter(f => isFacturaJpy(f)).reduce((acc, f) => acc + getFacturaSaldoJpy(f), 0);
+    const resumenTotales = [
+      totalVencUsd > 0 ? fmtMoney(totalVencUsd) : '',
+      totalVencJpy > 0 ? fmtJpy(totalVencJpy) : ''
+    ].filter(Boolean).join(' + ') || '$0.00';
 
-    document.getElementById('kpiVencidasSub').textContent = `${overdueFacts.length} vencidas (${fmtMoney(totalVenc)})`;
+    document.getElementById('kpiVencidasSub').textContent = `${overdueFacts.length} vencidas (${resumenTotales})`;
 
     if (overdueFacts.length > 0) {
       banner.classList.add('visible');
       document.getElementById('overdueAlertTitle').textContent =
-        `⚠️ Aviso de Cartera: Tiene ${overdueFacts.length} factura(s) vencida(s) por ${fmtMoney(totalVenc)}`;
-      const nums = overdueFacts.slice(0, 5).map(f => `${f.numero} (${f.cliente}: ${fmtMoney(getFacturaSaldo(f))})`).join(' | ');
+        `⚠️ Aviso de Cartera: Tiene ${overdueFacts.length} factura(s) vencida(s) por ${resumenTotales}`;
+      const nums = overdueFacts.slice(0, 5).map(f => `${f.numero} (${f.cliente}: ${getFacturaSaldoDisplay(f)})`).join(' | ');
       document.getElementById('overdueAlertSub').textContent = nums + (overdueFacts.length > 5 ? ' ...' : '');
     } else {
       banner.classList.remove('visible');
