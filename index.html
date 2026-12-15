@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Z-i65p5R7z-3O5vXrmtEjPEfD7A7upt5JYxg8g2poXKyRZAuM0P66S2WksMYAwL1KGC2qgvNKrDWH0qzgJV2_4Tz4dNFv_CnyB8v67Jx-pdugxHqFIpWqj21hpNnclJWKhmldYbj3fn6Ac6sJsIxurmB4GWqaU1F63pQ0OQKBiwiOC3rAQbkMqRyhfVMsSSMcCVxmcIahE4sfBwOcxP1rQxyyTxpy6N2D8vJE8PlP2Spro00W750PcZOaqh0Z9pgHO7I3w1KdH05EJE1_2cC34pqmasAMUeI3fyxoUZkswMcDtyT7uZkIEg9t8lMgChYGAm3FS4-9bL2zs1KSkCmJtcaT5zRKhCBJTNtunAkyfXORp_jiavyvCVPxSuw-rXY" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05UbGhOVFEyTmpVME5HVTRNVE0zTURBd05qWXlZV1F5T1dSaFlXTmtZakE0T0RSaVkyWmxOak14TXpoa05tSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE4Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=w0UUxNebwfi2ayZ3HQ1S3wSKT2Mgzju9Z1W8eTUlR_PS4YmngguYa2NlbG63vQNWdrrB9EnjtdOEObfWE7qg0X2WY4nSyg6CH0EZ7-FZroP_7_Pj44OnGEWzxZo8Qe-tTndeSZYaoURCbJ981Lu8uMaAEG8TYKrdICDbfmKV7KS87eNXqp-p93hVpo_f6_D3XSpBDIa-xUhi-JRuQXNY_ONsl-taRm1XP7iCf5eBOBy20wImciCr3jvDTO3g7aYXsIunWrrVqMbi5OtgglTAVgGe0wq5iCV_KYADNm-zYrcHByw-23dKFy1wqWLqBDJuS54v2TJ8nitmhAx0HXRSmhHL3SocGuP-IRF-jRkCBxYeUjV3NnA5jK4IDZrutflB" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM1pXVTVNVGs1WkRKbVlUSXpNVFpqTURBd05qWXlZakUyTTJJd05XVTVNREE0T0RSaVkyTmtaVEl3TXpVM05qQVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE5Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -1162,19 +1162,26 @@
       <form id="factForm" onsubmit="saveFactura(event)">
         <input type="hidden" id="factEditId">
         <div class="form-grid">
-          <div class="form-section-title">Datos de Factura, Vendedor y Mercadería</div>
+          <div class="form-section-title">Datos de Factura o Nota de Crédito Independiente, Vendedor y Mercadería</div>
           <div class="form-group">
-            <label>Vincular a Confirmación (Opcional)</label>
-            <select id="factConfId" onchange="onSelectConfirmacionForFactura()">
-              <option value="">-- Factura Directa (Sin Orden previa) --</option>
+            <label>Tipo de Documento *</label>
+            <select id="factTipoDoc" onchange="onChangeFactTipoDoc()">
+              <option value="FACTURA" selected>Factura (Commercial Invoice)</option>
+              <option value="NOTA_CREDITO">Nota de Crédito Independiente (Sin Factura)</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Fecha Factura *</label>
+            <label>Vincular a Confirmación (Opcional)</label>
+            <select id="factConfId" onchange="onSelectConfirmacionForFactura()">
+              <option value="">-- Directa (Sin Orden previa) --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="factFechaLabel">Fecha Factura *</label>
             <input type="date" id="factFecha" required>
           </div>
           <div class="form-group">
-            <label>N.º Factura (Invoice) *</label>
+            <label id="factNumeroLabel">N.º Factura (Invoice) *</label>
             <input type="text" id="factNumero" placeholder="Ej. LPG27C0045" required>
           </div>
           <div class="form-group">
@@ -1319,8 +1326,8 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Fecha Cobro Comisión</label>
-            <input type="date" id="factFechaCobroCom">
+            <label>Fecha Cobro Comisión (AA-MM)</label>
+            <input type="text" id="factFechaCobroCom" placeholder="Ej. 27-01" maxlength="7" oninput="normalizeCobroComFieldInput(this)">
           </div>
           <div class="form-group">
             <label>Estado Comisión</label>
@@ -1375,15 +1382,67 @@
         <span>Listado de Facturas Emitidas</span>
         <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
       </h2>
-      <div class="filter-bar">
-        <input type="text" id="filterFactSearch" placeholder="Buscar factura, orden, cliente, vendedor, BL..." oninput="renderFacturas()">
-        <select id="filterFactSaldo" onchange="renderFacturas()">
-          <option value="">Todas las facturas</option>
-          <option value="VENCIDA">⚠️ Vencidas (Con Saldo)</option>
-          <option value="POR_VENCER">Por Vencer (Próximos 15 días)</option>
-          <option value="CON_SALDO">Con Saldo Pendiente</option>
-          <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
-        </select>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda de Facturas y Notas de Crédito</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span id="factFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 docs • Total: $0.00</span>
+            <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosFacturas()">✕ Limpiar Filtros</button>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">1. Exportador</label>
+            <select id="filterFactExportador" onchange="onChangeFactCascadingFilter('exportador')">
+              <option value="">Todos los exportadores</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">2. Cliente</label>
+            <select id="filterFactCliente" onchange="onChangeFactCascadingFilter('cliente')">
+              <option value="">Todos los clientes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">3. Marca</label>
+            <select id="filterFactMarca" onchange="onChangeFactCascadingFilter('marca')">
+              <option value="">Todas las marcas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">4. Producto / Mercadería</label>
+            <select id="filterFactProducto" onchange="renderFacturas()">
+              <option value="">Todos los productos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Año Factura</label>
+            <select id="filterFactYear" onchange="onChangeFactCascadingFilter('year')">
+              <option value="">Todos los años</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">Mes Cobro Com. (AA-MM)</label>
+            <select id="filterFactCobroCom" onchange="renderFacturas()">
+              <option value="">Todos los meses</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Estado Cartera / Doc.</label>
+            <select id="filterFactSaldo" onchange="renderFacturas()">
+              <option value="">Todas las facturas y NC</option>
+              <option value="VENCIDA">⚠️ Vencidas (Con Saldo)</option>
+              <option value="POR_VENCER">Por Vencer (Próximos 15 días)</option>
+              <option value="CON_SALDO">Con Saldo Pendiente</option>
+              <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
+              <option value="NOTA_CREDITO">🧾 Solo Notas de Crédito Indep.</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="font-size:0.74rem;">Búsqueda Rápida (N.º Factura, NC, Orden, Vendedor, BL...)</label>
+            <input type="text" id="filterFactSearch" placeholder="Escribe factura, NC, orden, vendedor o palabra clave..." oninput="renderFacturas()">
+          </div>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -2170,12 +2229,14 @@
       usdInput.style.background = '#f0fdf4';
       usdInput.style.color = '#166534';
       usdInput.style.fontWeight = '700';
-      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD Convertido) *' : 'Monto Facturado (USD Convertido) *');
+      const isNC = prefix === 'fact' && document.getElementById('factTipoDoc') && document.getElementById('factTipoDoc').value === 'NOTA_CREDITO';
+      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD Convertido) *' : (isNC ? 'Monto Nota de Crédito (USD Convertido) *' : 'Monto Facturado (USD Convertido) *'));
     } else {
       usdInput.readOnly = false;
       usdInput.style.background = '#ffffff';
       usdInput.style.color = 'var(--text)';
-      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD) *' : 'Monto Facturado (USD) *');
+      const isNC = prefix === 'fact' && document.getElementById('factTipoDoc') && document.getElementById('factTipoDoc').value === 'NOTA_CREDITO';
+      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD) *' : (isNC ? 'Monto Nota de Crédito (USD) *' : 'Monto Facturado (USD) *'));
     }
 
     if (prefix === 'fact') {
@@ -2275,6 +2336,13 @@
 
   // --- DETECCIÓN DE VENCIMIENTO DE FACTURAS ---
   function getFacturaVencimientoStatus(f) {
+    if (isStandaloneCreditNote(f)) {
+      const saldoAbs = Math.abs(getFacturaSaldo(f));
+      if (saldoAbs <= 0.009) {
+        return { status: 'PAGADA', daysDiff: 0, label: '🧾 NC Aplicada', badgeClass: 'badge-complete' };
+      }
+      return { status: 'NOTA_CREDITO', daysDiff: null, label: '🧾 Nota de Crédito', badgeClass: 'badge-soon' };
+    }
     const saldo = getFacturaSaldo(f);
     if (saldo <= 0.009) {
       return { status: 'PAGADA', daysDiff: 0, label: 'Saldada', badgeClass: 'badge-complete' };
@@ -3814,7 +3882,7 @@
     if (p.pagos) document.getElementById('factPagos').value = formatNumberDisplay(p.pagos);
     if (p.notaCredito) document.getElementById('factNotaCredito').value = formatNumberDisplay(p.notaCredito);
     if (p.comPct !== undefined) document.getElementById('factComPct').value = Number(p.comPct).toFixed(2);
-    if (p.fechaCobroCom) document.getElementById('factFechaCobroCom').value = p.fechaCobroCom;
+    if (p.fechaCobroCom) document.getElementById('factFechaCobroCom').value = formatCobroComYYMM(p.fechaCobroCom);
     if (p.fechaEmbarque) document.getElementById('factFechaEmbarque').value = p.fechaEmbarque;
     if (p.credito !== undefined && p.credito !== '') {
       document.getElementById('factCredito').value = p.credito;
@@ -4072,6 +4140,66 @@
     return 'SIN ASIGNAR';
   }
 
+  function formatCobroComYYMM(val) {
+    if (!val) return '';
+    const s = String(val).trim();
+    if (!s) return '';
+    // Already YY-MM (e.g. 27-01)
+    let m = s.match(/^(\d{2})-(\d{1,2})$/);
+    if (m) return `${m[1]}-${m[2].padStart(2, '0')}`;
+    // YYYY-MM or YYYY-MM-DD (e.g. 2027-03-01 -> 27-03)
+    m = s.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
+    if (m) return `${m[1].slice(2)}-${m[2].padStart(2, '0')}`;
+    // MM/YY or MM-YY or MM/YYYY (e.g. 01/27 or 01/2027)
+    m = s.match(/^(\d{1,2})[\/-](\d{2,4})$/);
+    if (m) {
+      const yy = m[2].length === 4 ? m[2].slice(2) : m[2];
+      return `${yy}-${m[1].padStart(2, '0')}`;
+    }
+    return s;
+  }
+
+  function parseCobroComYearMonth(val) {
+    const norm = formatCobroComYYMM(val);
+    const m = norm.match(/^(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    return { yyyy: '20' + m[1], yy: m[1], mm: m[2], yymm: norm };
+  }
+
+  function normalizeCobroComFieldInput(el) {
+    let v = el.value.replace(/[^0-9-]/g, '');
+    if (v.length === 2 && !v.includes('-') && el.dataset.prevLen !== '3') {
+      v = v + '-';
+    }
+    el.dataset.prevLen = String(v.length);
+    el.value = v.slice(0, 7);
+  }
+
+  function isStandaloneCreditNote(f) {
+    return Boolean(f && f.tipoDoc === 'NOTA_CREDITO');
+  }
+
+  function onChangeFactTipoDoc() {
+    const tipoEl = document.getElementById('factTipoDoc');
+    if (!tipoEl) return;
+    const isNC = tipoEl.value === 'NOTA_CREDITO';
+    const isJpy = document.getElementById('factMoneda').value === 'JPY';
+    document.getElementById('factFechaLabel').textContent = isNC ? 'Fecha Nota de Crédito *' : 'Fecha Factura *';
+    document.getElementById('factNumeroLabel').textContent = isNC ? 'N.º Nota de Crédito *' : 'N.º Factura (Invoice) *';
+    document.getElementById('factNumero').placeholder = isNC ? 'Ej. NC-2026-001' : 'Ej. LPG27C0045';
+    const jpyLbl = document.querySelector('#factMontoJpyGroup label');
+    if (jpyLbl) jpyLbl.textContent = isNC ? 'Monto Nota de Crédito en Yenes (¥) *' : 'Monto Factura en Yenes (¥) *';
+    const usdLbl = document.getElementById('factMontoUsdLabel');
+    if (usdLbl) {
+      if (isNC) {
+        usdLbl.textContent = isJpy ? 'Monto Nota de Crédito (USD Convertido) *' : 'Monto Nota de Crédito (USD) *';
+      } else {
+        usdLbl.textContent = isJpy ? 'Monto Facturado (USD Convertido) *' : 'Monto Facturado (USD) *';
+      }
+    }
+    recalcFacturaAll();
+  }
+
   function isFacturaJpy(f) {
     if (!f) return false;
     if (f.moneda === 'JPY') return true;
@@ -4109,6 +4237,11 @@
   }
 
   function getFacturaSaldo(f) {
+    if (isStandaloneCreditNote(f)) {
+      const monto = Math.abs(Number(f.monto) || 0);
+      const aplicado = (Number(f.anticipo) || 0) + (Number(f.pagos) || 0) + (Number(f.notaCredito) || 0);
+      return parseFloat((-(monto - aplicado)).toFixed(2));
+    }
     const monto = Number(f.monto) || 0;
     const anticipo = Number(f.anticipo) || 0;
     const pagos = Number(f.pagos) || 0;
@@ -4117,18 +4250,23 @@
   }
 
   function calcSaldoFactura() {
+    const isNC = document.getElementById('factTipoDoc') && document.getElementById('factTipoDoc').value === 'NOTA_CREDITO';
     const monto = parseMoney(document.getElementById('factMonto').value);
     const anticipo = parseMoney(document.getElementById('factAnticipo').value);
     const pagos = parseMoney(document.getElementById('factPagos').value);
     const nc = parseMoney(document.getElementById('factNotaCredito').value);
-    const saldo = monto - anticipo - pagos - nc;
+    const saldo = isNC ? -(monto - anticipo - pagos - nc) : (monto - anticipo - pagos - nc);
     document.getElementById('factSaldo').value = formatNumberDisplay(saldo);
   }
 
   let factComTiersState = [];
 
   function getFactBaseComisionable() {
+    const isNC = document.getElementById('factTipoDoc') && document.getElementById('factTipoDoc').value === 'NOTA_CREDITO';
     const monto = parseMoney(document.getElementById('factMonto').value);
+    if (isNC) {
+      return -Math.abs(parseFloat(monto.toFixed(2)));
+    }
     const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
     const nc = descontarNc ? parseMoney(document.getElementById('factNotaCredito').value) : 0;
     return Math.max(0, parseFloat((monto - nc).toFixed(2)));
@@ -4364,8 +4502,10 @@
     const factNotaCreditoJpy = factMoneda === 'JPY' ? parseMoney(document.getElementById('factNotaCreditoJpy').value) : 0;
     const factNotaCreditoTc = factMoneda === 'JPY' ? parseMoney(document.getElementById('factNotaCreditoTc').value) : 0;
 
+    const factTipoDoc = document.getElementById('factTipoDoc') ? document.getElementById('factTipoDoc').value : 'FACTURA';
     const item = {
       id: recordId,
+      tipoDoc: factTipoDoc,
       confId: document.getElementById('factConfId').value,
       fecha: document.getElementById('factFecha').value,
       numero: document.getElementById('factNumero').value.trim(),
@@ -4408,7 +4548,7 @@
       comUsd: document.getElementById('factMultiComToggle').checked
         ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
         : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2)),
-      fechaCobroCom: document.getElementById('factFechaCobroCom').value,
+      fechaCobroCom: formatCobroComYYMM(document.getElementById('factFechaCobroCom').value),
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
       credito: creditoRaw !== '' ? parseInt(creditoRaw, 10) : '',
@@ -4437,6 +4577,10 @@
   function resetFactForm(preserveStagedFile = false) {
     document.getElementById('factForm').reset();
     document.getElementById('factEditId').value = '';
+    if (document.getElementById('factTipoDoc')) {
+      document.getElementById('factTipoDoc').value = 'FACTURA';
+      onChangeFactTipoDoc();
+    }
     document.getElementById('factComPct').value = '3.00';
     factComTiersState = [];
     if (document.getElementById('factComDescontarNcToggle')) {
@@ -4556,6 +4700,10 @@
     const f = state.facturas.find(x => x.id === id);
     if (!f) return;
     document.getElementById('factEditId').value = f.id;
+    if (document.getElementById('factTipoDoc')) {
+      document.getElementById('factTipoDoc').value = isStandaloneCreditNote(f) ? 'NOTA_CREDITO' : 'FACTURA';
+      onChangeFactTipoDoc();
+    }
     document.getElementById('factConfId').value = f.confId || '';
     document.getElementById('factFecha').value = f.fecha;
     document.getElementById('factNumero').value = f.numero;
@@ -4612,7 +4760,7 @@
           : 'Comisión (USD)';
       }
     }
-    document.getElementById('factFechaCobroCom').value = f.fechaCobroCom || '';
+    document.getElementById('factFechaCobroCom').value = formatCobroComYYMM(f.fechaCobroCom || '');
     document.getElementById('factEstadoCom').value = f.estadoCom || 'PENDIENTE';
     document.getElementById('factFechaEmbarque').value = f.fechaEmbarque || f.etd || '';
     document.getElementById('factCredito').value = f.credito !== undefined ? f.credito : '';
@@ -4636,7 +4784,7 @@
     }
     renderFactDocSlots();
 
-    document.getElementById('factFormTitle').textContent = 'Editando Factura: ' + f.numero;
+    document.getElementById('factFormTitle').textContent = (isStandaloneCreditNote(f) ? 'Editando Nota de Crédito: ' : 'Editando Factura: ') + f.numero;
     document.getElementById('factCancelBtn').style.display = 'inline-flex';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -4654,10 +4802,10 @@
     if (!actualmenteCobrada) {
       f.estadoCom = 'COBRADA';
       if (!f.fechaCobroCom) {
-        const hoy = new Date().toISOString().slice(0, 10);
-        const fechaIng = prompt('Confirme o ingrese la Fecha de Comisión (AAAA-MM-DD):', hoy);
+        const hoyYYMM = formatCobroComYYMM(new Date().toISOString().slice(0, 10));
+        const fechaIng = prompt('Confirme o ingrese el Mes de Cobro de Comisión (AA-MM, ej. 27-01):', hoyYYMM);
         if (fechaIng !== null && fechaIng.trim() !== '') {
-          f.fechaCobroCom = fechaIng.trim();
+          f.fechaCobroCom = formatCobroComYYMM(fechaIng.trim());
         }
       }
     } else {
@@ -4669,10 +4817,10 @@
   function editarFechaComision(factId) {
     const f = state.facturas.find(x => x.id === factId);
     if (!f) return;
-    const hoy = new Date().toISOString().slice(0, 10);
-    const fechaIng = prompt('Ingrese la Fecha de Comisión (AAAA-MM-DD):', f.fechaCobroCom || hoy);
+    const hoyYYMM = formatCobroComYYMM(new Date().toISOString().slice(0, 10));
+    const fechaIng = prompt('Ingrese el Mes de Cobro de Comisión (AA-MM, ej. 27-01):', formatCobroComYYMM(f.fechaCobroCom || '') || hoyYYMM);
     if (fechaIng === null) return;
-    f.fechaCobroCom = fechaIng.trim();
+    f.fechaCobroCom = formatCobroComYYMM(fechaIng.trim());
     saveState();
   }
 
@@ -4703,7 +4851,7 @@
   function getFacturadoPorConf(confId) {
     return state.facturas
       .filter(f => f.confId === confId)
-      .reduce((acc, f) => acc + (Number(f.monto) || 0), 0);
+      .reduce((acc, f) => acc + (isStandaloneCreditNote(f) ? -(Number(f.monto) || 0) : (Number(f.monto) || 0)), 0);
   }
 
   function getConfComUsd(c) {
@@ -4809,44 +4957,214 @@
     }
   }
 
-  function renderFacturas() {
-    const q = document.getElementById('filterFactSearch').value.toLowerCase();
-    const saldoFilter = document.getElementById('filterFactSaldo').value;
-    const tbody = document.getElementById('factTableBody');
-    tbody.innerHTML = '';
+  function populateFactSearchSelects() {
+    const selExp = document.getElementById('filterFactExportador');
+    const selCli = document.getElementById('filterFactCliente');
+    const selMar = document.getElementById('filterFactMarca');
+    const selProd = document.getElementById('filterFactProducto');
+    const selYear = document.getElementById('filterFactYear');
+    const selCobro = document.getElementById('filterFactCobroCom');
+    if (!selExp || !selCli || !selMar || !selProd) return;
 
-    state.facturas.forEach(f => {
+    const curYear = selYear ? selYear.value : '';
+    const curExp = selExp.value;
+    const curCli = selCli.value;
+    const curMar = selMar.value;
+    const curProd = selProd.value;
+    const curCobro = selCobro ? selCobro.value : '';
+
+    // Populate Year select dynamically
+    if (selYear) {
+      const fYears = new Set(['2025', '2026', '2027']);
+      state.facturas.forEach(f => {
+        if (f.fecha && f.fecha.length >= 4) fYears.add(f.fecha.slice(0, 4));
+      });
+      selYear.innerHTML = '<option value="">Todos los años</option>';
+      Array.from(fYears).sort((a, b) => b.localeCompare(a)).forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = 'Año ' + y;
+        selYear.appendChild(opt);
+      });
+      if (curYear && fYears.has(curYear)) selYear.value = curYear;
+    }
+
+    const activeYear = selYear ? selYear.value : '';
+    const baseYearList = state.facturas.filter(f => !activeYear || (f.fecha || '').startsWith(activeYear));
+
+    // 1. Exportadores
+    const expSet = new Set();
+    baseYearList.forEach(f => {
+      const v = (f.exportador || '').trim().toUpperCase();
+      if (v) expSet.add(v);
+    });
+    selExp.innerHTML = '<option value="">Todos los exportadores</option>';
+    Array.from(expSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selExp.appendChild(opt);
+    });
+    if (curExp && expSet.has(curExp)) selExp.value = curExp;
+
+    // 2. Clientes
+    const afterExp = baseYearList.filter(f => !selExp.value || (f.exportador || '').trim().toUpperCase() === selExp.value);
+    const cliSet = new Set();
+    afterExp.forEach(f => {
+      const v = (f.cliente || '').trim().toUpperCase();
+      if (v) cliSet.add(v);
+    });
+    selCli.innerHTML = '<option value="">Todos los clientes</option>';
+    Array.from(cliSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selCli.appendChild(opt);
+    });
+    if (curCli && cliSet.has(curCli)) selCli.value = curCli;
+
+    // 3. Marcas
+    const afterCli = afterExp.filter(f => !selCli.value || (f.cliente || '').trim().toUpperCase() === selCli.value);
+    const marSet = new Set();
+    afterCli.forEach(f => {
+      const v = (f.marca || '').trim().toUpperCase();
+      if (v) marSet.add(v);
+    });
+    selMar.innerHTML = '<option value="">Todas las marcas</option>';
+    Array.from(marSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selMar.appendChild(opt);
+    });
+    if (curMar && marSet.has(curMar)) selMar.value = curMar;
+
+    // 4. Productos
+    const afterMar = afterCli.filter(f => !selMar.value || (f.marca || '').trim().toUpperCase() === selMar.value);
+    const prodSet = new Set();
+    afterMar.forEach(f => {
+      const v = (f.mercaderia || '').trim().toUpperCase();
+      if (v) prodSet.add(v);
+    });
+    selProd.innerHTML = '<option value="">Todos los productos</option>';
+    Array.from(prodSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selProd.appendChild(opt);
+    });
+    if (curProd && prodSet.has(curProd)) selProd.value = curProd;
+
+    // 5. Mes Cobro Comisión (AA-MM)
+    if (selCobro) {
+      const cobroSet = new Set();
+      state.facturas.forEach(f => {
+        const yymm = formatCobroComYYMM(f.fechaCobroCom || '');
+        if (yymm) cobroSet.add(yymm);
+      });
+      selCobro.innerHTML = '<option value="">Todos los meses</option>';
+      Array.from(cobroSet).sort().forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = v;
+        selCobro.appendChild(opt);
+      });
+      if (curCobro && cobroSet.has(curCobro)) selCobro.value = curCobro;
+    }
+  }
+
+  function onChangeFactCascadingFilter(source) {
+    populateFactSearchSelects();
+    renderFacturas();
+  }
+
+  function limpiarFiltrosFacturas() {
+    document.getElementById('filterFactExportador').value = '';
+    document.getElementById('filterFactCliente').value = '';
+    document.getElementById('filterFactMarca').value = '';
+    document.getElementById('filterFactProducto').value = '';
+    document.getElementById('filterFactYear').value = '';
+    document.getElementById('filterFactCobroCom').value = '';
+    document.getElementById('filterFactSaldo').value = '';
+    document.getElementById('filterFactSearch').value = '';
+    populateFactSearchSelects();
+    renderFacturas();
+  }
+
+  function getFilteredFacturas() {
+    const yearFilter = (document.getElementById('filterFactYear')?.value || '').trim();
+    const expFilter = (document.getElementById('filterFactExportador')?.value || '').trim().toUpperCase();
+    const cliFilter = (document.getElementById('filterFactCliente')?.value || '').trim().toUpperCase();
+    const marFilter = (document.getElementById('filterFactMarca')?.value || '').trim().toUpperCase();
+    const prodFilter = (document.getElementById('filterFactProducto')?.value || '').trim().toUpperCase();
+    const cobroFilter = (document.getElementById('filterFactCobroCom')?.value || '').trim();
+    const q = (document.getElementById('filterFactSearch')?.value || '').toLowerCase();
+    const saldoFilter = (document.getElementById('filterFactSaldo')?.value || '').trim();
+
+    return state.facturas.filter(f => {
+      if (yearFilter && !(f.fecha || '').startsWith(yearFilter)) return false;
+      if (expFilter && (f.exportador || '').trim().toUpperCase() !== expFilter) return false;
+      if (cliFilter && (f.cliente || '').trim().toUpperCase() !== cliFilter) return false;
+      if (marFilter && (f.marca || '').trim().toUpperCase() !== marFilter) return false;
+      if (prodFilter && (f.mercaderia || '').trim().toUpperCase() !== prodFilter) return false;
+      const cobroYYMM = formatCobroComYYMM(f.fechaCobroCom || '');
+      if (cobroFilter && cobroYYMM !== cobroFilter) return false;
+
+      const saldoVal = getFacturaSaldo(f);
+      const vencInfo = getFacturaVencimientoStatus(f);
+      if (saldoFilter === 'VENCIDA' && vencInfo.status !== 'VENCIDA') return false;
+      if (saldoFilter === 'POR_VENCER' && vencInfo.status !== 'POR_VENCER') return false;
+      if (saldoFilter === 'CON_SALDO' && saldoVal <= 0.009) return false;
+      if (saldoFilter === 'PAGADA' && Math.abs(saldoVal) > 0.009) return false;
+      if (saldoFilter === 'NOTA_CREDITO' && !isStandaloneCreditNote(f)) return false;
+
       const conf = state.confirmaciones.find(c => c.id === f.confId);
       const refLabel = conf
         ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
         : (f.pedidoRef || 'Directa');
       const vendLabel = getFacturaVendedor(f);
       const embVal = f.fechaEmbarque || f.etd || '-';
+      const vencVal = f.fechaVencimiento || '-';
+      const blob = `${f.numero} ${refLabel} ${f.cliente} ${vendLabel} ${f.codigoAU} ${f.marca} ${f.mercaderia} ${f.exportador} ${f.bl} ${embVal} ${vencVal} ${cobroYYMM}`.toLowerCase();
+      if (q && !blob.includes(q)) return false;
+
+      return true;
+    });
+  }
+
+  function renderFacturas() {
+    const tbody = document.getElementById('factTableBody');
+    tbody.innerHTML = '';
+
+    let filteredCount = 0;
+    let filteredNetMonto = 0;
+
+    getFilteredFacturas().forEach(f => {
+      const isNC = isStandaloneCreditNote(f);
+      const conf = state.confirmaciones.find(c => c.id === f.confId);
+      const refLabel = conf
+        ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
+        : (f.pedidoRef || (isNC ? 'NC Independiente' : 'Directa'));
+      const vendLabel = getFacturaVendedor(f);
+      const embVal = f.fechaEmbarque || f.etd || '-';
       const credVal = f.credito !== undefined && f.credito !== '' ? `${f.credito} d` : '-';
       const vencVal = f.fechaVencimiento || '-';
       const saldoVal = getFacturaSaldo(f);
       const vencInfo = getFacturaVencimientoStatus(f);
-
-      if (saldoFilter === 'VENCIDA' && vencInfo.status !== 'VENCIDA') return;
-      if (saldoFilter === 'POR_VENCER' && vencInfo.status !== 'POR_VENCER') return;
-      if (saldoFilter === 'CON_SALDO' && saldoVal <= 0.009) return;
-      if (saldoFilter === 'PAGADA' && saldoVal > 0.009) return;
+      const cobroYYMM = formatCobroComYYMM(f.fechaCobroCom || '');
 
       const cobrada = isFacturaComCobrada(f);
       const estadoComBadge = cobrada
         ? '<span class="badge badge-complete">Cobrada</span>'
         : '<span class="badge badge-pending">Por Cobrar</span>';
 
-      const saldoStyle = saldoVal > 0.009
-        ? 'color:var(--danger); font-weight:700;'
-        : 'color:var(--success); font-weight:700;';
-
-      const blob = `${f.numero} ${refLabel} ${f.cliente} ${vendLabel} ${f.codigoAU} ${f.marca} ${f.exportador} ${f.bl} ${embVal} ${vencVal} ${f.fechaCobroCom || ''}`.toLowerCase();
-      if (q && !blob.includes(q)) return;
+      const saldoStyle = isNC
+        ? 'color:#b45309; font-weight:700;'
+        : (saldoVal > 0.009 ? 'color:var(--danger); font-weight:700;' : 'color:var(--success); font-weight:700;');
 
       const tr = document.createElement('tr');
       if (vencInfo.status === 'VENCIDA') tr.classList.add('row-overdue');
-      else if (vencInfo.status === 'POR_VENCER') tr.classList.add('row-due-soon');
+      else if (vencInfo.status === 'POR_VENCER' || isNC) tr.classList.add('row-due-soon');
 
       // Menú compacto de documentos adjuntos (1 solo botón discreto al lado del número de factura)
       let docsBadgesHtml = '';
@@ -4860,7 +5178,7 @@
       } else if (f.hasFile) {
         docEntries.push({
           fileId: f.id,
-          label: 'Factura',
+          label: isNC ? 'Nota Crédito' : 'Factura',
           fileName: f.fileName || f.numero
         });
       }
@@ -4884,6 +5202,8 @@
       }
 
       const factNumCellHtml = `<strong>${f.numero}</strong>${docsBadgesHtml}`;
+      const montoDisplayStr = isNC ? `-${fmtMoney(f.monto)}` : fmtMoney(f.monto);
+      const montoStyleStr = isNC ? 'font-weight:700; color:#b45309;' : 'font-weight:700;';
 
       tr.innerHTML = `
         <td><span class="badge ${vencInfo.badgeClass}">${vencInfo.label}</span></td>
@@ -4895,7 +5215,7 @@
         <td>${vendLabel}</td>
         <td><span class="badge" style="background:#e2e8f0">${f.codigoAU}</span></td>
         <td>${f.marca} — ${f.mercaderia}</td>
-        <td class="num" style="font-weight:700">${fmtMoney(f.monto)}${(f.moneda === 'JPY' && f.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted); font-weight:400;">¥${Math.round(f.montoJpy).toLocaleString('en-US')} (TC: ${f.tipoCambio})</div>` : ''}</td>
+        <td class="num" style="${montoStyleStr}">${montoDisplayStr}${(f.moneda === 'JPY' && f.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted); font-weight:400;">${isNC ? '-' : ''}¥${Math.round(f.montoJpy).toLocaleString('en-US')} (TC: ${f.tipoCambio})</div>` : ''}</td>
         <td class="num">${fmtMoney(f.anticipo || 0)}${(f.moneda === 'JPY' && f.anticipoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(f.anticipoJpy).toLocaleString('en-US')} (TC: ${f.anticipoTc})</div>` : ''}</td>
         <td>${f.fechaPagoAnticipo || '-'}</td>
         <td class="num">${fmtMoney(f.pagos || 0)}${(f.moneda === 'JPY' && f.pagosJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(f.pagosJpy).toLocaleString('en-US')} (TC: ${f.pagosTc})</div>` : ''}</td>
@@ -4908,8 +5228,8 @@
         <td>${f.bl || '-'} / ${f.contenedor || '-'}</td>
         <td>${f.eta || '-'}</td>
         <td><span class="badge badge-partial">${f.estadoDoc}</span></td>
-        <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
-        <td><strong>${f.fechaCobroCom || '-'}</strong></td>
+        <td class="num" style="${Number(f.comUsd) < 0 ? 'color:#b45309; font-weight:700;' : ''}">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
+        <td><strong>${cobroYYMM || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
           ${vencInfo.status === 'POR_VENCER' ? `<button class="btn btn-warn btn-sm" onclick="abrirAvisoCliente('${f.id}')">✉️ Avisar a Cliente</button>` : ''}
@@ -4919,7 +5239,14 @@
         </td>
       `;
       tbody.appendChild(tr);
+      filteredCount++;
+      filteredNetMonto += isNC ? -(Number(f.monto) || 0) : (Number(f.monto) || 0);
     });
+
+    const sumBadge = document.getElementById('factFilteredSummary');
+    if (sumBadge) {
+      sumBadge.textContent = `${filteredCount} ${filteredCount === 1 ? 'documento' : 'documentos'} • Total Neto: ${fmtMoney(filteredNetMonto)}`;
+    }
   }
 
   // --- 3. COMISIONES POR COBRAR POR MES (ENERO A DICIEMBRE) ---
@@ -4966,7 +5293,7 @@
           <td class="num" style="font-weight:700">${fmtMoney(montoFact)}</td>
           <td>${embVal}</td>
           <td>${vencVal}</td>
-          <td>${f.fechaCobroCom || '-'}</td>
+          <td>${formatCobroComYYMM(f.fechaCobroCom || '') || '-'}</td>
           <td>${estadoBadge}</td>
           <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
           <td>${btnAccion}</td>
@@ -5029,12 +5356,11 @@
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
-      const dateStr = (f.fechaCobroCom || '').trim();
-      if (!dateStr || dateStr.length < 7) return;
-      const [yy, mm] = dateStr.slice(0, 7).split('-');
-      if (anioFilter !== 'ALL' && yy !== anioFilter) return;
+      const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
+      if (!parsedCobro) return;
+      if (anioFilter !== 'ALL' && parsedCobro.yyyy !== anioFilter) return;
 
-      const mIdx = parseInt(mm, 10) - 1;
+      const mIdx = parseInt(parsedCobro.mm, 10) - 1;
       if (mIdx >= 0 && mIdx < 12) {
         monthsData[mIdx].count += 1;
         monthsData[mIdx].comTotal += Number(f.comUsd) || 0;
@@ -5142,7 +5468,7 @@
           <td class="num" style="font-weight:700">${fmtMoney(montoFact)}</td>
           <td>${embVal}</td>
           <td><strong>${vencVal}</strong></td>
-          <td>${f.fechaCobroCom || '-'}</td>
+          <td>${formatCobroComYYMM(f.fechaCobroCom || '') || '-'}</td>
           <td>${estadoBadge}</td>
           <td class="num">${fmtMoney(baseCom)}</td>
           <td class="num" style="font-weight:700; color:${isFijo ? 'var(--success)' : 'var(--primary-light)'}">${fmtMoney(pagar)}</td>
@@ -5207,12 +5533,11 @@
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
-      const dateStr = (f.fechaCobroCom || '').trim();
-      if (!dateStr || dateStr.length < 7) return;
-      const [yy, mm] = dateStr.slice(0, 7).split('-');
-      if (anioFilter !== 'ALL' && yy !== anioFilter) return;
+      const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
+      if (!parsedCobro) return;
+      if (anioFilter !== 'ALL' && parsedCobro.yyyy !== anioFilter) return;
 
-      const mIdx = parseInt(mm, 10) - 1;
+      const mIdx = parseInt(parsedCobro.mm, 10) - 1;
       if (mIdx >= 0 && mIdx < 12) {
         const comVal = Number(f.comUsd) || 0;
         const vend = getFacturaVendedor(f);
@@ -5478,7 +5803,8 @@
           ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
           : (f.pedidoRef || 'Directa');
 
-        const monto = Number(f.monto) || 0;
+        const isNC = isStandaloneCreditNote(f);
+        const monto = isNC ? -(Number(f.monto) || 0) : (Number(f.monto) || 0);
         const anticipo = Number(f.anticipo) || 0;
         const pagos = Number(f.pagos) || 0;
         const nc = Number(f.notaCredito) || 0;
@@ -5623,7 +5949,7 @@
           codigoAU: f.codigoAU || '-',
           marca: (f.marca || '').trim().toUpperCase() || '-',
           mercaderia: (f.mercaderia || '').trim().toUpperCase() || '-',
-          monto: Number(f.monto) || 0
+          monto: isStandaloneCreditNote(f) ? -(Number(f.monto) || 0) : (Number(f.monto) || 0)
         });
       });
     }
@@ -6073,10 +6399,11 @@
     populateCodigoAUSelects();
     populateYearSelects();
     populateConfSearchSelects();
+    populateFactSearchSelects();
 
     const totalConf = state.confirmaciones.reduce((a, b) => a + (Number(b.monto) || 0), 0);
     const totalConfCom = state.confirmaciones.reduce((a, b) => a + getConfComUsd(b), 0);
-    const totalFact = state.facturas.reduce((a, b) => a + (Number(b.monto) || 0), 0);
+    const totalFact = state.facturas.reduce((a, b) => a + (isStandaloneCreditNote(b) ? -(Number(b.monto) || 0) : (Number(b.monto) || 0)), 0);
     const totalSaldoFact = state.facturas.reduce((a, b) => a + getFacturaSaldo(b), 0);
     const totalCom = state.facturas.reduce((a, b) => a + (Number(b.comUsd) || 0), 0);
 
@@ -6405,14 +6732,14 @@
           f.codigoAU || '',
           f.marca || '',
           f.mercaderia || '',
-          Number(f.monto) || 0,
+          isStandaloneCreditNote(f) ? -(Number(f.monto) || 0) : (Number(f.monto) || 0),
           Number(f.anticipo) || 0,
           Number(f.pagos) || 0,
           Number(f.notaCredito) || 0,
           getFacturaSaldo(f),
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0,
-          f.fechaCobroCom || '',
+          formatCobroComYYMM(f.fechaCobroCom || ''),
           isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
           f.fechaEmbarque || f.etd || '',
           f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
@@ -6545,7 +6872,7 @@
           exportador: (f.exportador || '').trim().toUpperCase() || 'SIN EXPORTADOR',
           cliente: (f.cliente || '').trim().toUpperCase() || 'SIN CLIENTE',
           marcaProd: `${(f.marca || '').trim().toUpperCase() || '-'} - ${(f.mercaderia || '').trim().toUpperCase() || '-'}`,
-          monto: Number(f.monto) || 0
+          monto: isStandaloneCreditNote(f) ? -(Number(f.monto) || 0) : (Number(f.monto) || 0)
         }));
     }
   }
@@ -6669,11 +6996,10 @@
       const cobrada = isFacturaComCobrada(f);
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
-      const dateStr = (f.fechaCobroCom || '').trim();
-      if (dateStr.length < 7) return;
-      const [yy, mm] = dateStr.slice(0, 7).split('-');
-      if (anioFilter !== 'ALL' && yy !== anioFilter) return;
-      const mIdx = parseInt(mm, 10) - 1;
+      const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
+      if (!parsedCobro) return;
+      if (anioFilter !== 'ALL' && parsedCobro.yyyy !== anioFilter) return;
+      const mIdx = parseInt(parsedCobro.mm, 10) - 1;
       if (mIdx >= 0 && mIdx < 12) monthsList[mIdx].facturas.push(f);
     });
 
@@ -6722,7 +7048,7 @@
           Number(f.monto) || 0,
           f.fechaEmbarque || f.etd || '',
           f.fechaVencimiento || '',
-          f.fechaCobroCom || '',
+          formatCobroComYYMM(f.fechaCobroCom || ''),
           isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0
@@ -6782,11 +7108,10 @@
       const cobrada = isFacturaComCobrada(f);
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
-      const dateStr = (f.fechaCobroCom || '').trim();
-      if (dateStr.length < 7) return;
-      const [yy, mm] = dateStr.slice(0, 7).split('-');
-      if (anioFilter !== 'ALL' && yy !== anioFilter) return;
-      const mIdx = parseInt(mm, 10) - 1;
+      const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
+      if (!parsedCobro) return;
+      if (anioFilter !== 'ALL' && parsedCobro.yyyy !== anioFilter) return;
+      const mIdx = parseInt(parsedCobro.mm, 10) - 1;
       if (mIdx >= 0 && mIdx < 12) {
         const comVal = Number(f.comUsd) || 0;
         const vend = getFacturaVendedor(f);
