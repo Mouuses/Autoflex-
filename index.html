@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=WiFMuLXNGGfO9GZx3KPWfmtLgxDkh9bVC7oI1UkMCedPj9vuCXFJA4Suqwd0GuPG5GvtXrwvtynVJjVM_rmWVy4SypBE9GafYBe67X-iepxgj2Qrp_jUM95lf9FPKWfG_eQc2ZAhn7RPwuvi5-zV0rZky6m9i7PfS_Kh6JDCUvLuqw2RB3N6j2CqSKWFsVyxrkbssigEU5hKhGNQLM4a5-Jgj4BtFyz_IV6HS7Yo8iTmOlN4-04qqduWryeOxMaKsuULumS5vJgWNypg-ZP_2DnwvbOvlZ5kuEnDI5yzk4gNrAQ9YQHwn2IyrTJDnTFxpIWuUhghexD0GkbO_RqE27I0fkmH7wLXDOYrzbqn4WM_gIYqk5WSbFU-MZAEsNVD" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeU1HRTRZV0ZqWVdaaE9ERmhPRFkwTURBd05qWXlZakZsTkdJeE5qa3lZakExWWpBNFptVmlOekV6T1dGallXTVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjI1Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xuNbaOvuDNTiYmAI-jlKbgKmjESFiIFEd_LsDbVkWyTymIPzM0HSn42ul_NnAN6SNszjwRTvwHwVz6ZpOpNYvwRyX3cA0m4Ytr-S1IudiOOLgiGPVpc8KWGI9KiJDwRKDSLhoQZMrT4Ap9VP19O6XFEc-dTb_B1EPPvBGB0sCcpkrfippIMMW_pgF0Zx8enCAOVT60nYDOMKlVYXMkOil0lM4IHYiPEhlYtr5_6Y-4U1QJk_iBtPdv1yGquT9U6Mfz2_8eljCT2pRYSG13J2mv_zYWWYBGclG71c49a19ufT0pTfiVQzcBhsMNtTCi4HcnsznDKLsxK_BS3nCTXsmNwEm7KNv0wUW_IpfBVzxSIP5AQFyOySH4ZtlaLnmfD-" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa016azJaRFJrTkRnMFlXVTNZMkl4TURBd05qWXlZakl3TWpWbFpUUXdNVEF4TXpBMllURXdZalV3TkdaallUVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjI2Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -1334,6 +1334,7 @@
           <div class="form-group">
             <label>Estado Comisión</label>
             <select id="factEstadoCom">
+              <option value="POR_ENVIAR">Por Enviar</option>
               <option value="PENDIENTE">Pendiente por Cobrar</option>
               <option value="COBRADA">Ya Cobrada</option>
             </select>
@@ -1439,6 +1440,9 @@
               <option value="POR_VENCER">Por Vencer (Próximos 15 días)</option>
               <option value="CON_SALDO">Con Saldo Pendiente</option>
               <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
+              <option value="COM_POR_ENVIAR">📤 Comisión Por Enviar</option>
+              <option value="COM_POR_COBRAR">⏳ Comisión Por Cobrar</option>
+              <option value="COM_COBRADA">✅ Comisión Cobrada</option>
               <option value="NOTA_CREDITO">🧾 Solo Notas de Crédito Indep.</option>
             </select>
           </div>
@@ -1500,8 +1504,9 @@
           <option value="ALL">Todos los Años (Enero - Diciembre Consolidado)</option>
         </select>
         <select id="comFiltroEstado" onchange="renderComisionesMes()">
-          <option value="PENDIENTE">Solo Por Cobrar (Pendientes)</option>
-          <option value="">Todas (Por Cobrar + Cobradas)</option>
+          <option value="PENDIENTE">Solo Por Cobrar (Pendientes + Por Enviar)</option>
+          <option value="POR_ENVIAR">Solo Por Enviar</option>
+          <option value="">Todas (Por Enviar + Por Cobrar + Cobradas)</option>
           <option value="COBRADA">Solo Ya Cobradas</option>
         </select>
         <select id="comDescargaMesSelect">
@@ -1551,7 +1556,8 @@
           <option value="ALL">Todos los Años (Enero - Diciembre Consolidado)</option>
         </select>
         <select id="comVendFiltroEstado" onchange="renderComisionesVendedor()">
-          <option value="">Todas las Comisiones (Pendientes + Cobradas)</option>
+          <option value="">Todas las Comisiones (Por Enviar + Pendientes + Cobradas)</option>
+          <option value="POR_ENVIAR">Solo Por Enviar</option>
           <option value="PENDIENTE">Solo Por Cobrar (Pendientes)</option>
           <option value="COBRADA">Solo Ya Cobradas</option>
         </select>
@@ -4456,6 +4462,27 @@
     return f.estadoCom === 'COBRADA';
   }
 
+  function getEstadoComLabel(f) {
+    const st = (f.estadoCom || 'PENDIENTE').toUpperCase();
+    if (st === 'COBRADA') return 'Cobrada';
+    if (st === 'POR_ENVIAR') return 'Por Enviar';
+    return 'Por Cobrar';
+  }
+
+  function cambiarEstadoComisionFactura(factId, nuevoEstado) {
+    const f = state.facturas.find(x => x.id === factId);
+    if (!f) return;
+    f.estadoCom = nuevoEstado;
+    if (nuevoEstado === 'COBRADA' && !f.fechaCobroCom) {
+      const hoyYYMM = formatCobroComYYMM(new Date().toISOString().slice(0, 10));
+      const fechaIng = prompt('Confirme o ingrese el Mes de Cobro de Comisión (AA-MM, ej. 27-01):', hoyYYMM);
+      if (fechaIng !== null && fechaIng.trim() !== '') {
+        f.fechaCobroCom = formatCobroComYYMM(fechaIng.trim());
+      }
+    }
+    saveState();
+  }
+
   async function saveFactura(e) {
     e.preventDefault();
     const editId = document.getElementById('factEditId').value;
@@ -5120,6 +5147,9 @@
       if (saldoFilter === 'POR_VENCER' && vencInfo.status !== 'POR_VENCER') return false;
       if (saldoFilter === 'CON_SALDO' && saldoVal <= 0.009) return false;
       if (saldoFilter === 'PAGADA' && Math.abs(saldoVal) > 0.009) return false;
+      if (saldoFilter === 'COM_POR_ENVIAR' && (f.estadoCom || 'PENDIENTE') !== 'POR_ENVIAR') return false;
+      if (saldoFilter === 'COM_POR_COBRAR' && (f.estadoCom || 'PENDIENTE') !== 'PENDIENTE') return false;
+      if (saldoFilter === 'COM_COBRADA' && (f.estadoCom || 'PENDIENTE') !== 'COBRADA') return false;
       if (saldoFilter === 'NOTA_CREDITO' && !isStandaloneCreditNote(f)) return false;
 
       const conf = state.confirmaciones.find(c => c.id === f.confId);
@@ -5157,10 +5187,20 @@
       const vencInfo = getFacturaVencimientoStatus(f);
       const cobroYYMM = formatCobroComYYMM(f.fechaCobroCom || '');
 
-      const cobrada = isFacturaComCobrada(f);
-      const estadoComBadge = cobrada
-        ? '<span class="badge badge-complete">Cobrada</span>'
-        : '<span class="badge badge-pending">Por Cobrar</span>';
+      const estComActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
+      const selectStyleCom = estComActual === 'COBRADA'
+        ? 'background:#dcfce7; color:#166534; border:1px solid #86efac;'
+        : (estComActual === 'POR_ENVIAR'
+          ? 'background:#dbeafe; color:#1e3a8a; border:1px solid #93c5fd;'
+          : 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;');
+      const estadoComBadge = `
+        <select aria-label="Estado de Comisión" onchange="cambiarEstadoComisionFactura('${f.id}', this.value)"
+                style="${selectStyleCom} border-radius:999px; padding:4px 9px; font-size:0.74rem; font-weight:700; cursor:pointer; outline:none;">
+          <option value="POR_ENVIAR" ${estComActual === 'POR_ENVIAR' ? 'selected' : ''}>Por Enviar</option>
+          <option value="PENDIENTE" ${estComActual === 'PENDIENTE' ? 'selected' : ''}>Por Cobrar</option>
+          <option value="COBRADA" ${estComActual === 'COBRADA' ? 'selected' : ''}>Cobrada</option>
+        </select>
+      `;
 
       const saldoStyle = isNC
         ? 'color:#b45309; font-weight:700;'
@@ -5279,9 +5319,12 @@
       sumCom += comVal;
 
       const cobrada = isFacturaComCobrada(f);
+      const estActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
       const estadoBadge = cobrada
         ? '<span class="badge badge-complete">Cobrada</span>'
-        : '<span class="badge badge-pending">Por Cobrar</span>';
+        : (estActual === 'POR_ENVIAR'
+          ? '<span class="badge badge-partial">Por Enviar</span>'
+          : '<span class="badge badge-pending">Por Cobrar</span>');
       const btnAccion = cobrada
         ? `<button class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:4px 8px; min-height:28px; font-size:0.74rem;" onclick="event.stopPropagation(); toggleEstadoComision('${f.id}')">Marcar Pendiente</button>`
         : `<button class="btn btn-success btn-sm" style="padding:4px 8px; min-height:28px; font-size:0.74rem;" onclick="event.stopPropagation(); toggleEstadoComision('${f.id}')">✓ Marcar Cobrada</button>`;
@@ -5357,6 +5400,8 @@
 
     state.facturas.forEach(f => {
       const cobrada = isFacturaComCobrada(f);
+      const estActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
+      if (estFilter === 'POR_ENVIAR' && estActual !== 'POR_ENVIAR') return;
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
@@ -5534,6 +5579,8 @@
 
     state.facturas.forEach(f => {
       const cobrada = isFacturaComCobrada(f);
+      const estActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
+      if (estFilter === 'POR_ENVIAR' && estActual !== 'POR_ENVIAR') return;
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
@@ -6873,19 +6920,18 @@
       ws['!merges'].push({ s: { r: bankHeaderRowIdx + i, c: 1 }, e: { r: bankHeaderRowIdx + i, c: 6 } });
     }
 
-    // --- PALETA DE COLORES Y BORDES TIPO FACTURA PROFESIONAL ---
+    // --- PALETA AZUL OSCURO UNIFORME (IGUAL AL GESTOR AUTOFLEX S.A.) ---
     const navyDark = '1E3A8A';
-    const navyMid = '2563EB';
-    const iceBlue = 'EFF6FF';
+    const navyDeep = '0F172A';
+    const softBlueFill = 'EFF6FF';
     const zebraFill = 'F8FAFC';
-    const totalFill = 'DCFCE7';
-    const totalGreenText = '166534';
+    const totalFill = 'DBEAFE';
     const borderThinNavy = { style: 'thin', color: { rgb: '93C5FD' } };
     const borderGrid = { style: 'thin', color: { rgb: 'CBD5E1' } };
     const borderMedNavy = { style: 'medium', color: { rgb: navyDark } };
     const borderDoubleBottom = { style: 'double', color: { rgb: navyDark } };
 
-    // Estilo Banner Superior (Filas 0 y 1)
+    // Estilo Banner Superior (Filas 0 y 1 - Azul Oscuro Corporativo)
     for (let c = 0; c <= 6; c++) {
       const c0 = XLSX.utils.encode_cell({ r: 0, c });
       if (ws[c0]) {
@@ -6903,8 +6949,8 @@
       const c1 = XLSX.utils.encode_cell({ r: 1, c });
       if (ws[c1]) {
         ws[c1].s = {
-          font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'DBEAFE' } },
-          fill: { fgColor: { rgb: navyMid } },
+          font: { name: 'Calibri', sz: 10, bold: true, color: { rgb: 'E2E8F0' } },
+          fill: { fgColor: { rgb: navyDark } },
           alignment: { horizontal: 'center', vertical: 'center' },
           border: {
             bottom: borderMedNavy,
@@ -6926,10 +6972,10 @@
             name: 'Calibri',
             sz: 10,
             bold: isLabel || c === 1 || c === 5,
-            color: { rgb: isLabel ? navyDark : '0F172A' }
+            color: { rgb: isLabel ? navyDark : navyDeep }
           },
-          fill: { fgColor: { rgb: isLabel ? iceBlue : 'FFFFFF' } },
-          alignment: { horizontal: isLabel ? 'left' : 'left', vertical: 'center', indent: 1 },
+          fill: { fgColor: { rgb: isLabel ? softBlueFill : 'FFFFFF' } },
+          alignment: { horizontal: 'left', vertical: 'center', indent: 1 },
           border: {
             top: borderThinNavy,
             bottom: borderThinNavy,
@@ -6940,7 +6986,7 @@
       }
     });
 
-    // Estilo Encabezados de la Tabla Principal (Fila headerRowIdx)
+    // Estilo Encabezados de la Tabla Principal (Fila headerRowIdx - Azul Oscuro)
     for (let c = 0; c <= 6; c++) {
       const ref = XLSX.utils.encode_cell({ r: headerRowIdx, c });
       if (ws[ref]) {
@@ -6952,8 +6998,8 @@
           border: {
             top: borderMedNavy,
             bottom: borderMedNavy,
-            left: { style: 'thin', color: { rgb: '3B82F6' } },
-            right: { style: 'thin', color: { rgb: '3B82F6' } }
+            left: { style: 'thin', color: { rgb: '60A5FA' } },
+            right: { style: 'thin', color: { rgb: '60A5FA' } }
           }
         };
       }
@@ -6972,7 +7018,7 @@
             name: 'Calibri',
             sz: 10,
             bold: (c === 0 || c === 6),
-            color: { rgb: c === 6 ? navyDark : '0F172A' }
+            color: { rgb: c === 6 ? navyDark : navyDeep }
           },
           fill: { fgColor: { rgb: rowBg } },
           alignment: {
@@ -7001,12 +7047,12 @@
       }
     }
 
-    // Estilo Fila de TOTAL GENERAL
+    // Estilo Fila de TOTAL GENERAL (Azul Oscuro / Azul Suave Corporativo)
     for (let c = 0; c <= 6; c++) {
       const ref = XLSX.utils.encode_cell({ r: totalRowIdx, c });
       if (!ws[ref]) ws[ref] = { t: 's', v: '' };
       ws[ref].s = {
-        font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: totalGreenText } },
+        font: { name: 'Calibri', sz: 11, bold: true, color: { rgb: navyDark } },
         fill: { fgColor: { rgb: totalFill } },
         alignment: { horizontal: c === 6 ? 'right' : 'left', vertical: 'center', indent: c === 0 ? 1 : 0 },
         border: {
@@ -7022,7 +7068,7 @@
       ws[totalComCell].z = '$#,##0.00';
     }
 
-    // Estilo Bloque de Cuenta Bancaria (Recuadro con cabecera azul y bordes)
+    // Estilo Bloque de Cuenta Bancaria (Recuadro con cabecera azul oscuro y bordes)
     for (let c = 0; c <= 6; c++) {
       const refHdr = XLSX.utils.encode_cell({ r: bankHeaderRowIdx, c });
       if (!ws[refHdr]) ws[refHdr] = { t: 's', v: '' };
@@ -7050,9 +7096,9 @@
             name: 'Calibri',
             sz: 10,
             bold: isLbl || (i === bankInfo.lines.length && bankKey === 'BANCO_1'),
-            color: { rgb: isLbl ? navyDark : '0F172A' }
+            color: { rgb: isLbl ? navyDark : navyDeep }
           },
-          fill: { fgColor: { rgb: isLbl ? iceBlue : 'FFFFFF' } },
+          fill: { fgColor: { rgb: isLbl ? softBlueFill : 'FFFFFF' } },
           alignment: { horizontal: 'left', vertical: 'center', indent: 1, wrapText: true },
           border: {
             top: borderThinNavy,
@@ -7093,12 +7139,12 @@
               name: 'Calibri',
               sz: sr === 1 ? 9 : 10,
               bold: (sr === 1 || sr === 3 || sr === 4),
-              color: { rgb: sr === 1 ? navyDark : '0F172A' }
+              color: { rgb: sr === 1 ? 'FFFFFF' : navyDeep }
             },
-            fill: { fgColor: { rgb: sr === 1 ? iceBlue : 'FFFFFF' } },
+            fill: { fgColor: { rgb: sr === 1 ? navyDark : 'FFFFFF' } },
             alignment: { horizontal: 'center', vertical: 'center' },
             border: {
-              top: sr === 1 ? borderThinNavy : undefined,
+              top: sr === 1 ? borderMedNavy : undefined,
               bottom: sr === 4 ? borderThinNavy : undefined,
               left: sc === 4 ? borderThinNavy : undefined,
               right: sc === 6 ? borderThinNavy : undefined
@@ -7125,6 +7171,12 @@
     for (let i = 1; i <= bankInfo.lines.length; i++) {
       rowsMeta[bankHeaderRowIdx + i] = { hpt: 20 };
     }
+    if (signStartRowIdx !== -1) {
+      rowsMeta[signStartRowIdx + 1] = { hpt: 20 };
+      rowsMeta[signStartRowIdx + 2] = { hpt: 26 };
+      rowsMeta[signStartRowIdx + 3] = { hpt: 18 };
+      rowsMeta[signStartRowIdx + 4] = { hpt: 18 };
+    }
     ws['!rows'] = rowsMeta;
 
     ws['!cols'] = [
@@ -7141,32 +7193,6 @@
     ws['!views'] = [{ showGridLines: false }];
 
     XLSX.utils.book_append_sheet(wb, ws, 'Commission Invoice');
-
-    // 5. Bloque opcional de Firma Autorizada y Sello AUTOFLEX S.A.
-    const includeSignPdf = document.getElementById('invExpIncludeSignCheck')?.checked;
-    if (includeSignPdf) {
-      const pageH = doc.internal.pageSize.getHeight();
-      const sigW = 54;
-      const sigH = sigW * AUTOFLEX_SIG_ASPECT;
-      let sigY = doc.lastAutoTable.finalY + 8;
-
-      if (sigY + sigH + 8 > pageH - 12) {
-        doc.addPage();
-        sigY = 20;
-      }
-
-      const sigX = pageW - margin - sigW - 4;
-      try {
-        doc.addImage(AUTOFLEX_SIGNATURE_URI, 'PNG', sigX, sigY, sigW, sigH);
-      } catch (e) {
-        console.warn('No se pudo insertar la firma en PDF:', e);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.setTextColor(15, 23, 42);
-        doc.text('Juan Carlos Campos Flores', sigX, sigY + 12);
-        doc.text('Gerente General — Autoflex S.A.', sigX, sigY + 17);
-      }
-    }
 
     const safeExp = toExporter.replace(/[^A-Za-z0-9_-]/g, '_').replace(/_+/g, '_').slice(0, 30);
     const safeDoc = docNum.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -7316,11 +7342,11 @@
         {
           content: `TOTAL COMMISSION (${lista.length} ${lista.length === 1 ? 'document' : 'documents'})`,
           colSpan: 6,
-          styles: { halign: 'left', fontStyle: 'bold', fillColor: [220, 252, 231], textColor: [22, 101, 52] }
+          styles: { halign: 'left', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] }
         },
         {
           content: fmtMoney(totalComUsd),
-          styles: { halign: 'right', fontStyle: 'bold', fillColor: [220, 252, 231], textColor: [22, 101, 52] }
+          styles: { halign: 'right', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] }
         }
       ]],
       theme: 'grid',
@@ -7567,7 +7593,7 @@
         Number(f.comPct) || 0,
         Number(f.comUsd) || 0,
         formatCobroComYYMM(f.fechaCobroCom || ''),
-        isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+        getEstadoComLabel(f),
         f.fechaEmbarque || f.etd || '',
         f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
         f.fechaVencimiento || '',
@@ -7668,7 +7694,7 @@
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0,
           formatCobroComYYMM(f.fechaCobroCom || ''),
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+          getEstadoComLabel(f),
           f.fechaEmbarque || f.etd || '',
           f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
           f.fechaVencimiento || '',
@@ -7718,7 +7744,7 @@
           Number(f.comUsd) || 0,
           f.fechaVencimiento || '',
           getFacturaVencimientoStatus(f).label,
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+          getEstadoComLabel(f)
         ];
       });
       const wsAll = buildStyledExcelSheet(
@@ -7759,7 +7785,7 @@
             Number(f.comUsd) || 0,
             f.fechaVencimiento || '',
             getFacturaVencimientoStatus(f).label,
-            isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+            getEstadoComLabel(f)
           ];
         });
         const wsExp = buildStyledExcelSheet(
@@ -7922,6 +7948,8 @@
 
     state.facturas.forEach(f => {
       const cobrada = isFacturaComCobrada(f);
+      const estActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
+      if (estFilter === 'POR_ENVIAR' && estActual !== 'POR_ENVIAR') return;
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
       const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
@@ -7977,7 +8005,7 @@
           f.fechaEmbarque || f.etd || '',
           f.fechaVencimiento || '',
           formatCobroComYYMM(f.fechaCobroCom || ''),
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+          getEstadoComLabel(f),
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0
         ];
@@ -8034,6 +8062,8 @@
 
     state.facturas.forEach(f => {
       const cobrada = isFacturaComCobrada(f);
+      const estActual = (f.estadoCom || 'PENDIENTE').toUpperCase();
+      if (estFilter === 'POR_ENVIAR' && estActual !== 'POR_ENVIAR') return;
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
       const parsedCobro = parseCobroComYearMonth(f.fechaCobroCom || '');
@@ -8121,7 +8151,7 @@
           parseFloat((baseCom * 0.03).toFixed(2)),
           parseFloat((baseCom * 0.10).toFixed(2)),
           parseFloat((baseCom * 0.02).toFixed(2)),
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+          getEstadoComLabel(f)
         ]);
       });
     });
