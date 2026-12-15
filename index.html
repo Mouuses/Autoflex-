@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=w0UUxNebwfi2ayZ3HQ1S3wSKT2Mgzju9Z1W8eTUlR_PS4YmngguYa2NlbG63vQNWdrrB9EnjtdOEObfWE7qg0X2WY4nSyg6CH0EZ7-FZroP_7_Pj44OnGEWzxZo8Qe-tTndeSZYaoURCbJ981Lu8uMaAEG8TYKrdICDbfmKV7KS87eNXqp-p93hVpo_f6_D3XSpBDIa-xUhi-JRuQXNY_ONsl-taRm1XP7iCf5eBOBy20wImciCr3jvDTO3g7aYXsIunWrrVqMbi5OtgglTAVgGe0wq5iCV_KYADNm-zYrcHByw-23dKFy1wqWLqBDJuS54v2TJ8nitmhAx0HXRSmhHL3SocGuP-IRF-jRkCBxYeUjV3NnA5jK4IDZrutflB" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM1pXVTVNVGs1WkRKbVlUSXpNVFpqTURBd05qWXlZakUyTTJJd05XVTVNREE0T0RSaVkyTmtaVEl3TXpVM05qQVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE5Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=djYHOx5-OFnvbHVpsP734IqsxkoWgmFX6kRdBgtkmbx3WJf7cKgv9bRpJHyVSK4sb8jW2FeL4cHZW_sbqpkFc6Izy5PPMs_G-5pf1tjbH5DwN2_FP6fTT8SGrbcKfpzomfL-KxtKgC4hBreHR0XQTH_vKHYpIWKUO9rmOauzijVeCZP9KkaU8b6jgoHN0Z1h9WaEY4XfFhoETSqGJP0g6zDAVL2LpzK4jKBhrK4AobYyk6Vdg0A-N2_s5paV9BPqcJ1ks0C2sMa4lzy3PF2rK9KkzFvPQL3G3SIUmDtjbHt0QJhmO4OyrcOIkYS1-5rGA3Fy6HP-E-_8aGuA7JaN26piA0eSs93L3VeEFjcfcuSfqlKfaHpgMyNez39KlWHU" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05ERmpOREU0WWpOaVltSTVabUkzTURBd05qWXlZakU0WmpKak1ETTRaVEE0T0RRNE9EVTROV015TkRRd1kyVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjIwLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -1387,6 +1387,7 @@
           <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda de Facturas y Notas de Crédito</span>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span id="factFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 docs • Total: $0.00</span>
+            <button type="button" class="btn btn-success btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem;" onclick="exportFacturasFiltradasExcel()">📊 Descargar en Excel</button>
             <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosFacturas()">✕ Limpiar Filtros</button>
           </div>
         </div>
@@ -6665,6 +6666,202 @@
     const nombreArchivo = tagArchivo
       ? `AUTOFLEX_CONFIRMACIONES_${tagArchivo}_${fechaHoy}.xlsx`
       : `AUTOFLEX_CONFIRMACIONES_FILTRADAS_${fechaHoy}.xlsx`;
+
+    downloadWorkbook(wb, nombreArchivo);
+  }
+
+  function exportFacturasFiltradasExcel() {
+    if (!isProtectedUnlocked()) {
+      requireProtectedAccess(() => exportFacturasFiltradasExcel(), 'Ingresa la contraseña para descargar en Excel las Facturas filtradas.');
+      return;
+    }
+    const lista = getFilteredFacturas();
+    if (!lista || lista.length === 0) {
+      alert('No hay facturas o notas de crédito que coincidan con el filtro actual para descargar.');
+      return;
+    }
+
+    const wb = XLSX.utils.book_new();
+    const fechaHoy = new Date().toISOString().slice(0, 10);
+
+    // Descripción de filtros activos
+    const filtrosActivos = [];
+    const expF = (document.getElementById('filterFactExportador')?.value || '').trim();
+    const cliF = (document.getElementById('filterFactCliente')?.value || '').trim();
+    const marF = (document.getElementById('filterFactMarca')?.value || '').trim();
+    const prodF = (document.getElementById('filterFactProducto')?.value || '').trim();
+    const yearF = (document.getElementById('filterFactYear')?.value || '').trim();
+    const cobroF = (document.getElementById('filterFactCobroCom')?.value || '').trim();
+    const saldoF = (document.getElementById('filterFactSaldo')?.value || '').trim();
+    const qF = (document.getElementById('filterFactSearch')?.value || '').trim();
+
+    if (expF) filtrosActivos.push(`Exportador: ${expF}`);
+    if (cliF) filtrosActivos.push(`Cliente: ${cliF}`);
+    if (marF) filtrosActivos.push(`Marca: ${marF}`);
+    if (prodF) filtrosActivos.push(`Producto: ${prodF}`);
+    if (yearF) filtrosActivos.push(`Año: ${yearF}`);
+    if (cobroF) filtrosActivos.push(`Cobro Com.: ${cobroF}`);
+    if (saldoF) filtrosActivos.push(`Estado: ${saldoF}`);
+    if (qF) filtrosActivos.push(`Búsqueda: "${qF}"`);
+
+    const subtituloFiltro = filtrosActivos.length > 0
+      ? `Generado el ${fechaHoy} | Filtros: ${filtrosActivos.join(' • ')} | Documentos: ${lista.length}`
+      : `Generado el ${fechaHoy} | Todas las facturas y notas de crédito | Documentos: ${lista.length}`;
+
+    // =========================================================================
+    // HOJA 1: CONSOLIDADO (Agrupado por Exportador / Cliente / Marca / Producto)
+    // =========================================================================
+    const totalNetoGlobal = lista.reduce((s, f) => s + (isStandaloneCreditNote(f) ? -(Number(f.monto) || 0) : (Number(f.monto) || 0)), 0);
+    const consolMap = {};
+
+    lista.forEach(f => {
+      const isNC = isStandaloneCreditNote(f);
+      const exp = (f.exportador || 'SIN EXPORTADOR').trim();
+      const cli = (f.cliente || 'SIN CLIENTE').trim();
+      const mar = (f.marca || 'S/M').trim();
+      const prod = (f.mercaderia || 'SIN DESCRIPCIÓN').trim();
+      const vend = getFacturaVendedor(f);
+      const key = `${exp}|||${cli}|||${mar}|||${prod}`;
+      if (!consolMap[key]) {
+        consolMap[key] = {
+          exportador: exp,
+          cliente: cli,
+          marca: mar,
+          mercaderia: prod,
+          vendedores: new Set(),
+          docsCount: 0,
+          montoNeto: 0,
+          anticipo: 0,
+          pagos: 0,
+          notaCredito: 0,
+          saldo: 0,
+          comUsd: 0
+        };
+      }
+      if (vend && vend !== 'SIN ASIGNAR') consolMap[key].vendedores.add(vend);
+      consolMap[key].docsCount += 1;
+      consolMap[key].montoNeto += isNC ? -(Number(f.monto) || 0) : (Number(f.monto) || 0);
+      consolMap[key].anticipo += (Number(f.anticipo) || 0);
+      consolMap[key].pagos += (Number(f.pagos) || 0);
+      consolMap[key].notaCredito += (Number(f.notaCredito) || 0);
+      consolMap[key].saldo += getFacturaSaldo(f);
+      consolMap[key].comUsd += (Number(f.comUsd) || 0);
+    });
+
+    const consolHeaders = [
+      'Exportador', 'Cliente', 'Marca', 'Mercadería', 'Vendedor(es)',
+      'Cant. Docs', 'Monto Neto (USD)', 'Anticipo (USD)', 'Pagos (USD)',
+      'Notas Crédito (USD)', 'Saldo Pendiente (USD)', 'Comisión (USD)', '% Participación'
+    ];
+
+    const consolRows = Object.values(consolMap)
+      .sort((a, b) => b.montoNeto - a.montoNeto)
+      .map(item => {
+        const pct = totalNetoGlobal !== 0 ? parseFloat(((item.montoNeto / totalNetoGlobal) * 100).toFixed(2)) : 0;
+        return [
+          item.exportador,
+          item.cliente,
+          item.marca,
+          item.mercaderia,
+          Array.from(item.vendedores).join(', '),
+          item.docsCount,
+          parseFloat(item.montoNeto.toFixed(2)),
+          parseFloat(item.anticipo.toFixed(2)),
+          parseFloat(item.pagos.toFixed(2)),
+          parseFloat(item.notaCredito.toFixed(2)),
+          parseFloat(item.saldo.toFixed(2)),
+          parseFloat(item.comUsd.toFixed(2)),
+          pct
+        ];
+      });
+
+    const wsConsolidado = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — CONSOLIDADO DE FACTURAS Y NOTAS DE CRÉDITO FILTRADAS',
+      subtituloFiltro,
+      consolHeaders,
+      consolRows,
+      [5, 6, 7, 8, 9, 10, 11],
+      [6, 7, 8, 9, 10, 11],
+      [12]
+    );
+    XLSX.utils.book_append_sheet(wb, wsConsolidado, 'Consolidado');
+
+    // =========================================================================
+    // HOJA 2: DETALLE DE FACTURAS Y NOTAS DE CRÉDITO FILTRADAS
+    // =========================================================================
+    const headers = [
+      'Tipo Doc.', 'Estado Cartera', 'Fecha', 'N.º Factura / NC', 'Orden / Sales Note',
+      'Exportador', 'Cliente', 'Vendedor', 'Código AU', 'Marca', 'Mercadería',
+      'Moneda', 'Monto Original (JPY)', 'Tipo Cambio', 'Monto Neto (USD)',
+      'Anticipo (USD)', 'Fecha Pago Ant.', 'Pagos (USD)', 'Fecha Pago',
+      'Notas Crédito (USD)', 'Saldo (USD)', '% Com.', 'Comisión (USD)',
+      'Mes Cobro Com. (AA-MM)', 'Estado Com.', 'Fecha Embarque', 'Crédito (Días)',
+      'Vencimiento', 'Contenedor', 'BL / AWB', 'ETA', 'Estado Doc.'
+    ];
+
+    const rows = lista.map(f => {
+      const isNC = isStandaloneCreditNote(f);
+      const isJpy = isFacturaJpy(f);
+      const conf = state.confirmaciones.find(c => c.id === f.confId);
+      const refLabel = conf
+        ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
+        : (f.pedidoRef || (isNC ? 'NC Independiente' : 'Directa'));
+      const montoUsd = isNC ? -(Number(f.monto) || 0) : (Number(f.monto) || 0);
+      const isLegacyJpy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+      const rawJpy = Number(f.montoJpy) || (isLegacyJpy ? Number(f.monto) : 0);
+      const montoJpyVal = isJpy ? (isNC ? -rawJpy : rawJpy) : '';
+
+      return [
+        isNC ? 'Nota de Crédito' : 'Factura',
+        getFacturaVencimientoStatus(f).label,
+        f.fecha || '',
+        f.numero || '',
+        refLabel,
+        f.exportador || '',
+        f.cliente || '',
+        getFacturaVendedor(f),
+        f.codigoAU || '',
+        f.marca || '',
+        f.mercaderia || '',
+        isJpy ? 'JPY' : 'USD',
+        montoJpyVal,
+        isJpy && f.tipoCambio ? Number(f.tipoCambio) : '',
+        montoUsd,
+        Number(f.anticipo) || 0,
+        f.fechaPagoAnticipo || '',
+        Number(f.pagos) || 0,
+        f.fechaPago || '',
+        Number(f.notaCredito) || 0,
+        getFacturaSaldo(f),
+        Number(f.comPct) || 0,
+        Number(f.comUsd) || 0,
+        formatCobroComYYMM(f.fechaCobroCom || ''),
+        isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+        f.fechaEmbarque || f.etd || '',
+        f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
+        f.fechaVencimiento || '',
+        f.contenedor || '',
+        f.bl || '',
+        f.eta || '',
+        f.estadoDoc || ''
+      ];
+    });
+
+    const wsDetalle = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — DETALLE DE FACTURAS Y NOTAS DE CRÉDITO FILTRADAS',
+      subtituloFiltro,
+      headers,
+      rows,
+      [14, 15, 17, 19, 20, 22],
+      [14, 15, 17, 19, 20, 22],
+      [21]
+    );
+    XLSX.utils.book_append_sheet(wb, wsDetalle, 'Detalle Facturas');
+
+    const tagArchivo = [expF, cliF, marF, cobroF].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 35);
+    const nombreArchivo = tagArchivo
+      ? `AUTOFLEX_FACTURAS_${tagArchivo}_${fechaHoy}.xlsx`
+      : `AUTOFLEX_FACTURAS_FILTRADAS_${fechaHoy}.xlsx`;
 
     downloadWorkbook(wb, nombreArchivo);
   }
