@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=IC0ZhWWR7eJsofdomgjOLO_9w2X6TKDL519uxqbyzoCtyOI8SmK2ye5wqHWUuRgjqhfpbcS8RljpLZYUUUqt0uV2DUNrlaVJJCv0UkQ-atE5CmsDeg4kWSgUmk2_np2lp_-eHJydBR1dXlv7nLHZu_7RZaXbywLc21fBVNB7JTnVebIg9D3828idpVv5ldch5aFMqrPuTTmL6K5-HTgPqJxWTxQI1vYmjsxmv-3RcL0oJogHkACwxew69f0th56LDxZVGY4r7l2IZiFT9qkQ35a0sYv55AHv4q0e8D1XfYQCafneRzArzCBTst8Bp2QkzbGvXUVhd-BFXSxcB1d73lO9ELMQQoFwsGDSrf5Jiol-_pmjtaZZYhhQx8-ogZDD" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeU1tRTFNVEEwWWpNM05UWm1OREl6TURBd05qWXlPV1l6WmpCaU5USXhNakExWWpCaE0yRmtORFV5T0dReU9XTVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE2Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Z-i65p5R7z-3O5vXrmtEjPEfD7A7upt5JYxg8g2poXKyRZAuM0P66S2WksMYAwL1KGC2qgvNKrDWH0qzgJV2_4Tz4dNFv_CnyB8v67Jx-pdugxHqFIpWqj21hpNnclJWKhmldYbj3fn6Ac6sJsIxurmB4GWqaU1F63pQ0OQKBiwiOC3rAQbkMqRyhfVMsSSMcCVxmcIahE4sfBwOcxP1rQxyyTxpy6N2D8vJE8PlP2Spro00W750PcZOaqh0Z9pgHO7I3w1KdH05EJE1_2cC34pqmasAMUeI3fyxoUZkswMcDtyT7uZkIEg9t8lMgChYGAm3FS4-9bL2zs1KSkCmJtcaT5zRKhCBJTNtunAkyfXORp_jiavyvCVPxSuw-rXY" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa05UbGhOVFEyTmpVME5HVTRNVE0zTURBd05qWXlZV1F5T1dSaFlXTmtZakE0T0RSaVkyWmxOak14TXpoa05tSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWdlc3Rvcl9hdXRvZmxleF95ZW5lc191c2RfdjE4Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -447,35 +447,61 @@
     .kpi-value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--text); }
     .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-    /* Tabs */
+    /* Tabs - Tarjetas/Botones de navegación grandes y notorios */
     .tabs {
-      display: flex;
-      gap: 6px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 16px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      background: #e2e8f0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
     }
-    .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      padding: 14px 16px;
+      min-height: 52px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.25;
       cursor: pointer;
-      border-radius: 8px 8px 0 0;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      border-radius: 10px;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .tab:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
     }
     .tab.active {
-      color: var(--primary);
-      background: white;
-      border-bottom-color: var(--primary-light);
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border-color: #1e3a8a;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.32);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 768px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 8px;
+      }
+      .tab {
+        padding: 12px 10px;
+        min-height: 48px;
+        font-size: 0.88rem;
+      }
     }
 
     .panel { display: none; }
@@ -6206,6 +6232,74 @@
       ? `Generado el ${fechaHoy} | Filtros: ${filtrosActivos.join(' • ')} | Órdenes: ${lista.length}`
       : `Generado el ${fechaHoy} | Todas las confirmaciones | Órdenes: ${lista.length}`;
 
+    // =========================================================================
+    // HOJA 1: CONSOLIDADO (Agrupado por Exportador / Cliente / Marca / Producto)
+    // =========================================================================
+    const totalGlobal = lista.reduce((s, c) => s + (Number(c.monto) || 0), 0);
+    const consolMap = {};
+
+    lista.forEach(c => {
+      const exp = (c.exportador || 'SIN EXPORTADOR').trim();
+      const cli = (c.cliente || 'SIN CLIENTE').trim();
+      const mar = (c.marca || 'S/M').trim();
+      const prod = (c.mercaderia || 'SIN DESCRIPCIÓN').trim();
+      const vend = (c.vendedor || 'SIN ASIGNAR').trim();
+      const key = `${exp}|||${cli}|||${mar}|||${prod}`;
+      if (!consolMap[key]) {
+        consolMap[key] = {
+          exportador: exp,
+          cliente: cli,
+          marca: mar,
+          mercaderia: prod,
+          vendedores: new Set(),
+          ordenesSet: new Set(),
+          registros: 0,
+          monto: 0
+        };
+      }
+      if (vend) consolMap[key].vendedores.add(vend);
+      const ordNum = (c.orden || c.proforma || c.salesNote || c.id || '').trim();
+      if (ordNum) consolMap[key].ordenesSet.add(ordNum);
+      consolMap[key].registros += 1;
+      consolMap[key].monto += (Number(c.monto) || 0);
+    });
+
+    const consolHeaders = [
+      'Exportador', 'Cliente', 'Marca', 'Mercadería', 'Vendedor(es)',
+      'Cant. Órdenes', 'Ítems / SN', 'Total Confirmado (USD)', '% Participación'
+    ];
+
+    const consolRows = Object.values(consolMap)
+      .sort((a, b) => b.monto - a.monto)
+      .map(item => {
+        const pct = totalGlobal > 0 ? parseFloat(((item.monto / totalGlobal) * 100).toFixed(2)) : 0;
+        return [
+          item.exportador,
+          item.cliente,
+          item.marca,
+          item.mercaderia,
+          Array.from(item.vendedores).join(', '),
+          item.ordenesSet.size || item.registros,
+          item.registros,
+          parseFloat(item.monto.toFixed(2)),
+          pct
+        ];
+      });
+
+    const wsConsolidado = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — CONSOLIDADO DE CONFIRMACIONES',
+      subtituloFiltro,
+      consolHeaders,
+      consolRows,
+      [5, 6, 7],
+      [7],
+      [8]
+    );
+    XLSX.utils.book_append_sheet(wb, wsConsolidado, 'Consolidado');
+
+    // =========================================================================
+    // HOJA 2: DETALLE DE CONFIRMACIONES FILTRADAS (Tal como estaba antes)
+    // =========================================================================
     const headers = [
       'Fecha', 'N.º Orden', 'Sales Note', 'Exportador', 'Cliente', 'Vendedor',
       'Código AU', 'Marca', 'Mercadería', 'Confirmado (USD)', 'Forma de Pago', 'ETD'
@@ -6229,8 +6323,8 @@
       ];
     });
 
-    const ws = buildStyledExcelSheet(
-      'AUTOFLEX S.A. — CONFIRMACIONES FILTRADAS',
+    const wsDetalle = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — DETALLE CONFIRMACIONES FILTRADAS',
       subtituloFiltro,
       headers,
       rows,
@@ -6238,7 +6332,7 @@
       [9],
       []
     );
-    XLSX.utils.book_append_sheet(wb, ws, 'Confirmaciones Filtradas');
+    XLSX.utils.book_append_sheet(wb, wsDetalle, 'Detalle Órdenes');
 
     const tagArchivo = [expF, cliF, marF].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 35);
     const nombreArchivo = tagArchivo
