@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=7-Mw81Uv1Fo6gQX19EcvwyCJDE1HGrsJbrKpUnETDWeDFdJjk_6hzBghIFiATtjH-0t1v5fmVp400hMiYApOT-P8_NYvtye51j8M2_mEtwH-R1PkNY9ty9j5WEsLMcz1kL373ZW6Ubf_Fu_gzUAXpNJLT3hEbxyoRQza8LkvDkoQKjD-8yB1qb7yDugbpfp0pWo7GZfYkTfhrT2LyBqWcCsDacCiGSV8VvLef8iYblsn7hQVSKHJJKja1UooHGOF38_ehn93vRU4G6eQvye9wlmJQVhIOtTnK0z4WMNQhhdAers7gjMZsKffMf42SWNyNWL7ijlnLp1TH95sKBTs6s9WITP9_bAsR7g7x-lwyyQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMk16UXdaV00wT1RVMU1HWXdZVEZsTURBd05qWXlZelJpTXpReFpETm1PVEF4TXpBM05Ua3laV013WVdFMFpEa1NDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9QUk9URUdJRE8uaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=2DV1tzRIRc9rjOk_PjfU722RIotRzZC0qAOBG7q1_rI6QAv0rkMFNdpvbFKCMz4_C6ApqgFcfxvGV_X0n42vxW7LGOKzMo4R-1nYXdAtgY3KVRNFdD5nR3HQjlWoS2jMyzhm_pesz398i3jxCL6q8litg-6WhmYZjbPlSPKoLNMyH4YFxWcAHPrCZiPLl4z5ASM55oe_STeVmYoYvURwZf_rYo0JuKFaVixV2RaxSTiIMXX2Odg4-nP2LVVXG3Pu-9A3ZhiITLj5_Ay4WgQRnWVwS8gjy5W8VSwNB_5q3xY66ANB164I2h2-6M0ZncAusTsUrvI2Xkcd7drAgtH4Uamw9LoHGJSZAhG1nfQlbNk" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeVl6SmlaRE14TkdObE5tRTFOREZrTURBd05qWXlZelJrTVRjNU9XVTNNREE0T0RSaU9ERmhOVE15WWpBME1EWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9GSU5BTC5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1384,6 +1384,7 @@
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="factFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 facturas • Total: $0.00</span>
             <button type="button" id="btnCrearFacturaComision" class="btn btn-primary btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem; box-shadow:0 2px 6px rgba(30,58,138,0.25);" onclick="abrirModalFacturaComision()">🧾 Crear Factura de Comisión</button>
+            <button type="button" id="btnDescargarFacturaComisionExcelDirecto" class="btn btn-success btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem; box-shadow:0 2px 6px rgba(22,163,74,0.25);" onclick="descargarFacturaComisionExcelDirecto()">📊 Excel Factura Comisión</button>
             <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosFacturas()">✕ Limpiar Filtros</button>
           </div>
         </div>
@@ -7498,13 +7499,39 @@
     return state.facturas;
   }
 
-  function abrirModalFacturaComision() {
-    const list = getCommissionInvoiceSourceList();
-    if (!list || list.length === 0) {
-      alert('No hay facturas seleccionadas o filtradas para generar la Factura de Comisión.');
-      return;
-    }
+  const COM_INV_BANK_OPTIONS = {
+    PICHINCHA: [
+      'Banco Pichincha',
+      'SWIFT: PICHECEQXXX',
+      'Beneficiario: Autoflex S. A.',
+      'Cuenta Corriente No. 2100277712',
+      'Guayaquil, Ecuador'
+    ].join('\n'),
+    WELLS_FARGO: [
+      'Bank Name: Wells Fargo Bank, N.A.',
+      'Swift / BIC Code: WFBIUS6S',
+      'Beneficiary: Juan Carlos Campos Flores',
+      'Account Number: 1010277333777',
+      'Address: 420 Montgomery St. San Francisco, CA 94104'
+    ].join('\n'),
+    FICOHSA: [
+      'Beneficiary Bank Name: Banco Ficohsa (Panamá) S.A.',
+      'Beneficiary Bank Swift: FCOHPAPA',
+      'Address: Costa del Este, Ave. Centenario PH Dream Plaza piso 16 Panamá, Rep. De Panamá.',
+      'Número cuenta: 1-235-23685',
+      'Nombre del beneficiario: JUAN CARLOS CAMPOS FLORES',
+      'Destino final: Banco Ficohsa (Panamá) S.A.'
+    ].join('\n')
+  };
 
+  function onChangeComInvBankOption() {
+    const sel = document.getElementById('comInvBankOption');
+    const ta = document.getElementById('comInvBankDetails');
+    if (!sel || !ta) return;
+    ta.value = COM_INV_BANK_OPTIONS[sel.value] || COM_INV_BANK_OPTIONS.PICHINCHA;
+  }
+
+  function prepareCommissionInvoiceDefaults(list) {
     const hoy = new Date().toISOString().slice(0, 10);
     const exporters = [...new Set(list.map(f => (f.exportador || '').trim().toUpperCase()).filter(Boolean))];
     const mainExp = exporters.length === 1 ? exporters[0] : (exporters.join(' / ') || 'EXPORTADOR');
@@ -7512,21 +7539,46 @@
     const mainCli = clientes.length === 1 ? clientes[0] : 'VARIOS CLIENTES';
     const periodos = [...new Set(list.map(f => formatFechaCobroComShort(f.fechaCobroCom)).filter(Boolean))];
     const periodoStr = periodos.join(', ') || formatFechaCobroComShort(hoy);
-
-    // Sugerir N° de Invoice de Comisión correlativo
     const nextSeq = String(state.facturas.filter(f => getNormalizedEstadoCom(f) === 'COBRADA').length + 1).padStart(3, '0');
-    document.getElementById('comInvNumber').value = `AU-COM-${hoy.slice(2, 4)}-${nextSeq}`;
-    document.getElementById('comInvDate').value = hoy;
-    document.getElementById('comInvExporter').value = mainExp;
-    document.getElementById('comInvExporterAddress').value = 'ATTN: ACCOUNTS PAYABLE / EXPORT DEPARTMENT';
-    document.getElementById('comInvReference').value = `COMMISSION STATEMENT — PERIOD ${periodoStr} (${mainCli})`;
-    document.getElementById('comInvBankDetails').value = [
-      'BENEFICIARY: AUTOFLEX S.A.',
-      'BANK / ACCOUNT: WIRE TRANSFER IN USD (AS PER STANDING INSTRUCTIONS)'
-    ].join('\n');
 
+    const numEl = document.getElementById('comInvNumber');
+    const dateEl = document.getElementById('comInvDate');
+    const expEl = document.getElementById('comInvExporter');
+    const addrEl = document.getElementById('comInvExporterAddress');
+    const refEl = document.getElementById('comInvReference');
+    const bankSel = document.getElementById('comInvBankOption');
+    const bankTa = document.getElementById('comInvBankDetails');
+
+    if (numEl) numEl.value = `AU-COM-${hoy.slice(2, 4)}-${nextSeq}`;
+    if (dateEl) dateEl.value = hoy;
+    if (expEl) expEl.value = mainExp;
+    if (addrEl) addrEl.value = 'ATTN: ACCOUNTS PAYABLE / EXPORT DEPARTMENT';
+    if (refEl) refEl.value = `COMMISSION STATEMENT — PERIOD ${periodoStr} (${mainCli})`;
+    if (bankSel && !bankSel.value) bankSel.value = 'PICHINCHA';
+    if (bankTa) {
+      bankTa.value = COM_INV_BANK_OPTIONS[bankSel ? bankSel.value : 'PICHINCHA'] || COM_INV_BANK_OPTIONS.PICHINCHA;
+    }
+  }
+
+  function abrirModalFacturaComision() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) {
+      alert('No hay facturas seleccionadas o filtradas para generar la Factura de Comisión.');
+      return;
+    }
+    prepareCommissionInvoiceDefaults(list);
     renderComInvPreviewTable(list);
     document.getElementById('facturaComisionModal').classList.add('open');
+  }
+
+  async function descargarFacturaComisionExcelDirecto() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) {
+      alert('No hay facturas seleccionadas o filtradas para descargar en Excel.');
+      return;
+    }
+    prepareCommissionInvoiceDefaults(list);
+    await descargarFacturaComisionExcel();
   }
 
   function cerrarModalFacturaComision() {
@@ -7612,240 +7664,276 @@
     }
   }
 
+  function fallbackDownloadCommissionSheetJS(invNo, invDate, exporterName, exporterAddr, refText, bankText, rowsData) {
+    if (!window.XLSX) {
+      alert('No se pudo cargar la librería de Excel. Revisa tu conexión a internet.');
+      return;
+    }
+    const wb = XLSX.utils.book_new();
+    const aoa = [
+      ['AUTOFLEX S.A. — COMMISSION INVOICE / DEBIT NOTE'],
+      ['INTERNATIONAL SALES AGENTS • GUAYAQUIL, ECUADOR'],
+      [`Invoice No.: ${invNo} | Date: ${invDate}`],
+      [`Bill To: ${exporterName} — ${exporterAddr}`],
+      [`Reference: ${refText}`],
+      [],
+      ['ITEM', 'INV. DATE', 'COMMERCIAL INVOICE', 'ORDER REF.', 'CUSTOMER', 'BRAND / DESCRIPTION', 'BASE AMOUNT (USD)', 'COMM. %', 'COMMISSION DUE (USD)'],
+      ...rowsData.map(r => [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd]),
+      ['TOTAL', '', '', '', '', '', { f: `SUM(G8:G${7 + rowsData.length})`, t: 'n' }, '', { f: `SUM(I8:I${7 + rowsData.length})`, t: 'n' }],
+      [],
+      ['REMITTANCE / BANKING INSTRUCTIONS:'],
+      ...bankText.split(/\r?\n/).map(line => [line])
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 8 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 20 }, { wch: 28 }, { wch: 20 }, { wch: 12 }, { wch: 22 }];
+    XLSX.utils.book_append_sheet(wb, ws, 'Commission Invoice');
+    XLSX.writeFile(wb, `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`);
+  }
+
   async function descargarFacturaComisionExcel() {
     const list = getCommissionInvoiceSourceList();
-    if (!list || list.length === 0) return;
-
-    const invNo = (document.getElementById('comInvNumber').value || 'AU-COM-001').trim();
-    const invDate = (document.getElementById('comInvDate').value || new Date().toISOString().slice(0, 10)).trim();
-    const exporterName = (document.getElementById('comInvExporter').value || '').trim().toUpperCase();
-    const exporterAddr = (document.getElementById('comInvExporterAddress').value || '').trim();
-    const refText = (document.getElementById('comInvReference').value || '').trim();
-    const bankText = (document.getElementById('comInvBankDetails').value || '').trim();
-    const rowsData = buildCommissionInvoiceRows(list);
-
-    if (!window.ExcelJS) {
-      // Fallback con SheetJS si ExcelJS no cargó
-      const wb = XLSX.utils.book_new();
-      const aoa = [
-        ['AUTOFLEX S.A. — COMMISSION INVOICE'],
-        [`Invoice No.: ${invNo} | Date: ${invDate}`],
-        [`Bill To: ${exporterName} — ${exporterAddr}`],
-        [`Reference: ${refText}`],
-        [],
-        ['#', 'Invoice Date', 'Commercial Invoice No.', 'Order Ref.', 'Customer', 'Brand / Goods', 'Commissionable Base (USD)', 'Comm. %', 'Commission Due (USD)'],
-        ...rowsData.map(r => [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd])
-      ];
-      const ws = XLSX.utils.aoa_to_sheet(aoa);
-      XLSX.utils.book_append_sheet(wb, ws, 'Commission Invoice');
-      XLSX.writeFile(wb, `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`);
+    if (!list || list.length === 0) {
+      alert('No hay facturas filtradas para exportar.');
       return;
     }
 
-    const workbook = new ExcelJS.Workbook();
-    workbook.creator = 'AUTOFLEX S.A.';
-    workbook.created = new Date();
-    const ws = workbook.addWorksheet('Commission Invoice', {
-      views: [{ showGridLines: true }],
-      pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
-    });
+    const invNo = (document.getElementById('comInvNumber')?.value || 'AU-COM-001').trim();
+    const invDate = (document.getElementById('comInvDate')?.value || new Date().toISOString().slice(0, 10)).trim();
+    const exporterName = (document.getElementById('comInvExporter')?.value || '').trim().toUpperCase();
+    const exporterAddr = (document.getElementById('comInvExporterAddress')?.value || '').trim();
+    const refText = (document.getElementById('comInvReference')?.value || '').trim();
+    const bankText = (document.getElementById('comInvBankDetails')?.value || COM_INV_BANK_OPTIONS.PICHINCHA).trim();
+    const rowsData = buildCommissionInvoiceRows(list);
 
-    ws.columns = [
-      { width: 7 },
-      { width: 14 },
-      { width: 22 },
-      { width: 16 },
-      { width: 20 },
-      { width: 28 },
-      { width: 22 },
-      { width: 13 },
-      { width: 22 }
-    ];
-
-    // Insertar Logo de AUTOFLEX en la esquina superior izquierda (A1:B3)
-    try {
-      const base64Clean = AUTOFLEX_LOGO_DATA_URI.split(',')[1];
-      const imageId = workbook.addImage({
-        base64: base64Clean,
-        extension: 'png'
-      });
-      ws.addImage(imageId, {
-        tl: { col: 0.15, row: 0.2 },
-        ext: { width: 148, height: 62 }
-      });
-    } catch (e) {
-      console.warn('No se pudo incrustar imagen en ExcelJS:', e);
+    if (!window.ExcelJS) {
+      fallbackDownloadCommissionSheetJS(invNo, invDate, exporterName, exporterAddr, refText, bankText, rowsData);
+      return;
     }
 
-    // Encabezado corporativo azul marino (Filas 1-3)
-    ws.getRow(1).height = 26;
-    ws.getRow(2).height = 20;
-    ws.getRow(3).height = 20;
+    try {
+      const workbook = new ExcelJS.Workbook();
+      workbook.creator = 'AUTOFLEX S.A.';
+      workbook.created = new Date();
+      const ws = workbook.addWorksheet('Commission Invoice', {
+        views: [{ showGridLines: true }],
+        pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+      });
 
-    ws.mergeCells('C1:I1');
-    const c1 = ws.getCell('C1');
-    c1.value = 'AUTOFLEX S.A. — COMMISSION INVOICE / DEBIT NOTE';
-    c1.font = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FFFFFFFF' } };
-    c1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
-    c1.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+      ws.columns = [
+        { width: 7 },
+        { width: 14 },
+        { width: 22 },
+        { width: 16 },
+        { width: 20 },
+        { width: 28 },
+        { width: 22 },
+        { width: 13 },
+        { width: 22 }
+      ];
 
-    ws.mergeCells('C2:I2');
-    const c2 = ws.getCell('C2');
-    c2.value = 'INTERNATIONAL SALES AGENTS • GUAYAQUIL, ECUADOR';
-    c2.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFDBEAFE' } };
-    c2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E40AF' } };
-    c2.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+      // Insertar Logo de AUTOFLEX en la esquina superior izquierda (A1:B3)
+      try {
+        const base64Clean = AUTOFLEX_LOGO_DATA_URI.split(',')[1];
+        const imageId = workbook.addImage({
+          base64: base64Clean,
+          extension: 'png'
+        });
+        ws.addImage(imageId, {
+          tl: { col: 0.15, row: 0.2 },
+          ext: { width: 148, height: 62 }
+        });
+      } catch (imgErr) {
+        console.warn('No se pudo incrustar imagen en ExcelJS:', imgErr);
+      }
 
-    ws.mergeCells('C3:I3');
-    const c3 = ws.getCell('C3');
-    c3.value = `INVOICE NO.: ${invNo}    |    DATE: ${invDate}`;
-    c3.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
-    c3.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
-    c3.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+      // Encabezado corporativo azul marino (Filas 1-3)
+      ws.getRow(1).height = 26;
+      ws.getRow(2).height = 20;
+      ws.getRow(3).height = 20;
 
-    // Bloque de datos del Exportador (Filas 5-7)
-    ws.getRow(4).height = 10;
-    ws.mergeCells('A5:F5');
-    ws.getCell('A5').value = `BILL TO (EXPORTER / SUPPLIER): ${exporterName}`;
-    ws.getCell('A5').font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
-    ws.getCell('A5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+      ws.mergeCells('C1:I1');
+      const c1 = ws.getCell('C1');
+      c1.value = 'AUTOFLEX S.A. — COMMISSION INVOICE / DEBIT NOTE';
+      c1.font = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FFFFFFFF' } };
+      c1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      c1.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
 
-    ws.mergeCells('G5:I5');
-    ws.getCell('G5').value = 'CURRENCY: USD ($)';
-    ws.getCell('G5').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E3A8A' } };
-    ws.getCell('G5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
-    ws.getCell('G5').alignment = { horizontal: 'right' };
+      ws.mergeCells('C2:I2');
+      const c2 = ws.getCell('C2');
+      c2.value = 'INTERNATIONAL SALES AGENTS • GUAYAQUIL, ECUADOR';
+      c2.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFDBEAFE' } };
+      c2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E40AF' } };
+      c2.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
 
-    ws.mergeCells('A6:I6');
-    ws.getCell('A6').value = exporterAddr;
-    ws.getCell('A6').font = { name: 'Calibri', size: 10, color: { argb: 'FF334155' } };
+      ws.mergeCells('C3:I3');
+      const c3 = ws.getCell('C3');
+      c3.value = `INVOICE NO.: ${invNo}    |    DATE: ${invDate}`;
+      c3.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+      c3.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+      c3.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
 
-    ws.mergeCells('A7:I7');
-    ws.getCell('A7').value = `REFERENCE: ${refText}`;
-    ws.getCell('A7').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E40AF' } };
+      // Bloque de datos del Exportador (Filas 5-7)
+      ws.getRow(4).height = 10;
+      ws.mergeCells('A5:F5');
+      ws.getCell('A5').value = `BILL TO (EXPORTER / SUPPLIER): ${exporterName}`;
+      ws.getCell('A5').font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+      ws.getCell('A5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
 
-    ws.getRow(8).height = 10;
+      ws.mergeCells('G5:I5');
+      ws.getCell('G5').value = 'CURRENCY: USD ($)';
+      ws.getCell('G5').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E3A8A' } };
+      ws.getCell('G5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+      ws.getCell('G5').alignment = { horizontal: 'right' };
 
-    // Encabezados de tabla (Fila 9)
-    const headerRow = ws.getRow(9);
-    headerRow.height = 26;
-    const headers = [
-      'ITEM',
-      'INV. DATE',
-      'COMMERCIAL INVOICE',
-      'ORDER REF.',
-      'CUSTOMER',
-      'BRAND / DESCRIPTION',
-      'BASE AMOUNT (USD)',
-      'COMM. %',
-      'COMMISSION DUE (USD)'
-    ];
-    headers.forEach((h, i) => {
-      const cell = headerRow.getCell(i + 1);
-      cell.value = h;
-      cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
-      cell.alignment = { vertical: 'middle', horizontal: i >= 6 ? 'right' : (i === 0 ? 'center' : 'left'), wrapText: true };
-      cell.border = {
-        top: { style: 'thin', color: { argb: 'FF1E3A8A' } },
-        bottom: { style: 'medium', color: { argb: 'FF1E3A8A' } },
-        left: { style: 'thin', color: { argb: 'FF93C5FD' } },
-        right: { style: 'thin', color: { argb: 'FF93C5FD' } }
-      };
-    });
+      ws.mergeCells('A6:I6');
+      ws.getCell('A6').value = exporterAddr;
+      ws.getCell('A6').font = { name: 'Calibri', size: 10, color: { argb: 'FF334155' } };
 
-    // Filas de detalle
-    let currentRowIdx = 10;
-    const firstDataRow = 10;
-    rowsData.forEach((r, idx) => {
-      const row = ws.getRow(currentRowIdx);
-      row.height = 21;
-      const vals = [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd];
-      const isEven = idx % 2 === 1;
-      vals.forEach((v, cIdx) => {
-        const cell = row.getCell(cIdx + 1);
-        cell.value = v;
-        cell.font = {
-          name: 'Calibri',
-          size: 10,
-          bold: cIdx === 2 || cIdx === 8,
-          color: { argb: cIdx === 8 ? 'FF1E3A8A' : 'FF0F172A' }
+      ws.mergeCells('A7:I7');
+      ws.getCell('A7').value = `REFERENCE: ${refText}`;
+      ws.getCell('A7').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E40AF' } };
+
+      ws.getRow(8).height = 10;
+
+      // Encabezados de tabla (Fila 9)
+      const headerRow = ws.getRow(9);
+      headerRow.height = 26;
+      const headers = [
+        'ITEM',
+        'INV. DATE',
+        'COMMERCIAL INVOICE',
+        'ORDER REF.',
+        'CUSTOMER',
+        'BRAND / DESCRIPTION',
+        'BASE AMOUNT (USD)',
+        'COMM. %',
+        'COMMISSION DUE (USD)'
+      ];
+      headers.forEach((h, i) => {
+        const cell = headerRow.getCell(i + 1);
+        cell.value = h;
+        cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+        cell.alignment = { vertical: 'middle', horizontal: i >= 6 ? 'right' : (i === 0 ? 'center' : 'left'), wrapText: true };
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FF1E3A8A' } },
+          bottom: { style: 'medium', color: { argb: 'FF1E3A8A' } },
+          left: { style: 'thin', color: { argb: 'FF93C5FD' } },
+          right: { style: 'thin', color: { argb: 'FF93C5FD' } }
         };
-        if (isEven) {
-          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
-        }
-        cell.alignment = {
-          vertical: 'middle',
-          horizontal: (cIdx === 6 || cIdx === 8) ? 'right' : ((cIdx === 0 || cIdx === 1 || cIdx === 7) ? 'center' : 'left')
-        };
-        if (cIdx === 6 || cIdx === 8) {
-          cell.numFmt = '$#,##0.00';
+      });
+
+      // Filas de detalle
+      let currentRowIdx = 10;
+      const firstDataRow = 10;
+      rowsData.forEach((r, idx) => {
+        const row = ws.getRow(currentRowIdx);
+        row.height = 21;
+        const vals = [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd];
+        const isEven = idx % 2 === 1;
+        vals.forEach((v, cIdx) => {
+          const cell = row.getCell(cIdx + 1);
+          cell.value = v;
+          cell.font = {
+            name: 'Calibri',
+            size: 10,
+            bold: cIdx === 2 || cIdx === 8,
+            color: { argb: cIdx === 8 ? 'FF1E3A8A' : 'FF0F172A' }
+          };
+          if (isEven) {
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+          }
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: (cIdx === 6 || cIdx === 8) ? 'right' : ((cIdx === 0 || cIdx === 1 || cIdx === 7) ? 'center' : 'left')
+          };
+          if (cIdx === 6 || cIdx === 8) {
+            cell.numFmt = '$#,##0.00';
+          }
+          cell.border = {
+            top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+            bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+            left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+            right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+          };
+        });
+        currentRowIdx++;
+      });
+      const lastDataRow = currentRowIdx - 1;
+
+      // Fila de TOTALES
+      const totRow = ws.getRow(currentRowIdx);
+      totRow.height = 26;
+      ws.mergeCells(`A${currentRowIdx}:F${currentRowIdx}`);
+      totRow.getCell(1).value = `TOTAL COMMISSION PAYABLE (${rowsData.length} INVOICE${rowsData.length === 1 ? '' : 'S'})`;
+      totRow.getCell(1).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+      totRow.getCell(1).alignment = { vertical: 'middle', horizontal: 'right' };
+
+      totRow.getCell(7).value = { formula: `SUM(G${firstDataRow}:G${lastDataRow})` };
+      totRow.getCell(7).numFmt = '$#,##0.00';
+      totRow.getCell(7).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+      totRow.getCell(7).alignment = { vertical: 'middle', horizontal: 'right' };
+
+      totRow.getCell(9).value = { formula: `SUM(I${firstDataRow}:I${lastDataRow})` };
+      totRow.getCell(9).numFmt = '$#,##0.00';
+      totRow.getCell(9).font = { name: 'Calibri', size: 12, bold: true, color: { argb: 'FFFFFFFF' } };
+      totRow.getCell(9).alignment = { vertical: 'middle', horizontal: 'right' };
+
+      for (let c = 1; c <= 9; c++) {
+        const cell = totRow.getCell(c);
+        if (c === 9) {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+        } else {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
         }
         cell.border = {
-          top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
-          bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
-          left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
-          right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+          top: { style: 'medium', color: { argb: 'FF1E3A8A' } },
+          bottom: { style: 'double', color: { argb: 'FF1E3A8A' } }
         };
-      });
-      currentRowIdx++;
-    });
-    const lastDataRow = currentRowIdx - 1;
-
-    // Fila de TOTALES
-    const totRow = ws.getRow(currentRowIdx);
-    totRow.height = 26;
-    ws.mergeCells(`A${currentRowIdx}:F${currentRowIdx}`);
-    totRow.getCell(1).value = `TOTAL COMMISSION PAYABLE (${rowsData.length} INVOICE${rowsData.length === 1 ? '' : 'S'})`;
-    totRow.getCell(1).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
-    totRow.getCell(1).alignment = { vertical: 'middle', horizontal: 'right' };
-
-    totRow.getCell(7).value = { formula: `SUM(G${firstDataRow}:G${lastDataRow})` };
-    totRow.getCell(7).numFmt = '$#,##0.00';
-    totRow.getCell(7).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
-    totRow.getCell(7).alignment = { vertical: 'middle', horizontal: 'right' };
-
-    totRow.getCell(9).value = { formula: `SUM(I${firstDataRow}:I${lastDataRow})` };
-    totRow.getCell(9).numFmt = '$#,##0.00';
-    totRow.getCell(9).font = { name: 'Calibri', size: 12, bold: true, color: { argb: 'FFFFFFFF' } };
-    totRow.getCell(9).alignment = { vertical: 'middle', horizontal: 'right' };
-
-    for (let c = 1; c <= 9; c++) {
-      const cell = totRow.getCell(c);
-      if (c === 9) {
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
-      } else {
-        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
       }
-      cell.border = {
-        top: { style: 'medium', color: { argb: 'FF1E3A8A' } },
-        bottom: { style: 'double', color: { argb: 'FF1E3A8A' } }
-      };
+
+      // Instrucciones Bancarias (cada línea en su propia fila para perfecta legibilidad)
+      const bankHeaderIdx = currentRowIdx + 2;
+      ws.mergeCells(`A${bankHeaderIdx}:I${bankHeaderIdx}`);
+      const bhCell = ws.getCell(`A${bankHeaderIdx}`);
+      bhCell.value = 'REMITTANCE / BANKING INSTRUCTIONS:';
+      bhCell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      bhCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      bhCell.alignment = { vertical: 'middle', indent: 1 };
+      ws.getRow(bankHeaderIdx).height = 22;
+
+      const bankLines = bankText.split(/\r?\n/).filter(Boolean);
+      bankLines.forEach((line, lIdx) => {
+        const rIdx = bankHeaderIdx + 1 + lIdx;
+        ws.mergeCells(`A${rIdx}:I${rIdx}`);
+        const lCell = ws.getCell(`A${rIdx}`);
+        lCell.value = line;
+        const isHighlight = line.toLowerCase().includes('destino final') || line.toLowerCase().includes('ficohsa') || line.toLowerCase().includes('beneficiar');
+        lCell.font = { name: 'Calibri', size: 10, bold: isHighlight, color: { argb: isHighlight ? 'FF1E3A8A' : 'FF0F172A' } };
+        lCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+        lCell.alignment = { vertical: 'middle', indent: 1 };
+        lCell.border = {
+          left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          right: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          bottom: lIdx === bankLines.length - 1 ? { style: 'thin', color: { argb: 'FFCBD5E1' } } : undefined
+        };
+        ws.getRow(rIdx).height = 19;
+      });
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (err) {
+      console.error('Error generando ExcelJS, usando respaldo SheetJS:', err);
+      fallbackDownloadCommissionSheetJS(invNo, invDate, exporterName, exporterAddr, refText, bankText, rowsData);
     }
-
-    // Instrucciones Bancarias / Pie de firma
-    const bankRowIdx = currentRowIdx + 2;
-    ws.mergeCells(`A${bankRowIdx}:I${bankRowIdx}`);
-    ws.getCell(`A${bankRowIdx}`).value = 'REMITTANCE / BANKING INSTRUCTIONS:';
-    ws.getCell(`A${bankRowIdx}`).font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E3A8A' } };
-
-    ws.mergeCells(`A${bankRowIdx + 1}:I${bankRowIdx + 2}`);
-    const bCell = ws.getCell(`A${bankRowIdx + 1}`);
-    bCell.value = bankText;
-    bCell.font = { name: 'Calibri', size: 9.5, color: { argb: 'FF334155' } };
-    bCell.alignment = { vertical: 'top', wrapText: true };
-    ws.getRow(bankRowIdx + 1).height = 28;
-
-    const buffer = await workbook.xlsx.writeBuffer();
-    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
 
   function descargarFacturaComisionPDF() {
@@ -8125,8 +8213,16 @@
         <input type="text" id="comInvReference">
       </div>
       <div class="form-group" style="grid-column: 1 / -1;">
-        <label>Instrucciones Bancarias / Notas</label>
-        <textarea id="comInvBankDetails" style="min-height:60px;"></textarea>
+        <label>Seleccionar Cuenta / Datos Bancarios para el Pago</label>
+        <select id="comInvBankOption" onchange="onChangeComInvBankOption()" style="font-weight:600; background:#eff6ff; border-color:#93c5fd;">
+          <option value="PICHINCHA">Opción 1: Banco Pichincha (Guayaquil, Ecuador — SWIFT: PICHECEQXXX)</option>
+          <option value="WELLS_FARGO">Opción 2: Wells Fargo Bank, N.A. (San Francisco, CA — SWIFT: WFBIUS6S)</option>
+          <option value="FICOHSA">Opción 3: Banco Ficohsa (Panamá) S.A. (Panamá — SWIFT: FCOHPAPA)</option>
+        </select>
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Instrucciones Bancarias / Notas (Editables)</label>
+        <textarea id="comInvBankDetails" style="min-height:85px;"></textarea>
       </div>
     </div>
 
