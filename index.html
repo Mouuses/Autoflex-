@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=Tcj_AmonpVFROwk_xXsYST7a8tbl45yjDPLm7hvwUUgWDkoaqWvUnYv7pEUVVYL5y90PFXp_sYQBN9f0-t0zRoeiytZHB8ZVqDNiRHwmQlZzqg9JSJfhIvLDbNFpK3egJqZKl65kmGaMtMwI4jgtpeAA-QbEBrWT_VudTB-s-7LU2flJ7cJNxZfFssR2gMxUqBUbuULJYBEppEJXPgRPzCN7D3iVaMtif3lRbO1gzyX2XhbW1pksHY3XvFVu_fdqTukI9e_aYnFJckHm2B27xI0lg1FrQ-WmmWIOmcOQXcBYpk_L1gZPSUG_x9ykBaUoTxn3UZ2zYyGA_wpKXuAgrw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbVpETmxOakUyWkRZeU56QmtZV1EwTURBd05qWXlZek14WWpsbFptTmtNekExWWpCaVlXWmlNMk13WVRrM01XSVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=VDc2Vk6PPAQNUN6OsvrqAeHaSdQpTK8NTcrmmb-fer05QFOpPmr2E-XyZiFHVxJ3QT60KrVkjt3LQM8oNwjwdz22BABdxsxGfFNvIc3OJaMe6jkbRTV6orKbvwOVymedYm0x7y16F4FX_7vgo5gbMuc_btL5S1X8jIBpyL3YYyAwCSBrhr1gAeV8DRH2ilPb3fHSDSq0NWZqlN70J0ToVU_amnYe8Vqj723OYywY41kfCgYw3ubmLyIIcvNPO2WVnGzsYUQDuauQNq7G0y2CxGvT0Meol3leMRKTyCLZ-OSYp8bxpc2tnlwPNQxSmWprAHNm12S2wxKHTiyfHQehen-GnMG5oNoKDQgkCoFPPFA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCalpUWmhNVE01TkdWa09UVXdNbVUyTURBd05qWXlZelF5T0RjM09HUmxOVEE0T0RRNVpqSmtNVFl3WldVMU5USVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9BQ1RVQUxJWkFETy5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -448,35 +448,61 @@
     .kpi-value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--text); }
     .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
-    /* Tabs */
+    /* Tabs - Tarjetas/Botones de navegación grandes y notorios */
     .tabs {
-      display: flex;
-      gap: 6px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 16px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      background: #e2e8f0;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
     }
-    .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      padding: 10px 14px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      padding: 14px 16px;
+      min-height: 52px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.25;
       cursor: pointer;
-      border-radius: 8px 8px 0 0;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      border-radius: 10px;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .tab:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.14);
     }
     .tab.active {
-      color: var(--primary);
-      background: white;
-      border-bottom-color: var(--primary-light);
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border-color: #1e3a8a;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.32);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 768px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 8px;
+      }
+      .tab {
+        padding: 12px 10px;
+        min-height: 48px;
+        font-size: 0.88rem;
+      }
     }
 
     .panel { display: none; }
@@ -641,9 +667,107 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .kpi-value { font-size: 1.12rem; }
     }
+  
+    /* Modal de Contraseña para Secciones Protegidas */
+    #authLockOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #authLockOverlay.open {
+      display: flex !important;
+    }
+    .auth-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      border: 1px solid #cbd5e1;
+    }
+    .auth-card h2 {
+      margin: 14px 0 6px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .auth-card p {
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .auth-input-wrap input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    .auth-input-wrap input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .auth-eye-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #64748b;
+    }
+    .auth-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
   </style>
 </head>
 <body>
+<div id="authLockOverlay">
+  <div class="auth-card">
+    <div style="display:inline-flex; align-items:center; justify-content:center; background:#f8fafc; padding:10px 18px; border-radius:12px; border:1px solid #e2e8f0;">
+      <img src="data:image/png;base64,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" alt="AUTOFLEX" style="height:54px; width:auto; display:block;">
+    </div>
+    <h2>🔒 Sección Protegida — AUTOFLEX S.A.</h2>
+    <p id="authModalSubtitle">Ingresa la contraseña para ver Facturas, Comisiones y Reportes por Exportador.</p>
+    <form onsubmit="verificarPasswordIngreso(event)">
+      <div class="auth-input-wrap">
+        <input type="password" id="authPasswordInput" placeholder="Contraseña de acceso" autocomplete="current-password" required>
+        <button type="button" class="auth-eye-btn" title="Mostrar/Ocultar clave" onclick="toggleAuthPasswordVisibility()">👁️</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; font-size:0.8rem; color:#475569;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="authRememberCheck" checked> Recordar sesión en este equipo
+        </label>
+      </div>
+      <div id="authErrorMsg" class="auth-error"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-danger" style="flex:1; padding:12px;" onclick="cerrarModalAuth()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" style="flex:2; padding:12px; font-size:0.95rem;">🔓 Desbloquear</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 
 <header>
   <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
@@ -657,11 +781,10 @@
   </div>
   <div class="header-actions">
     <button class="btn btn-success" id="btnSyncNow" onclick="syncFromCloud(true)">↻ Sincronizar Nube</button>
-    <button class="btn btn-outline" title="Copia el enlace del gestor incluyendo la conexión a tu nube para compartirlo con compañeros u otros dispositivos" onclick="copiarLinkConNube()">🔗 Copiar Link Compartible</button>
+    <button class="btn btn-outline" title="Copia el enlace del gestor incluyendo la conexión a tu nube para compartirlo con compañeros" onclick="copiarLinkConNube()">🔗 Copiar Link Compartible</button>
     <button class="btn btn-outline" title="Forzar subida de los datos actuales hacia Google Sheets" onclick="forzarSubidaNube()">☁↑ Subir a Nube</button>
     <button class="btn btn-outline" onclick="configurarUrlNube()">⚙️ URL Nube</button>
     <button class="btn btn-outline" title="Desconectar URL de prueba y pasar a Modo Local" onclick="quitarUrlNube()">🔌 Quitar URL</button>
-    <button class="btn btn-outline" title="Eliminar todas las confirmaciones y facturas actuales (local y nube)" onclick="vaciarTodoElGestor()">🧹 Vaciar Todo (0)</button>
     <button class="btn btn-outline" onclick="exportExcel('confirmaciones')">📊 Excel Confirmaciones</button>
     <button class="btn btn-outline" onclick="exportExcel('facturas')">📊 Excel Facturas</button>
     <button class="btn btn-outline" onclick="exportExcel('comisiones')">📊 Excel Comisiones Mes</button>
@@ -673,6 +796,11 @@
       Cargar JSON
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
     </label>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las facturas" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
+    <button class="btn btn-sm" style="background:#991b1b; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones y facturas" onclick="vaciarTodo()">🗑️ Vaciar Todo</button>
+    <button class="btn btn-outline btn-sm" title="Cambiar contraseña de acceso" onclick="cambiarPasswordAcceso()">🔑 Cambiar Clave</button>
+    <button class="btn btn-outline btn-sm" id="btnLockProtected" title="Bloquear Facturas y Comisiones" onclick="bloquearGestor()">🔒 Bloquear Fact./Com.</button>
   </div>
 </header>
 
@@ -713,10 +841,10 @@
   <!-- Tabs -->
   <div class="tabs">
     <button class="tab active" onclick="switchTab('confirmaciones', this)">1. Confirmaciones</button>
-    <button class="tab" onclick="switchTab('facturas', this)">2. Facturas</button>
-    <button class="tab" onclick="switchTab('comisiones', this)">3. Comisiones por Cobrar por Mes</button>
-    <button class="tab" onclick="switchTab('comisiones_vendedor', this)">4. Comisiones por Vendedor</button>
-    <button class="tab" onclick="switchTab('facturas_exportador', this)">5. Facturas por Exportador</button>
+    <button class="tab" id="tabBtn_facturas" onclick="switchTab('facturas', this)">🔒 2. Facturas</button>
+    <button class="tab" id="tabBtn_comisiones" onclick="switchTab('comisiones', this)">🔒 3. Comisiones por Cobrar por Mes</button>
+    <button class="tab" id="tabBtn_comisiones_vendedor" onclick="switchTab('comisiones_vendedor', this)">🔒 4. Comisiones por Vendedor</button>
+    <button class="tab" id="tabBtn_facturas_exportador" onclick="switchTab('facturas_exportador', this)">🔒 5. Facturas por Exportador</button>
     <button class="tab" onclick="switchTab('estadisticas', this)">6. Estadísticas</button>
     <button class="tab" onclick="switchTab('catalogo', this)">7. Catálogo AU</button>
   </div>
@@ -730,16 +858,20 @@
            ondragleave="this.classList.remove('dragover');"
            ondrop="handleFileDrop(event, 'conf')">
         <div class="smart-import-info" style="flex:1; min-width:240px;">
-          <span class="smart-import-title">📊 Carga Masiva por Plantilla Excel (.xlsx) o PDF Individual</span>
-          <span class="smart-import-sub" id="confImportStatus">Descarga la plantilla Excel, llénala con 1 o varias confirmaciones y súbela aquí para registrarlas automáticamente en el sistema.</span>
+          <span class="smart-import-title">📄 Cargar Confirmación desde PDF o Excel (.xlsx, .xls, .csv, .pdf)</span>
+          <span class="smart-import-sub" id="confImportStatus">Arrastra un archivo aquí o selecciónalo para autocompletar el formulario y adjuntarlo a la orden.</span>
           <div id="confAttachedBadge" style="display:none; font-size:0.78rem; color:#166534; font-weight:700; margin-top:2px;"></div>
           <button type="button" class="ocr-debug-toggle" id="confDebugToggle" style="display:none;" onclick="document.getElementById('confDebugBox').classList.toggle('open')">🔍 Ver texto/datos leídos del archivo</button>
           <div id="confDebugBox" class="ocr-debug-box"></div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-success btn-sm" onclick="downloadExcelTemplate('conf')">📥 Descargar Plantilla Excel</button>
+          <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#1e3a8a; border:1px solid #93c5fd;" onclick="descargarPlantillaExcel('conf')">📥 Plantilla Excel</button>
+          <label class="btn btn-success btn-sm" style="cursor:pointer;">
+            📊 Subir Plantilla Excel
+            <input type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'conf')">
+          </label>
           <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            📂 Subir Plantilla Excel / PDF
+            📂 Seleccionar PDF / Excel
             <input type="file" id="confSmartFileInput" accept=".pdf,.xlsx,.xls,.csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'conf')">
           </label>
         </div>
@@ -799,7 +931,22 @@
             <input type="text" id="confExportador" placeholder="Autocompletado" required>
           </div>
           <div class="form-group">
-            <label>Monto Confirmado (USD) *</label>
+            <label>Moneda *</label>
+            <select id="confMoneda" onchange="toggleMonedaFields('conf')">
+              <option value="USD" selected>USD ($ Dólares)</option>
+              <option value="JPY">JPY (¥ Yenes)</option>
+            </select>
+          </div>
+          <div class="form-group" id="confMontoJpyGroup" style="display:none;">
+            <label>Monto en Yenes (¥) *</label>
+            <input type="text" inputmode="decimal" class="money-input" id="confMontoJpy" placeholder="Ej. 8,563,244" oninput="onMoneyInput(this, () => calcMonedaConversion('conf'))" onblur="formatJpyInput(this, () => calcMonedaConversion('conf'))">
+          </div>
+          <div class="form-group" id="confTcGroup" style="display:none;">
+            <label>Tipo de Cambio (¥ por $1 USD) *</label>
+            <input type="text" inputmode="decimal" class="money-input" id="confTipoCambio" placeholder="Ej. 155.00" oninput="onMoneyInput(this, () => calcMonedaConversion('conf'))" onblur="formatTcInput(this, () => calcMonedaConversion('conf'))">
+          </div>
+          <div class="form-group">
+            <label id="confMontoUsdLabel">Monto Confirmado (USD) *</label>
             <input type="text" inputmode="decimal" class="money-input" id="confMonto" placeholder="Ej. 15,300.20" oninput="onMoneyInput(this, calcConfComision)" onblur="formatMoneyInput(this, calcConfComision)" required>
           </div>
           <div class="form-group">
@@ -835,18 +982,64 @@
     </div>
 
     <div class="card">
-      <h2>Listado de Confirmaciones</h2>
-      <div class="filter-bar">
-        <select id="filterConfYear" onchange="renderConfirmaciones()">
-          <option value="">Todos los años</option>
-        </select>
-        <input type="text" id="filterConfSearch" placeholder="Buscar orden, sales note, cliente..." oninput="renderConfirmaciones()">
-        <select id="filterConfEstado" onchange="renderConfirmaciones()">
-          <option value="">Todos los estados</option>
-          <option value="PENDIENTE">Pendiente (0%)</option>
-          <option value="PARCIAL">Parcial</option>
-          <option value="COMPLETO">Completado (100%)</option>
-        </select>
+      <h2>
+        <span>Listado de Confirmaciones</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
+      </h2>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda para Vendedores</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span id="confFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 órdenes • Total: $0.00</span>
+            <button type="button" class="btn btn-success btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem;" onclick="exportConfirmacionesFiltradasExcel()">📊 Descargar en Excel</button>
+            <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosConfirmaciones()">✕ Limpiar Filtros</button>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">1. Exportador</label>
+            <select id="filterConfExportador" onchange="onChangeConfCascadingFilter('exportador')">
+              <option value="">Todos los exportadores</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">2. Cliente</label>
+            <select id="filterConfCliente" onchange="onChangeConfCascadingFilter('cliente')">
+              <option value="">Todos los clientes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">3. Marca</label>
+            <select id="filterConfMarca" onchange="onChangeConfCascadingFilter('marca')">
+              <option value="">Todas las marcas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">4. Producto / Mercadería</label>
+            <select id="filterConfProducto" onchange="renderConfirmaciones()">
+              <option value="">Todos los productos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Año</label>
+            <select id="filterConfYear" onchange="onChangeConfCascadingFilter('year')">
+              <option value="">Todos los años</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Estado</label>
+            <select id="filterConfEstado" onchange="renderConfirmaciones()">
+              <option value="">Todos los estados</option>
+              <option value="PENDIENTE">Pendiente (0%)</option>
+              <option value="PARCIAL">Parcial</option>
+              <option value="COMPLETO">Completado (100%)</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="font-size:0.74rem;">Búsqueda Rápida (N.º Orden, Sales Note, Vendedor, Cód. AU...)</label>
+            <input type="text" id="filterConfSearch" placeholder="Escribe orden, sales note, vendedor o palabra clave..." oninput="renderConfirmaciones()">
+          </div>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -879,27 +1072,16 @@
   <div id="panel-facturas" class="panel">
     <div class="card">
       <h2 id="factFormTitle">Registrar Nueva Factura (Commercial Invoice)</h2>
-      <div class="smart-import-box" id="factTemplateDropZone"
-           ondragover="event.preventDefault(); this.classList.add('dragover');"
-           ondragleave="this.classList.remove('dragover');"
-           ondrop="handleFileDrop(event, 'fact')">
-        <div class="smart-import-info" style="flex:1; min-width:240px;">
-          <span class="smart-import-title">📊 Carga Masiva de Facturas por Plantilla Excel (.xlsx)</span>
-          <span class="smart-import-sub" id="factTemplateStatus">Descarga la plantilla Excel de Facturas, llénala con 1 o varias facturas y súbela para cargarlas automáticamente al sistema.</span>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-success btn-sm" onclick="downloadExcelTemplate('fact')">📥 Descargar Plantilla Facturas</button>
-          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            📂 Subir Plantilla Excel
-            <input type="file" id="factTemplateFileInput" accept=".xlsx,.xls,.csv,.pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/pdf" style="display:none" onchange="handleSmartFileUpload(event, 'fact')">
-          </label>
-        </div>
-      </div>
       <!-- Carpeta Inteligente de Documentos Adjuntos (Cada ranura lee y autocompleta su información) -->
       <div class="fact-docs-grid" id="factDocsContainer" style="margin-bottom:14px;">
         <div style="grid-column: 1 / -1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
           <span class="smart-import-sub" id="factImportStatus" style="font-weight:600; color:var(--primary);">📂 Sube o arrastra cada documento en su casilla correspondiente para leer sus datos y adjuntarlo:</span>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#1e3a8a; border:1px solid #93c5fd; padding:4px 10px; min-height:28px; font-size:0.75rem;" onclick="descargarPlantillaExcel('fact')">📥 Plantilla Excel</button>
+            <label class="btn btn-success btn-sm" style="cursor:pointer; padding:4px 10px; min-height:28px; font-size:0.75rem;">
+              📊 Subir Plantilla Excel
+              <input type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="handleSmartFileUpload(event, 'fact')">
+            </label>
             <span id="factAttachedBadge" style="display:none; font-size:0.76rem; color:#166534; font-weight:700;"></span>
             <button type="button" class="ocr-debug-toggle" id="factDebugToggle" style="display:none; margin-top:0;" onclick="document.getElementById('factDebugBox').classList.toggle('open')">🔍 Ver datos leídos</button>
           </div>
@@ -1033,44 +1215,111 @@
             <input type="text" id="factExportador" required>
           </div>
           <div class="form-group">
-            <label>Monto Facturado (USD) *</label>
+            <label>Moneda *</label>
+            <select id="factMoneda" onchange="toggleMonedaFields('fact')">
+              <option value="USD" selected>USD ($ Dólares)</option>
+              <option value="JPY">JPY (¥ Yenes)</option>
+            </select>
+          </div>
+          <div class="form-group" id="factMontoJpyGroup" style="display:none;">
+            <label>Monto Factura en Yenes (¥) *</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factMontoJpy" placeholder="Ej. 8,563,244" oninput="onMoneyInput(this, () => calcMonedaConversion('fact'))" onblur="formatJpyInput(this, () => calcMonedaConversion('fact'))">
+          </div>
+          <div class="form-group" id="factTcGroup" style="display:none;">
+            <label>Tipo de Cambio (¥ por $1 USD) *</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factTipoCambio" placeholder="Ej. 155.00" oninput="onMoneyInput(this, () => calcMonedaConversion('fact'))" onblur="formatTcInput(this, () => calcMonedaConversion('fact'))">
+          </div>
+          <div class="form-group">
+            <label id="factMontoUsdLabel">Monto Facturado (USD) *</label>
             <input type="text" inputmode="decimal" class="money-input" id="factMonto" placeholder="Ej. 15,300.20" oninput="onMoneyInput(this, recalcFacturaAll)" onblur="formatMoneyInput(this, recalcFacturaAll)" required>
           </div>
 
           <div class="form-section-title">Control de Pagos, Anticipos, Notas de Crédito y Saldo</div>
+          <div class="form-group" id="factAnticipoJpyGroup" style="display:none;">
+            <label>Anticipo en Yenes (¥)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factAnticipoJpy" placeholder="0" oninput="onMoneyInput(this, () => calcFactPagoJpy('Anticipo'))" onblur="formatJpyInput(this, () => calcFactPagoJpy('Anticipo'))">
+          </div>
+          <div class="form-group" id="factAnticipoTcGroup" style="display:none;">
+            <label>TC Anticipo (¥/$)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factAnticipoTc" placeholder="Ej. 165" oninput="onMoneyInput(this, () => calcFactPagoJpy('Anticipo'))" onblur="formatTcInput(this, () => calcFactPagoJpy('Anticipo'))">
+          </div>
           <div class="form-group">
-            <label>Anticipo (USD)</label>
+            <label id="factAnticipoUsdLabel">Anticipo (USD)</label>
             <input type="text" inputmode="decimal" class="money-input" id="factAnticipo" placeholder="0.00" oninput="onMoneyInput(this, calcSaldoFactura)" onblur="formatMoneyInput(this, calcSaldoFactura)">
           </div>
           <div class="form-group">
             <label>Fecha de Pago (Anticipo)</label>
             <input type="date" id="factFechaPagoAnticipo">
           </div>
+          <div class="form-group" id="factPagosJpyGroup" style="display:none;">
+            <label>Pagos / Abonos en Yenes (¥)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factPagosJpy" placeholder="0" oninput="onMoneyInput(this, () => calcFactPagoJpy('Pagos'))" onblur="formatJpyInput(this, () => calcFactPagoJpy('Pagos'))">
+          </div>
+          <div class="form-group" id="factPagosTcGroup" style="display:none;">
+            <label>TC Pago / Abono (¥/$)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factPagosTc" placeholder="Ej. 165" oninput="onMoneyInput(this, () => calcFactPagoJpy('Pagos'))" onblur="formatTcInput(this, () => calcFactPagoJpy('Pagos'))">
+          </div>
           <div class="form-group">
-            <label>Pagos / Abonos (USD)</label>
+            <label id="factPagosUsdLabel">Pagos / Abonos (USD)</label>
             <input type="text" inputmode="decimal" class="money-input" id="factPagos" placeholder="0.00" oninput="onMoneyInput(this, calcSaldoFactura)" onblur="formatMoneyInput(this, calcSaldoFactura)">
           </div>
           <div class="form-group">
             <label>Fecha de Pago (Abono/Saldo)</label>
             <input type="date" id="factFechaPago">
           </div>
+          <div class="form-group" id="factNotaCreditoJpyGroup" style="display:none;">
+            <label>Notas de Crédito en Yenes (¥)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factNotaCreditoJpy" placeholder="0" oninput="onMoneyInput(this, () => calcFactPagoJpy('NotaCredito'))" onblur="formatJpyInput(this, () => calcFactPagoJpy('NotaCredito'))">
+          </div>
+          <div class="form-group" id="factNotaCreditoTcGroup" style="display:none;">
+            <label>TC Nota Crédito (¥/$)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factNotaCreditoTc" placeholder="Ej. 165" oninput="onMoneyInput(this, () => calcFactPagoJpy('NotaCredito'))" onblur="formatTcInput(this, () => calcFactPagoJpy('NotaCredito'))">
+          </div>
           <div class="form-group">
-            <label>Notas de Crédito (USD)</label>
-            <input type="text" inputmode="decimal" class="money-input" id="factNotaCredito" placeholder="0.00" oninput="onMoneyInput(this, calcSaldoFactura)" onblur="formatMoneyInput(this, calcSaldoFactura)">
+            <label id="factNotaCreditoUsdLabel">Notas de Crédito (USD)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="factNotaCredito" placeholder="0.00" oninput="onMoneyInput(this, recalcFacturaAll)" onblur="formatMoneyInput(this, recalcFacturaAll)">
           </div>
           <div class="form-group">
             <label>Saldo Pendiente Factura (USD)</label>
             <input type="text" class="money-input" id="factSaldo" readonly style="background:#fffbeb; color:#b45309; font-weight:700;">
           </div>
 
-          <div class="form-section-title">Comisiones, Embarque y Crédito</div>
-          <div class="form-group">
-            <label>% Comisión</label>
-            <input type="text" inputmode="decimal" class="money-input" id="factComPct" value="3.00" oninput="onMoneyInput(this, calcComision)" onblur="formatPctInput(this, calcComision)">
+          <div class="form-section-title" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>Comisiones, Embarque y Crédito</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="font-size:0.78rem; font-weight:700; color:#b45309; text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#fffbeb; padding:4px 10px; border-radius:6px; border:1px solid #fcd34d;">
+                <input type="checkbox" id="factComDescontarNcToggle" onchange="onToggleComDescontarNc()">
+                Descontar Nota de Crédito de la comisión
+              </label>
+              <label style="font-size:0.78rem; font-weight:700; color:var(--primary-light); text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 10px; border-radius:6px; border:1px solid #bfdbfe;">
+                <input type="checkbox" id="factMultiComToggle" onchange="toggleFactMultiCom()">
+                Dividir en varios % de comisión (Ej. LP 2% y 5%)
+              </label>
+            </div>
           </div>
-          <div class="form-group">
-            <label>Comisión (USD)</label>
-            <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
+          <div id="factComSingleRow" style="grid-column: 1 / -1; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:12px;">
+            <div class="form-group">
+              <label>% Comisión</label>
+              <input type="text" inputmode="decimal" class="money-input" id="factComPct" value="3.00" oninput="onMoneyInput(this, calcComision)" onblur="formatPctInput(this, calcComision)">
+            </div>
+            <div class="form-group">
+              <label id="factComUsdLabel">Comisión (USD)</label>
+              <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
+            </div>
+          </div>
+          <div id="factComMultiBox" style="display:none; grid-column: 1 / -1; background:#f8fafc; border:1px solid #93c5fd; border-radius:8px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">Desglose de Comisiones por Tramo (Base en USD)</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px; min-height:28px; font-size:0.76rem;" onclick="addFactComTierRow(0, 5)">+ Agregar %</button>
+                <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:4px 10px; min-height:28px; font-size:0.76rem;" onclick="completarRestoComTier()">Completar saldo restante</button>
+              </div>
+            </div>
+            <div id="factComTiersList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="factComMultiSummary" style="margin-top:8px; font-size:0.8rem; font-weight:700; color:#1e3a8a; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px dashed #cbd5e1; padding-top:8px;">
+              <span>Base asignada: $0.00 / Factura: $0.00</span>
+              <span style="color:var(--success);">Comisión Total: $0.00</span>
+            </div>
           </div>
           <div class="form-group">
             <label>Fecha Cobro Comisión</label>
@@ -1125,7 +1374,10 @@
     </div>
 
     <div class="card">
-      <h2>Listado de Facturas Emitidas</h2>
+      <h2>
+        <span>Listado de Facturas Emitidas</span>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
+      </h2>
       <div class="filter-bar">
         <input type="text" id="filterFactSearch" placeholder="Buscar factura, orden, cliente, vendedor, BL..." oninput="renderFacturas()">
         <select id="filterFactSaldo" onchange="renderFacturas()">
@@ -1474,6 +1726,210 @@
 </datalist>
 
 <script>
+  // =========================================================================
+  // CONTROL DE ACCESO POR CONTRASEÑA (SOLO SECCIONES PROTEGIDAS)
+  // Secciones libres: 1. Confirmaciones, 6. Estadísticas (Confirmaciones), 7. Catálogo AU
+  // Secciones con clave: 2. Facturas, 3. Comisiones Mes, 4. Comisiones Vendedor, 5. Facturas Exportador
+  // =========================================================================
+  const DEFAULT_AUTH_HASH = "dd6dc4769ef9130d0a0a9ba93360ae4a555265d7d5175ff0eec20b1cd1163938"; // Clave inicial: AUTOFLEX2027
+  const AUTH_HASH_STORAGE_KEY = "autoflex_auth_pw_hash_v1";
+  const AUTH_SESSION_KEY = "autoflex_auth_unlocked_session";
+  const AUTH_REMEMBER_KEY = "autoflex_auth_unlocked_hash";
+  const PROTECTED_TABS = ["facturas", "comisiones", "comisiones_vendedor", "facturas_exportador"];
+  let pendingProtectedAction = null;
+  let forceStrictPrompt = false;
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return "fb_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  }
+
+  function getActiveAuthHash() {
+    return localStorage.getItem(AUTH_HASH_STORAGE_KEY) || DEFAULT_AUTH_HASH;
+  }
+
+  function isProtectedUnlocked() {
+    const activeHash = getActiveAuthHash();
+    return (
+      sessionStorage.getItem(AUTH_SESSION_KEY) === activeHash ||
+      localStorage.getItem(AUTH_REMEMBER_KEY) === activeHash
+    );
+  }
+
+  function updateProtectedTabsUI() {
+    const unlocked = isProtectedUnlocked();
+    const labels = {
+      facturas: "2. Facturas",
+      comisiones: "3. Comisiones por Cobrar por Mes",
+      comisiones_vendedor: "4. Comisiones por Vendedor",
+      facturas_exportador: "5. Facturas por Exportador"
+    };
+    Object.keys(labels).forEach(key => {
+      const btn = document.getElementById("tabBtn_" + key);
+      if (btn) {
+        btn.textContent = (unlocked ? "🔓 " : "🔒 ") + labels[key];
+      }
+    });
+    const lockBtn = document.getElementById("btnLockProtected");
+    if (lockBtn) {
+      lockBtn.style.display = unlocked ? "inline-flex" : "none";
+    }
+    const statsSrc = document.getElementById("statsSourceSelect");
+    if (statsSrc) {
+      Array.from(statsSrc.options).forEach(opt => {
+        if (opt.value === "ALL" || opt.value === "FACT") {
+          opt.disabled = !unlocked;
+        }
+      });
+      if (!unlocked && (statsSrc.value === "ALL" || statsSrc.value === "FACT")) {
+        statsSrc.value = "CONF";
+      }
+    }
+  }
+
+  function openAuthPromptModal(callback, subtitleMsg, strictMode = false) {
+    pendingProtectedAction = callback || null;
+    forceStrictPrompt = strictMode;
+    const titleEl = document.querySelector("#authLockOverlay .auth-card h2");
+    if (titleEl) {
+      titleEl.textContent = strictMode ? "⚠️ Confirmación de Seguridad — AUTOFLEX S.A." : "🔒 Sección Protegida — AUTOFLEX S.A.";
+    }
+    const subEl = document.getElementById("authModalSubtitle");
+    if (subEl) {
+      subEl.textContent = subtitleMsg || "Ingresa la contraseña para acceder a Facturas y Comisiones.";
+    }
+    const remWrap = document.getElementById("authRememberCheck")?.closest("div");
+    if (remWrap) {
+      remWrap.style.display = strictMode ? "none" : "flex";
+    }
+    document.getElementById("authErrorMsg").textContent = "";
+    const overlay = document.getElementById("authLockOverlay");
+    overlay.classList.add("open");
+    setTimeout(() => {
+      const inp = document.getElementById("authPasswordInput");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+    }, 80);
+  }
+
+  function requireProtectedAccess(callback, subtitleMsg) {
+    if (isProtectedUnlocked()) {
+      if (typeof callback === "function") callback();
+      return true;
+    }
+    openAuthPromptModal(callback, subtitleMsg, false);
+    return false;
+  }
+
+  function requireAlwaysPassword(callback, subtitleMsg) {
+    openAuthPromptModal(callback, subtitleMsg, true);
+    return false;
+  }
+
+  function cerrarModalAuth() {
+    pendingProtectedAction = null;
+    forceStrictPrompt = false;
+    const overlay = document.getElementById("authLockOverlay");
+    if (overlay) overlay.classList.remove("open");
+  }
+
+  function toggleAuthPasswordVisibility() {
+    const inp = document.getElementById("authPasswordInput");
+    if (!inp) return;
+    inp.type = inp.type === "password" ? "text" : "password";
+  }
+
+  async function verificarPasswordIngreso(e) {
+    e.preventDefault();
+    const inp = document.getElementById("authPasswordInput");
+    const errEl = document.getElementById("authErrorMsg");
+    const remember = document.getElementById("authRememberCheck").checked;
+    const val = (inp.value || "").trim();
+    if (!val) return;
+
+    const enteredHash = await sha256Hex(val);
+    const activeHash = getActiveAuthHash();
+
+    if (enteredHash === activeHash || (!localStorage.getItem(AUTH_HASH_STORAGE_KEY) && val === "AUTOFLEX2027")) {
+      errEl.textContent = "";
+      inp.value = "";
+      if (!forceStrictPrompt) {
+        sessionStorage.setItem(AUTH_SESSION_KEY, activeHash);
+        if (remember) {
+          localStorage.setItem(AUTH_REMEMBER_KEY, activeHash);
+        } else {
+          localStorage.removeItem(AUTH_REMEMBER_KEY);
+        }
+      }
+      forceStrictPrompt = false;
+      document.getElementById("authLockOverlay").classList.remove("open");
+      updateProtectedTabsUI();
+      refreshAll();
+      const actionToRun = pendingProtectedAction;
+      pendingProtectedAction = null;
+      if (typeof actionToRun === "function") {
+        actionToRun();
+      }
+    } else {
+      errEl.textContent = "❌ Contraseña incorrecta. Inténtalo de nuevo.";
+      inp.select();
+    }
+  }
+
+  function bloquearGestor() {
+    sessionStorage.removeItem(AUTH_SESSION_KEY);
+    localStorage.removeItem(AUTH_REMEMBER_KEY);
+    updateProtectedTabsUI();
+    refreshAll();
+    switchTab("confirmaciones", null);
+    alert("🔒 Se bloquearon las secciones de Facturas y Comisiones. Confirmaciones, Estadísticas y Catálogo AU siguen visibles.");
+  }
+
+  async function cambiarPasswordAcceso() {
+    const actual = prompt("Ingresa la contraseña ACTUAL para verificar tu identidad:");
+    if (actual === null) return;
+    const actualHash = await sha256Hex(actual.trim());
+    const activeHash = getActiveAuthHash();
+    if (actualHash !== activeHash && !(!localStorage.getItem(AUTH_HASH_STORAGE_KEY) && actual.trim() === "AUTOFLEX2027")) {
+      alert("❌ La contraseña actual es incorrecta.");
+      return;
+    }
+    const nueva = prompt("Escribe la NUEVA contraseña (mínimo 4 caracteres):");
+    if (nueva === null) return;
+    const nuevaClean = nueva.trim();
+    if (nuevaClean.length < 4) {
+      alert("⚠️ La nueva contraseña debe tener al menos 4 caracteres.");
+      return;
+    }
+    const confirmar = prompt("Confirma la NUEVA contraseña:");
+    if (confirmar === null) return;
+    if (confirmar.trim() !== nuevaClean) {
+      alert("❌ Las contraseñas no coinciden. No se realizaron cambios.");
+      return;
+    }
+    const newHash = await sha256Hex(nuevaClean);
+    localStorage.setItem(AUTH_HASH_STORAGE_KEY, newHash);
+    sessionStorage.setItem(AUTH_SESSION_KEY, newHash);
+    if (localStorage.getItem(AUTH_REMEMBER_KEY)) {
+      localStorage.setItem(AUTH_REMEMBER_KEY, newHash);
+    }
+    updateProtectedTabsUI();
+    alert("✓ Contraseña actualizada correctamente. Compártela solo con las personas autorizadas.");
+  }
+
   const DEFAULT_CATALOG = [{"codigo": "AU00001", "marca": "CTR", "mercaderia": "SUSPENSION", "exportador": "CTR"}, {"codigo": "AU00002", "marca": "CTR", "mercaderia": "AMORTIGUADORES", "exportador": "CTR"}, {"codigo": "AU00003", "marca": "CTR", "mercaderia": "BUJES", "exportador": "CTR"}, {"codigo": "AU00004", "marca": "CTR", "mercaderia": "BASES", "exportador": "CTR"}, {"codigo": "AU00005", "marca": "FIC, CAMELLIA, SANKEI", "mercaderia": "MISCELANEOS", "exportador": "CENTRAL"}, {"codigo": "AU00006", "marca": "GMB", "mercaderia": "MISCELANEOS CENTRAL", "exportador": "CENTRAL"}, {"codigo": "AU00007", "marca": "GMB", "mercaderia": "REFRIGERANTE", "exportador": "CENTRAL"}, {"codigo": "AU00008", "marca": "GM", "mercaderia": "MISCELANEOS", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00009", "marca": "GMB", "mercaderia": "MISCELANEOS KOREA", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00010", "marca": "ALTERNOS", "mercaderia": "MISCELANEOS", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00011", "marca": "METELLI", "mercaderia": "PASTILLAS DE FRENO", "exportador": "METELLI"}, {"codigo": "AU00012", "marca": "METELLI", "mercaderia": "CILINDROS DE FRENO", "exportador": "METELLI"}, {"codigo": "AU00013", "marca": "METELLI", "mercaderia": "GUIAS DE VALVULA, BOMBAS DE AGUA Y OTROS", "exportador": "METELLI"}, {"codigo": "AU00014", "marca": "PROAUTOPARTS", "mercaderia": "CREMALLERAS", "exportador": "STAR AUTOP"}, {"codigo": "AU00015", "marca": "PROAUTOPARTS", "mercaderia": "RADIADORES", "exportador": "NARITA"}, {"codigo": "AU00016", "marca": "OBERON", "mercaderia": "LIMPIADOR DE MOTOR", "exportador": "CENTRAL"}, {"codigo": "AU00017", "marca": "TPR", "mercaderia": "ACEITES", "exportador": "CENTRAL"}, {"codigo": "AU00018", "marca": "TP", "mercaderia": "CAMISAS", "exportador": "CENTRAL"}, {"codigo": "AU00019", "marca": "TP", "mercaderia": "JGO RINES", "exportador": "CENTRAL"}, {"codigo": "AU00020", "marca": "GM", "mercaderia": "MISCELANEOS", "exportador": "LEEAN CORP"}, {"codigo": "AU00021", "marca": "YOKOBO", "mercaderia": "BASES DE CARDAN", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00022", "marca": "YOKOBO", "mercaderia": "DISTRIBUIDORES", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00023", "marca": "YOKOBO", "mercaderia": "EMBRAGUES DE VENTILADOR", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00024", "marca": "ISUZU", "mercaderia": "MISCELANEOS", "exportador": "NARITA"}, {"codigo": "AU00025", "marca": "STRONG", "mercaderia": "BOMBAS DE GASOLINA", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00026", "marca": "PRECISION", "mercaderia": "CRUCETAS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00027", "marca": "NRT", "mercaderia": "CREMALLERAS", "exportador": "NARITA"}, {"codigo": "AU00028", "marca": "NRT", "mercaderia": "RODAMIENTOS", "exportador": "NARITA"}, {"codigo": "AU00029", "marca": "SECO", "mercaderia": "KITS DE EMBRAGUE", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00030", "marca": "J&J", "mercaderia": "MOTOR DE ARRANQUE", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00031", "marca": "HI-Q", "mercaderia": "PASTILLAS DE FRENO", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00032", "marca": "J&J", "mercaderia": "PASTILLAS DE FRENO", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00033", "marca": "J&J", "mercaderia": "CREMALLERAS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00034", "marca": "MOBIS", "mercaderia": "MISCELANEOS", "exportador": "ISHER"}, {"codigo": "AU00035", "marca": "HINO", "mercaderia": "MISCELANEOS", "exportador": "NARITA"}, {"codigo": "AU00036", "marca": "SUZUKI", "mercaderia": "MISCELANEOS", "exportador": "ISHER"}, {"codigo": "AU00037", "marca": "J&J", "mercaderia": "PUNTAS DE EJE", "exportador": "NARITA"}, {"codigo": "AU00038", "marca": "ALTERNOS", "mercaderia": "MISCELANEOS", "exportador": "LEEAN CORP"}, {"codigo": "AU00039", "marca": "S/M", "mercaderia": "MISCELANEOS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00040", "marca": "DRK", "mercaderia": "AMORTIGUADORES", "exportador": "Z GOLD"}, {"codigo": "AU00041", "marca": "DRK", "mercaderia": "CREMALLERAS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00042", "marca": "GM", "mercaderia": "RETENEDORES", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00043", "marca": "KBC", "mercaderia": "TENSORES", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00044", "marca": "JCAP", "mercaderia": "AMORTIGUADORES", "exportador": "CENTRAL"}, {"codigo": "AU00045", "marca": "JCAP", "mercaderia": "BOBINAS", "exportador": "CENTRAL"}, {"codigo": "AU00046", "marca": "JCAP", "mercaderia": "PUNTAS DE EJE", "exportador": "CENTRAL"}, {"codigo": "AU00047", "marca": "JCAP", "mercaderia": "EMBRAGUES", "exportador": "CENTRAL"}, {"codigo": "AU00048", "marca": "TSK", "mercaderia": "CABLES", "exportador": "CENTRAL"}, {"codigo": "AU00049", "marca": "NRT", "mercaderia": "RADIADORES", "exportador": "NARITA"}, {"codigo": "AU00050", "marca": "VARIOS", "mercaderia": "MISCELANEOS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00051", "marca": "OKAMI", "mercaderia": "PASTILLAS DE FRENO", "exportador": "NARITA"}, {"codigo": "AU00052", "marca": "DRG", "mercaderia": "CREMALLERAS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00053", "marca": "DRG", "mercaderia": "RADIADORES", "exportador": "NARITA"}, {"codigo": "AU00054", "marca": "D-BEST", "mercaderia": "MISCELANEOS", "exportador": "CENTRAL"}, {"codigo": "AU00055", "marca": "MRK", "mercaderia": "MISCELANEOS", "exportador": "CENTRAL"}, {"codigo": "AU00056", "marca": "JCC", "mercaderia": "PISTONES", "exportador": "FAIR SUN"}, {"codigo": "AU00057", "marca": "LUBAPARTS", "mercaderia": "AMORTIGUADORES", "exportador": "LPG"}, {"codigo": "AU00058", "marca": "RKT", "mercaderia": "PASTILLAS Y ZAPATAS DE FRENOS", "exportador": "RUNZE AUTO PARTS"}, {"codigo": "AU00059", "marca": "RKT", "mercaderia": "AMORTIGUADORES", "exportador": "LPG"}, {"codigo": "AU00060", "marca": "KSR", "mercaderia": "CREMALLERAS", "exportador": "GUANGDONG STAR AUTO PARTS"}, {"codigo": "AU00061", "marca": "FUJI", "mercaderia": "VALVULAS MOTOR", "exportador": "CENTRAL"}, {"codigo": "AU00062", "marca": "DREIK", "mercaderia": "BUJIAS", "exportador": "CENTRAL"}, {"codigo": "AU00063", "marca": "NRT", "mercaderia": "BANDAS", "exportador": "NARITA"}, {"codigo": "AU00064", "marca": "MITSUBOSHI", "mercaderia": "BANDAS", "exportador": "CENTRAL"}, {"codigo": "AU00065", "marca": "CIFAM", "mercaderia": "CILINDROS DE RUEDA", "exportador": "METELLI"}, {"codigo": "AU00066", "marca": "GMB", "mercaderia": "TENSORES", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00067", "marca": "GOLDING", "mercaderia": "BASES", "exportador": "GOLDING & PARTNERS"}, {"codigo": "AU00068", "marca": "ISUZU", "mercaderia": "MISCELANEOS", "exportador": "ISHER"}, {"codigo": "AU00069", "marca": "KOYO, NABTESCO, TZK", "mercaderia": "MISCELANEOS MAVESA", "exportador": "CENTRAL"}, {"codigo": "AU00070", "marca": "MOBIS", "mercaderia": "MISCELANEOS", "exportador": "LEEAN CORP"}, {"codigo": "AU00071", "marca": "HYUNDAI KIA", "mercaderia": "MISCELANEOS", "exportador": "ISHER"}, {"codigo": "AU00072", "marca": "MOBIS", "mercaderia": "MISCELANEOS", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00074", "marca": "LUBAPARTS", "mercaderia": "CREMALLERAS", "exportador": "FIRST PACIFIC"}, {"codigo": "AU00075", "marca": "RKT", "mercaderia": "DISCOS DE FRENO", "exportador": "MAXAUTO"}, {"codigo": "AU00076", "marca": "RKT", "mercaderia": "VINCHAS ANTIRUIDO", "exportador": "RUNZE AUTO PARTS"}, {"codigo": "AU00077", "marca": "MISCELANEOS", "mercaderia": "MISCELANEOS", "exportador": "CENTERPARTS"}, {"codigo": "AU00078", "marca": "KOBURA", "mercaderia": "AMORTIGUADORES", "exportador": "Z GOLD"}, {"codigo": "AU00079", "marca": "KSR", "mercaderia": "PUNTAS DE EJE", "exportador": "ZHEJIANG ODM"}, {"codigo": "AU00080", "marca": "JCAP", "mercaderia": "DISCO DE FRENO", "exportador": "CENTRAL"}, {"codigo": "AU00081", "marca": "VALEO", "mercaderia": "MISCELANEOS", "exportador": "K INTERNATIONAL"}, {"codigo": "AU00082", "marca": "KOBURA", "mercaderia": "PUNTAS DE EJE", "exportador": "ZHEJIANG ODM"}];
 
   const INITIAL_CONFIRMACIONES = [];
@@ -1487,7 +1943,6 @@
   // =========================================================================
   const DEFAULT_APPS_SCRIPT_URL = "";
 
-  // Detectar si el enlace compartido trae la URL de la nube en ?cloud=... o #cloud=...
   (function captureCloudUrlFromLink() {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -1502,21 +1957,10 @@
     } catch (e) {}
   })();
 
-  let rawSavedState = null;
-  try {
-    rawSavedState = JSON.parse(localStorage.getItem('autoflex_2027_clean_v2'));
-  } catch (e) {}
-
-  let state = {
-    confirmaciones: (rawSavedState && Array.isArray(rawSavedState.confirmaciones) && rawSavedState.confirmaciones.length > 0)
-      ? rawSavedState.confirmaciones
-      : INITIAL_CONFIRMACIONES,
-    facturas: (rawSavedState && Array.isArray(rawSavedState.facturas) && rawSavedState.facturas.length > 0)
-      ? rawSavedState.facturas
-      : INITIAL_FACTURAS,
-    catalogo: (rawSavedState && Array.isArray(rawSavedState.catalogo) && rawSavedState.catalogo.length > 0)
-      ? rawSavedState.catalogo
-      : DEFAULT_CATALOG
+  let state = JSON.parse(localStorage.getItem('autoflex_2027_nube_v7')) || {
+    confirmaciones: INITIAL_CONFIRMACIONES,
+    facturas: INITIAL_FACTURAS,
+    catalogo: DEFAULT_CATALOG
   };
 
   let isSyncing = false;
@@ -1533,38 +1977,11 @@
     }
   }
 
-  function copiarLinkConNube() {
-    const url = getCloudUrl();
-    if (!url) {
-      alert('Primero configura tu URL de Google Apps Script en "⚙️ URL Nube".');
-      return;
-    }
-    const baseHref = window.location.href.split('#')[0].split('?')[0];
-    const shareableLink = `${baseHref}#cloud=${encodeURIComponent(url)}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareableLink).then(() => {
-        alert('¡Enlace compartible copiado!\n\nCualquier compañero u otro dispositivo que abra este enlace quedará conectado automáticamente a tu Google Sheets y Google Drive.');
-      }).catch(() => {
-        prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
-      });
-    } else {
-      prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
-    }
-  }
-
   function quitarUrlNube() {
     localStorage.removeItem('autoflex_cloud_url');
     isSyncing = false;
     setSyncStatus('Modo Local (URL desconectada)', '#cbd5e1');
     alert('Se quitó la URL de la nube. Ahora estás trabajando en Modo Local.');
-  }
-
-  function vaciarTodoElGestor() {
-    if (!confirm('¿Estás seguro de eliminar TODAS las confirmaciones y facturas (dejando el gestor en 0)?')) return;
-    state.confirmaciones = [];
-    state.facturas = [];
-    saveState();
-    alert('¡Listo! Se eliminaron todas las confirmaciones y facturas. El gestor quedó en 0.');
   }
 
   function configurarUrlNube() {
@@ -1604,42 +2021,52 @@
         // La hoja de Google Sheets aún está vacía: subimos los datos iniciales automáticamente
         setSyncStatus('Inicializando Google Sheets con los datos actuales...', '#fde047');
         isSyncing = false;
-        await pushToCloud(showAlert);
+        await pushToCloud();
         if (showAlert) alert('Google Sheets estaba vacío y se cargaron todos tus registros iniciales automáticamente.');
         return;
       }
 
       if (data && Array.isArray(data.confirmaciones) && Array.isArray(data.facturas)) {
-        const cloudConfs = data.confirmaciones;
-        const cloudFacts = data.facturas;
-        const needRepairCloud = false;
-
         state = {
-          confirmaciones: cloudConfs,
-          facturas: cloudFacts,
+          confirmaciones: data.confirmaciones,
+          facturas: data.facturas,
           catalogo: Array.isArray(data.catalogo) && data.catalogo.length > 0 ? data.catalogo : state.catalogo
         };
-        localStorage.setItem('autoflex_2027_clean_v2', JSON.stringify(state));
-        renderFactDocSlots();
-        refreshAll();
-
-        if (needRepairCloud) {
-          isSyncing = false;
-          await pushToCloud(showAlert);
-        }
-
+        localStorage.setItem('autoflex_2027_nube_v7', JSON.stringify(state));
+        updateProtectedTabsUI();
+  renderFactDocSlots();
+  refreshAll();
         const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         setSyncStatus('Conectado a Google Sheets • Última lectura: ' + hora, '#86efac');
-        if (showAlert) alert(`Datos sincronizados correctamente desde Google Sheets (${state.confirmaciones.length} confirmaciones y ${state.facturas.length} facturas).`);
+        if (showAlert) alert('Datos sincronizados correctamente desde Google Sheets.');
       } else {
         throw new Error('Formato de respuesta inválido');
       }
     } catch (err) {
       console.error('Error sincronizando desde nube:', err);
       setSyncStatus('Error al conectar con Google Sheets (revisa URL/permisos)', '#fca5a5');
-      if (showAlert) alert('No se pudo conectar con Google Sheets: ' + err.message);
+      if (showAlert) alert('No se pudo conectar con Google Sheets. Verifica que la URL termine en /exec y tenga acceso para "Cualquier usuario".');
     } finally {
       isSyncing = false;
+    }
+  }
+
+  function copiarLinkConNube() {
+    const url = getCloudUrl();
+    if (!url) {
+      alert('Primero configura tu URL de Google Apps Script en "⚙️ URL Nube".');
+      return;
+    }
+    const baseHref = window.location.href.split('#')[0].split('?')[0];
+    const shareableLink = `${baseHref}#cloud=${encodeURIComponent(url)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareableLink).then(() => {
+        alert('¡Enlace compartible copiado!\n\nCualquier compañero u otro dispositivo que abra este enlace quedará conectado automáticamente a tu Google Sheets y Google Drive.');
+      }).catch(() => {
+        prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
+      });
+    } else {
+      prompt('Copia este enlace para compartirlo con tu equipo:', shareableLink);
     }
   }
 
@@ -1668,7 +2095,6 @@
         updatedAt: new Date().toISOString()
       });
 
-      // Dividir en bloques de 40,000 caracteres para superar el límite de 50,000 caracteres por celda de Google Sheets
       const CHUNK_SIZE = 40000;
       const chunks = [];
       for (let i = 0; i < fullJson.length; i += CHUNK_SIZE) {
@@ -1692,21 +2118,22 @@
         setSyncStatus('Guardado en Google Sheets • ' + hora, '#86efac');
         return true;
       } else {
-        throw new Error(res && res.message ? res.message : 'Error al guardar en Sheets');
+        throw new Error((res && res.message) || 'Error al guardar en Sheets');
       }
     } catch (err) {
       console.error('Error guardando en nube:', err);
       setSyncStatus('Guardado local (Error al subir a Google Sheets)', '#fca5a5');
       if (showErrorAlert) {
-        alert('❌ Error al subir a Google Sheets:\n' + err.message + '\n\nAsegúrate de haber actualizado el código de Google Apps Script y publicado una "Nueva versión".');
+        alert('❌ Error al subir a Google Sheets:\n' + err.message);
       }
       return false;
     }
   }
 
   function saveState() {
-    localStorage.setItem('autoflex_2027_clean_v2', JSON.stringify(state));
-    renderFactDocSlots();
+    localStorage.setItem('autoflex_2027_nube_v7', JSON.stringify(state));
+    updateProtectedTabsUI();
+  renderFactDocSlots();
   refreshAll();
     pushToCloud();
   }
@@ -1763,7 +2190,124 @@
     if (callback) callback();
   }
 
+  function formatJpyInput(el, callback) {
+    const val = parseMoney(el.value);
+    if (el.value.trim() !== '') {
+      el.value = Math.round(val).toLocaleString('en-US');
+    }
+    if (callback) callback();
+  }
+
+  function formatTcInput(el, callback) {
+    const val = parseMoney(el.value);
+    if (el.value.trim() !== '') {
+      el.value = val.toFixed(4).replace(/\.?0+$/, '');
+    }
+    if (callback) callback();
+  }
+
+  function toggleMonedaFields(prefix) {
+    const monedaEl = document.getElementById(prefix + 'Moneda');
+    if (!monedaEl) return;
+    const isJpy = monedaEl.value === 'JPY';
+    const jpyGroup = document.getElementById(prefix + 'MontoJpyGroup');
+    const tcGroup = document.getElementById(prefix + 'TcGroup');
+    const usdInput = document.getElementById(prefix + 'Monto');
+    const usdLabel = document.getElementById(prefix + 'MontoUsdLabel');
+    const jpyInput = document.getElementById(prefix + 'MontoJpy');
+    const tcInput = document.getElementById(prefix + 'TipoCambio');
+
+    if (jpyGroup) jpyGroup.style.display = isJpy ? 'flex' : 'none';
+    if (tcGroup) tcGroup.style.display = isJpy ? 'flex' : 'none';
+    if (jpyInput) jpyInput.required = isJpy;
+    if (tcInput) tcInput.required = isJpy;
+
+    if (isJpy) {
+      usdInput.readOnly = true;
+      usdInput.style.background = '#f0fdf4';
+      usdInput.style.color = '#166534';
+      usdInput.style.fontWeight = '700';
+      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD Convertido) *' : 'Monto Facturado (USD Convertido) *');
+    } else {
+      usdInput.readOnly = false;
+      usdInput.style.background = '#ffffff';
+      usdInput.style.color = 'var(--text)';
+      usdLabel.textContent = (prefix === 'conf' ? 'Monto Confirmado (USD) *' : 'Monto Facturado (USD) *');
+    }
+
+    if (prefix === 'fact') {
+      const payFields = [
+        { key: 'Anticipo', baseLabel: 'Anticipo' },
+        { key: 'Pagos', baseLabel: 'Pagos / Abonos' },
+        { key: 'NotaCredito', baseLabel: 'Notas de Crédito' }
+      ];
+      payFields.forEach(pf => {
+        const gJpy = document.getElementById('fact' + pf.key + 'JpyGroup');
+        const gTc = document.getElementById('fact' + pf.key + 'TcGroup');
+        const inpUsd = document.getElementById('fact' + pf.key);
+        const lblUsd = document.getElementById('fact' + pf.key + 'UsdLabel');
+        if (gJpy) gJpy.style.display = isJpy ? 'flex' : 'none';
+        if (gTc) gTc.style.display = isJpy ? 'flex' : 'none';
+        if (inpUsd && lblUsd) {
+          if (isJpy) {
+            inpUsd.readOnly = true;
+            inpUsd.style.background = '#f0fdf4';
+            inpUsd.style.color = '#166534';
+            lblUsd.textContent = pf.baseLabel + ' (USD Convertido)';
+          } else {
+            inpUsd.readOnly = false;
+            inpUsd.style.background = '#ffffff';
+            inpUsd.style.color = 'var(--text)';
+            lblUsd.textContent = pf.baseLabel + ' (USD)';
+          }
+        }
+      });
+    }
+
+    if (isJpy) {
+      calcMonedaConversion(prefix);
+    }
+  }
+
+  function calcFactPagoJpy(fieldKey) {
+    const monedaEl = document.getElementById('factMoneda');
+    if (!monedaEl || monedaEl.value !== 'JPY') return;
+    const jpy = parseMoney(document.getElementById('fact' + fieldKey + 'Jpy').value);
+    const tcEl = document.getElementById('fact' + fieldKey + 'Tc');
+    let tc = parseMoney(tcEl.value);
+    if (jpy > 0 && tc <= 0) {
+      const mainTc = parseMoney(document.getElementById('factTipoCambio').value);
+      if (mainTc > 0) {
+        tc = mainTc;
+        tcEl.value = document.getElementById('factTipoCambio').value;
+      }
+    }
+    const usd = (jpy > 0 && tc > 0) ? (jpy / tc) : 0;
+    document.getElementById('fact' + fieldKey).value = jpy > 0 ? formatNumberDisplay(usd) : '';
+    if (fieldKey === 'NotaCredito') recalcFacturaAll();
+    else calcSaldoFactura();
+  }
+
+  function calcMonedaConversion(prefix) {
+    const monedaEl = document.getElementById(prefix + 'Moneda');
+    if (!monedaEl || monedaEl.value !== 'JPY') return;
+    const jpy = parseMoney(document.getElementById(prefix + 'MontoJpy').value);
+    const tc = parseMoney(document.getElementById(prefix + 'TipoCambio').value);
+    const usd = tc > 0 ? (jpy / tc) : 0;
+    document.getElementById(prefix + 'Monto').value = formatNumberDisplay(usd);
+    if (prefix === 'conf') {
+      calcConfComision();
+    } else {
+      ['Anticipo', 'Pagos', 'NotaCredito'].forEach(k => calcFactPagoJpy(k));
+      recalcFacturaAll();
+    }
+  }
+
   function switchTab(name, el) {
+    if (PROTECTED_TABS.includes(name) && !isProtectedUnlocked()) {
+      requireProtectedAccess(() => switchTab(name, el), 'Ingresa la contraseña para ver Facturas y Comisiones.');
+      return;
+    }
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     if (el) {
@@ -2034,7 +2578,7 @@
         chip.innerHTML = `
           <span title="${doc.fileName}">📄 ${doc.fileName}</span>
           <div style="display:flex; align-items:center; gap:2px;">
-            <button type="button" style="color:#16a34a;" title="Descargar" onclick="downloadStagedOrStoredDoc('${doc.fileId}', '${doc.fileName.replace(/'/g, '')}', '${(doc.fileUrl || '').replace(/'/g, '')}')">⬇</button>
+            <button type="button" style="color:#16a34a;" title="Descargar" onclick="downloadStagedOrStoredDoc('${doc.fileId}', '${doc.fileName.replace(/'/g, '')}')">⬇</button>
             <button type="button" title="Quitar archivo" onclick="removeFactDocFromStaging('${doc.fileId}')">✕</button>
           </div>
         `;
@@ -2307,7 +2851,7 @@
     renderFactDocSlots();
   }
 
-  async function downloadStagedOrStoredDoc(fileId, fileName, cloudUrl) {
+  async function downloadStagedOrStoredDoc(fileId, fileName) {
     const inStage = stagedFactDocs.find(d => d.fileId === fileId && d.buffer);
     if (inStage) {
       const blob = new Blob([inStage.buffer], { type: inStage.mimeType || 'application/octet-stream' });
@@ -2321,7 +2865,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       return;
     }
-    await downloadAttachedFile(fileId, fileName, cloudUrl);
+    await downloadAttachedFile(fileId, fileName);
   }
 
   function toggleDocMenu(menuId) {
@@ -2397,54 +2941,6 @@
     });
   }
 
-  function arrayBufferToBase64(buffer) {
-    let binary = '';
-    const bytes = new Uint8Array(buffer);
-    const chunkSize = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-    }
-    return btoa(binary);
-  }
-
-  async function uploadFileToGoogleDrive(fileObj, folderCategory, subFolderLabel) {
-    const url = getCloudUrl();
-    if (!url) {
-      alert('⚠️ No hay URL Nube configurada en este dispositivo.\nEl archivo quedó guardado solo localmente. Configura "⚙️ URL Nube" o abre el gestor con el "🔗 Copiar Link Compartible".');
-      return '';
-    }
-    if (!fileObj || !fileObj.buffer) return '';
-    try {
-      setSyncStatus(`Subiendo "${fileObj.fileName}" a Google Drive...`, '#fde047');
-      const base64Data = arrayBufferToBase64(fileObj.buffer);
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'uploadFile',
-          fileName: fileObj.fileName,
-          mimeType: fileObj.mimeType || 'application/octet-stream',
-          base64Data: base64Data,
-          category: folderCategory || 'Documentos',
-          subFolder: subFolderLabel || ''
-        })
-      });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const res = await resp.json();
-      if (res && res.status === 'ok' && res.fileUrl) {
-        setSyncStatus(`✓ Archivo "${fileObj.fileName}" guardado en Google Drive`, '#86efac');
-        return res.fileUrl;
-      } else {
-        throw new Error(res && res.message ? res.message : 'El Apps Script aún no tiene activada la función uploadFile');
-      }
-    } catch (err) {
-      console.error('Error subiendo archivo a Google Drive:', err);
-      setSyncStatus('Error subiendo archivo a Google Drive', '#fca5a5');
-      alert(`⚠️ No se pudo subir "${fileObj.fileName}" a Google Drive.\n\nAsegúrate de haber actualizado el código de Google Apps Script y publicado una "Nueva versión" (Implementar -> Administrar implementaciones -> Editar -> Nueva versión).\n\nDetalle: ${err.message}`);
-    }
-    return '';
-  }
-
   async function saveAttachedFileToDB(recordId, fileObj) {
     if (!recordId || !fileObj || !fileObj.buffer) return;
     try {
@@ -2466,13 +2962,7 @@
     }
   }
 
-  async function downloadAttachedFile(recordId, fallbackName, cloudFileUrl) {
-    // 1. Si el documento ya tiene enlace en Google Drive, abrirlo directamente para cualquier usuario/dispositivo
-    if (cloudFileUrl && String(cloudFileUrl).startsWith('http')) {
-      window.open(cloudFileUrl, '_blank', 'noopener');
-      return;
-    }
-    // 2. Fallback: buscar en la memoria local del navegador (IndexedDB)
+  async function downloadAttachedFile(recordId, fallbackName) {
     try {
       const db = await openFilesDB();
       const entry = await new Promise((resolve, reject) => {
@@ -2482,7 +2972,7 @@
         req.onerror = () => reject(req.error);
       });
       if (!entry || !entry.buffer) {
-        alert('Este archivo se subió antes de activar el guardado en Google Drive o no está en este navegador. Edita el registro y vuelve a subirlo para guardarlo en Google Drive.');
+        alert('El archivo adjunto no se encuentra en este navegador (los archivos subidos se guardan localmente en el navegador donde fueron cargados).');
         return;
       }
       const blob = new Blob([entry.buffer], { type: entry.mimeType || 'application/octet-stream' });
@@ -2496,7 +2986,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (err) {
       console.error('Error descargando archivo:', err);
-      alert('No se pudo abrir ni descargar el archivo adjunto.');
+      alert('No se pudo descargar el archivo adjunto.');
     }
   }
 
@@ -2531,14 +3021,6 @@
       el.textContent = msg;
       el.style.color = color || 'var(--muted)';
       el.style.fontWeight = color ? '600' : '400';
-    }
-    if (targetType === 'fact') {
-      const el2 = document.getElementById('factTemplateStatus');
-      if (el2) {
-        el2.textContent = msg;
-        el2.style.color = color || 'var(--muted)';
-        el2.style.fontWeight = color ? '600' : '400';
-      }
     }
   }
 
@@ -2610,18 +3092,17 @@
         if (!parsedList || parsedList.length === 0) {
           updateAttachedBadge(targetType, file.name);
           setDebugOutput(targetType, rawPreview, {});
-          setImportStatus(targetType, `⚠️ No se reconocieron filas válidas en "${file.name}". Verifica que uses los encabezados de la plantilla.`, '#d97706');
+          setImportStatus(targetType, `⚠️ No se reconocieron campos en "${file.name}". Quedó adjunto para descarga.`, '#d97706');
           return;
         }
         setDebugOutput(targetType, rawPreview, parsedList[0]);
 
-        // Si viene de plantilla Excel tabular (o tiene múltiples filas), importar automáticamente al sistema
         if (isTemplateTable || parsedList.length > 1) {
           stagedFile[targetType] = null;
           pendingBatch[targetType] = parsedList;
-          await importBatchRecords(targetType, true);
+          await importBatchRecords(targetType);
           const totMonto = parsedList.reduce((s, it) => s + (Number(it.monto) || 0), 0);
-          setImportStatus(targetType, `✅ ¡Carga automática completada! Se agregaron ${parsedList.length} registro(s) desde "${file.name}" por un total de ${fmtMoney(totMonto)}.`, '#16a34a');
+          setImportStatus(targetType, `✅ ¡Carga automática completada! Se agregaron ${parsedList.length} registro(s) desde "${file.name}" (${fmtMoney(totMonto)}).`, '#16a34a');
           return;
         }
 
@@ -2640,7 +3121,7 @@
           renderFactDocSlots();
         }
         updateAttachedBadge(targetType, file.name);
-        setImportStatus(targetType, `✓ Archivo "${file.name}" leído (1 registro). Revisa y pulsa Guardar.`, '#16a34a');
+        setImportStatus(targetType, `✓ Archivo "${file.name}" leído (1 registro). Pulsa Guardar para registrar y adjuntar.`, '#16a34a');
       } else {
         stagedFile[targetType] = null;
         setImportStatus(targetType, '⚠️ Formato no soportado. Sube un archivo PDF, XLSX, XLS o CSV.', '#dc2626');
@@ -2648,7 +3129,6 @@
     } catch (err) {
       console.error('Error leyendo archivo:', err);
       setImportStatus(targetType, '❌ Error al procesar el archivo: ' + err.message, '#dc2626');
-      alert('❌ Error al leer el archivo: ' + err.message);
     }
   }
 
@@ -2717,7 +3197,6 @@
 
     const rawPreview = allSheetsPreview.join('\n\n');
 
-    // Verificar primero si la primera hoja es una tabla/plantilla con fila de encabezados
     const firstSheetCheck = wb.Sheets[wb.SheetNames[0]];
     const rawMatrixCheck = XLSX.utils.sheet_to_json(firstSheetCheck, { header: 1, defval: '' });
     const headerTokensCheck = ['monto', 'amount', 'total', 'cliente', 'customer', 'factura', 'invoice', 'orden', 'order', 'salesnote', 'articulo', 'codigo', 'marca', 'exportador', 'fecha', 'date', 'price', 'fob'];
@@ -3029,6 +3508,14 @@
     let comPct = pctRaw !== '' ? parseFloat(String(pctRaw).replace('%', '').replace(',', '.')) : 0;
     if (comPct > 0 && comPct < 1) comPct = parseFloat((comPct * 100).toFixed(2));
 
+    const monedaRaw = String(pick('moneda', 'currency')).trim().toUpperCase();
+    const montoJpyVal = parseSmartNumber(pick('montoyenes', 'montojpy', 'yenes', 'jpy'));
+    const tcVal = parseSmartNumber(pick('tipodecambio', 'tipocambio', 'tc', 'rate'));
+    const isJpy = monedaRaw === 'JPY' || (montoJpyVal > 0 && tcVal > 0);
+    const finalMontoUsd = (isJpy && montoJpyVal > 0 && tcVal > 0 && !montoVal)
+      ? parseFloat((montoJpyVal / tcVal).toFixed(2))
+      : montoVal;
+
     const catEntry = matchCatalogFromKeywords(`${expIn} ${marcaIn} ${mercIn}`, codigoAU);
     const finalCodigo = codigoAU || (catEntry ? catEntry.codigo : '');
     const finalMarca = marcaIn || (catEntry ? catEntry.marca : '');
@@ -3044,7 +3531,7 @@
       const oc = String(pick('ocno', 'noc', 'oc', 'po')).trim();
       const obs = String(pick('observaciones', 'obs', 'notas')).trim() || (oc ? `OC: ${oc}` : '');
 
-      if (!orden && !salesNote && !montoVal && !clienteIn) return null;
+      if (!orden && !salesNote && !finalMontoUsd && !montoJpyVal && !clienteIn) return null;
       return {
         fecha: fechaVal || new Date().toISOString().slice(0, 10),
         orden: orden || salesNote,
@@ -3054,8 +3541,11 @@
         marca: finalMarca,
         mercaderia: finalMerc,
         exportador: finalExp,
-        monto: montoVal,
-        comPct: comPct || 5,
+        moneda: isJpy ? 'JPY' : 'USD',
+        montoJpy: isJpy ? montoJpyVal : 0,
+        tipoCambio: isJpy ? tcVal : 0,
+        monto: finalMontoUsd,
+        comPct: pctRaw !== '' ? comPct : 5,
         pago: pago,
         vendedor: finalVend,
         etd: etd,
@@ -3065,17 +3555,23 @@
       const numero = String(pick('numerofactura', 'nfactura', 'factura', 'invoice', 'invoiceno')).trim();
       const pedidoRef = String(pick('ndeorden', 'ndepedido', 'pedido', 'orden', 'orderno', 'referencia')).trim();
       const anticipo = parseSmartNumber(pick('anticipo', 'advance'));
+      const fechaPagoAnticipo = normalizeDateValue(pick('fechapagoanticipo', 'fechadepagoanticipo', 'fechaanticipo'));
       const pagos = parseSmartNumber(pick('pagos', 'abonos', 'paid'));
+      const fechaPago = normalizeDateValue(pick('fechapago', 'fechadepago', 'fechapagoabono'));
       const notaCredito = parseSmartNumber(pick('notascredito', 'notacredito', 'creditnote', 'nc'));
       const fechaEmb = normalizeDateValue(pick('fechaembarque', 'embarque', 'etd', 'shippeddate', 'onboard'));
       const credRaw = String(pick('creditodias', 'credito', 'dias', 'days')).replace(/[^0-9]/g, '');
       const fechaVenc = normalizeDateValue(pick('fechavencimiento', 'vencimiento', 'duedate'));
       const fechaCobroCom = normalizeDateValue(pick('fechacobrocomision', 'fechacobrocom', 'mescobro'));
-      const contenedor = String(pick('contenedor', 'container')).trim();
+      const estadoComRaw = String(pick('estadocomision', 'estadocom')).trim().toUpperCase();
+      const estadoCom = estadoComRaw.includes('COBRAD') ? 'COBRADA' : 'PENDIENTE';
+      const contenedor = String(pick('contenedor', 'carga', 'container')).trim();
       const bl = String(pick('bl', 'blawb', 'awb')).trim();
       const eta = normalizeDateValue(pick('eta', 'arribo'));
+      const estadoDocRaw = String(pick('estadodocumental', 'estadodoc')).trim().toUpperCase();
+      const estadoDoc = ['EN TRANSITO', 'DOCS ENVIADOS', 'TELEX RELEASE', 'ENTREGADO'].includes(estadoDocRaw) ? estadoDocRaw : 'EN TRANSITO';
 
-      if (!numero && !montoVal && !clienteIn) return null;
+      if (!numero && !finalMontoUsd && !montoJpyVal && !clienteIn) return null;
       return {
         fecha: fechaVal || new Date().toISOString().slice(0, 10),
         numero: numero,
@@ -3086,18 +3582,25 @@
         marca: finalMarca,
         mercaderia: finalMerc,
         exportador: finalExp,
-        monto: montoVal,
+        moneda: isJpy ? 'JPY' : 'USD',
+        montoJpy: isJpy ? montoJpyVal : 0,
+        tipoCambio: isJpy ? tcVal : 0,
+        monto: finalMontoUsd,
         anticipo: anticipo,
+        fechaPagoAnticipo: fechaPagoAnticipo,
         pagos: pagos,
+        fechaPago: fechaPago,
         notaCredito: notaCredito,
-        comPct: comPct || 5,
+        comPct: pctRaw !== '' ? comPct : 5,
         fechaCobroCom: fechaCobroCom,
+        estadoCom: estadoCom,
         fechaEmbarque: fechaEmb,
         credito: credRaw ? parseInt(credRaw, 10) : '',
         fechaVencimiento: fechaVenc,
         contenedor: contenedor,
         bl: bl,
-        eta: eta
+        eta: eta,
+        estadoDoc: estadoDoc
       };
     }
   }
@@ -3286,6 +3789,17 @@
       }
     }
 
+    // Detectar si el documento está expresado en Yenes Japoneses (JPY / ¥)
+    const isJpyDoc = /\bJPY\b|¥|YEN\b/.test(upper);
+    let montoJpy = 0;
+    if (isJpyDoc) {
+      const jpyNums = [...clean.matchAll(/(?:JPY|¥)\s*([0-9]{1,3}(?:[.,\s][0-9]{3})+(?:[.,][0-9]{1,2})?)/gi)]
+        .map(m => parseSmartNumber(m[1]))
+        .filter(n => n > 1000 && n < 10000000000);
+      if (jpyNums.length > 0) montoJpy = Math.max(...jpyNums);
+      else if (monto > 100000) montoJpy = monto;
+    }
+
     return {
       fecha: fecha || new Date().toISOString().slice(0, 10),
       orden: finalOrder,
@@ -3298,7 +3812,9 @@
       marca: catEntry ? catEntry.marca : '',
       mercaderia: catEntry ? catEntry.mercaderia : '',
       exportador: catEntry ? catEntry.exportador : '',
-      monto: monto,
+      moneda: isJpyDoc ? 'JPY' : 'USD',
+      montoJpy: isJpyDoc ? montoJpy : 0,
+      monto: isJpyDoc ? 0 : monto,
       comPct: catEntry && catEntry.exportador === 'K INTERNATIONAL' ? 3 : 5,
       pago: pagoText,
       fechaEmbarque: fecha,
@@ -3318,7 +3834,16 @@
     if (p.marca) document.getElementById('confMarca').value = p.marca;
     if (p.mercaderia) document.getElementById('confMercaderia').value = p.mercaderia;
     if (p.exportador) document.getElementById('confExportador').value = p.exportador;
-    if (p.monto) document.getElementById('confMonto').value = formatNumberDisplay(p.monto);
+    if (p.moneda === 'JPY') {
+      document.getElementById('confMoneda').value = 'JPY';
+      if (p.montoJpy) document.getElementById('confMontoJpy').value = Math.round(p.montoJpy).toLocaleString('en-US');
+      if (p.tipoCambio) document.getElementById('confTipoCambio').value = p.tipoCambio;
+      toggleMonedaFields('conf');
+    } else {
+      document.getElementById('confMoneda').value = 'USD';
+      toggleMonedaFields('conf');
+      if (p.monto) document.getElementById('confMonto').value = formatNumberDisplay(p.monto);
+    }
     if (p.comPct !== undefined) document.getElementById('confComPct').value = Number(p.comPct).toFixed(2);
     if (p.pago) document.getElementById('confPago').value = p.pago;
     if (p.vendedor) document.getElementById('confVendedor').value = p.vendedor;
@@ -3344,7 +3869,16 @@
     if (p.marca) document.getElementById('factMarca').value = p.marca;
     if (p.mercaderia) document.getElementById('factMercaderia').value = p.mercaderia;
     if (p.exportador) document.getElementById('factExportador').value = p.exportador;
-    if (p.monto) document.getElementById('factMonto').value = formatNumberDisplay(p.monto);
+    if (p.moneda === 'JPY') {
+      document.getElementById('factMoneda').value = 'JPY';
+      if (p.montoJpy) document.getElementById('factMontoJpy').value = Math.round(p.montoJpy).toLocaleString('en-US');
+      if (p.tipoCambio) document.getElementById('factTipoCambio').value = p.tipoCambio;
+      toggleMonedaFields('fact');
+    } else {
+      document.getElementById('factMoneda').value = 'USD';
+      toggleMonedaFields('fact');
+      if (p.monto) document.getElementById('factMonto').value = formatNumberDisplay(p.monto);
+    }
     if (p.anticipo) document.getElementById('factAnticipo').value = formatNumberDisplay(p.anticipo);
     if (p.pagos) document.getElementById('factPagos').value = formatNumberDisplay(p.pagos);
     if (p.notaCredito) document.getElementById('factNotaCredito').value = formatNumberDisplay(p.notaCredito);
@@ -3362,118 +3896,7 @@
     recalcFacturaAll();
   }
 
-  function downloadExcelTemplate(targetType) {
-    if (!window.XLSX) {
-      alert('La librería Excel aún está cargando, intenta en un segundo.');
-      return;
-    }
-    const wb = XLSX.utils.book_new();
-    const hoy = new Date().toISOString().slice(0, 10);
-
-    if (targetType === 'conf') {
-      const headers = [
-        'Fecha Confirmacion',
-        'N° de Orden',
-        'Sales Note',
-        'Cliente',
-        'Codigo AU',
-        'Marca',
-        'Mercaderia',
-        'Exportador',
-        'Monto Confirmado',
-        '% Comision',
-        'Forma de Pago',
-        'Vendedor',
-        'Fecha Entrega ETD',
-        'Observaciones'
-      ];
-      const exampleRow = [
-        hoy,
-        'CT-26-200',
-        'S131909-0000900',
-        'COJAPAN',
-        'AU00006',
-        'GMB',
-        'MISCELANEOS CENTRAL',
-        'CENTRAL',
-        15300.20,
-        5,
-        'T/T 120 DIAS',
-        'DANIEL',
-        '',
-        'Ejemplo de fila (puedes borrar o reemplazar esta fila y agregar todas las que necesites)'
-      ];
-      const ws = XLSX.utils.aoa_to_sheet([headers, exampleRow]);
-      ws['!cols'] = headers.map(() => ({ wch: 20 }));
-      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla Confirmaciones');
-    } else {
-      const headers = [
-        'Fecha Factura',
-        'N° Factura',
-        'N° de Orden',
-        'Cliente',
-        'Vendedor',
-        'Codigo AU',
-        'Marca',
-        'Mercaderia',
-        'Exportador',
-        'Monto Facturado',
-        'Anticipo',
-        'Pagos',
-        'Notas Credito',
-        '% Comision',
-        'Fecha Cobro Comision',
-        'Fecha Embarque',
-        'Credito Dias',
-        'Fecha Vencimiento',
-        'Contenedor',
-        'BL',
-        'ETA'
-      ];
-      const exampleRow = [
-        hoy,
-        'I131909-0000250',
-        'CT-26-200',
-        'COJAPAN',
-        'DANIEL',
-        'AU00006',
-        'GMB',
-        'MISCELANEOS CENTRAL',
-        'CENTRAL',
-        15300.20,
-        0,
-        0,
-        0,
-        5,
-        '2027-04-01',
-        hoy,
-        120,
-        '',
-        '1x40HQ / MSKU1234567',
-        'MEDU12345678',
-        ''
-      ];
-      const ws = XLSX.utils.aoa_to_sheet([headers, exampleRow]);
-      ws['!cols'] = headers.map(() => ({ wch: 19 }));
-      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla Facturas');
-    }
-
-    // Agregar segunda hoja con el Catálogo AU de referencia para consulta rápida
-    const catHeaders = ['Codigo AU', 'Marca', 'Mercaderia', 'Exportador'];
-    const catRows = [...state.catalogo]
-      .sort((a, b) => a.codigo.localeCompare(b.codigo))
-      .map(c => [c.codigo, c.marca, c.mercaderia, c.exportador]);
-    const wsCat = XLSX.utils.aoa_to_sheet([catHeaders, ...catRows]);
-    wsCat['!cols'] = [{ wch: 14 }, { wch: 22 }, { wch: 36 }, { wch: 26 }];
-    XLSX.utils.book_append_sheet(wb, wsCat, 'Catalogo AU Referencia');
-
-    const fileName = targetType === 'conf'
-      ? 'PLANTILLA_CONFIRMACIONES_AUTOFLEX.xlsx'
-      : 'PLANTILLA_FACTURAS_AUTOFLEX.xlsx';
-    XLSX.writeFile(wb, fileName);
-  }
-
-  async function importBatchRecords(targetType, isAutoTemplate = false) {
+  async function importBatchRecords(targetType) {
     const list = pendingBatch[targetType] || [];
     if (list.length === 0) return;
 
@@ -3506,8 +3929,6 @@
         });
         if (stagedFile.conf) {
           await saveAttachedFileToDB(newId, stagedFile.conf);
-          const uUrl = await uploadFileToGoogleDrive(stagedFile.conf, 'Confirmaciones', `${p.orden || ''} - ${(p.cliente || '').toUpperCase()}`);
-          if (uUrl) state.confirmaciones[0].fileUrl = uUrl;
         }
       }
       resetConfForm();
@@ -3521,15 +3942,6 @@
         const matchedConf = p.pedidoRef
           ? state.confirmaciones.find(c => (c.orden || '').toUpperCase() === p.pedidoRef.toUpperCase())
           : null;
-        let autoVenc = p.fechaVencimiento || '';
-        if (!autoVenc && p.fechaEmbarque && p.credito !== undefined && p.credito !== '' && !isNaN(Number(p.credito))) {
-          const pts = p.fechaEmbarque.split('-');
-          if (pts.length === 3) {
-            const dt = new Date(Number(pts[0]), Number(pts[1]) - 1, Number(pts[2]));
-            dt.setDate(dt.getDate() + Number(p.credito));
-            autoVenc = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-          }
-        }
         state.facturas.unshift({
           id: newId,
           confId: matchedConf ? matchedConf.id : '',
@@ -3554,7 +3966,7 @@
           estadoCom: 'PENDIENTE',
           fechaEmbarque: p.fechaEmbarque || '',
           credito: p.credito !== undefined ? p.credito : '',
-          fechaVencimiento: autoVenc,
+          fechaVencimiento: p.fechaVencimiento || '',
           contenedor: p.contenedor || '',
           bl: p.bl || '',
           eta: p.eta || '',
@@ -3564,8 +3976,6 @@
         });
         if (stagedFile.fact) {
           await saveAttachedFileToDB(newId, stagedFile.fact);
-          const uUrl = await uploadFileToGoogleDrive(stagedFile.fact, 'Facturas', `${p.numero || ''} - ${(p.cliente || '').toUpperCase()}`);
-          if (uUrl) state.facturas[0].fileUrl = uUrl;
         }
       }
       resetFactForm();
@@ -3582,37 +3992,35 @@
     document.getElementById('confComUsd').value = formatNumberDisplay(monto * (pct / 100));
   }
 
-  async function saveConfirmacion(e) {
+  function saveConfirmacion(e) {
     e.preventDefault();
     const editId = document.getElementById('confEditId').value;
     const monto = parseMoney(document.getElementById('confMonto').value);
     const comPct = parseMoney(document.getElementById('confComPct').value);
     const codigoAU = getSelectedCodigoAU('conf');
 
+    const confMoneda = document.getElementById('confMoneda').value;
+    const confMontoJpy = confMoneda === 'JPY' ? parseMoney(document.getElementById('confMontoJpy').value) : 0;
+    const confTipoCambio = confMoneda === 'JPY' ? parseMoney(document.getElementById('confTipoCambio').value) : 0;
+
     const existingConf = editId ? state.confirmaciones.find(c => c.id === editId) : null;
     const recordId = editId || 'CONF-' + Date.now();
-    const ordenVal = document.getElementById('confOrden').value.trim();
-    const clienteVal = document.getElementById('confCliente').value.trim().toUpperCase();
     const hasAttached = Boolean(stagedFile.conf) || Boolean(existingConf && existingConf.hasFile);
     const attachedName = stagedFile.conf ? stagedFile.conf.fileName : (existingConf ? (existingConf.fileName || '') : '');
-    let cloudFileUrl = existingConf ? (existingConf.fileUrl || '') : '';
-
-    if (stagedFile.conf) {
-      await saveAttachedFileToDB(recordId, stagedFile.conf);
-      const uploadedUrl = await uploadFileToGoogleDrive(stagedFile.conf, 'Confirmaciones', `${ordenVal} - ${clienteVal}`);
-      if (uploadedUrl) cloudFileUrl = uploadedUrl;
-    }
 
     const item = {
       id: recordId,
       fecha: document.getElementById('confFecha').value,
-      orden: ordenVal,
+      orden: document.getElementById('confOrden').value.trim(),
       salesNote: document.getElementById('confSalesNote').value.trim(),
-      cliente: clienteVal,
+      cliente: document.getElementById('confCliente').value.trim().toUpperCase(),
       codigoAU: codigoAU,
       marca: document.getElementById('confMarca').value.trim().toUpperCase(),
       mercaderia: document.getElementById('confMercaderia').value.trim().toUpperCase(),
       exportador: document.getElementById('confExportador').value.trim().toUpperCase(),
+      moneda: confMoneda,
+      montoJpy: confMontoJpy,
+      tipoCambio: confTipoCambio,
       monto: monto,
       comPct: comPct,
       comUsd: parseFloat((monto * (comPct / 100)).toFixed(2)),
@@ -3621,11 +4029,14 @@
       etd: document.getElementById('confETD').value,
       obs: document.getElementById('confObs').value.trim(),
       hasFile: hasAttached,
-      fileName: attachedName,
-      fileUrl: cloudFileUrl
+      fileName: attachedName
     };
 
     ensureCatalogEntry(item.codigoAU, item.marca, item.mercaderia, item.exportador);
+
+    if (stagedFile.conf) {
+      saveAttachedFileToDB(recordId, stagedFile.conf);
+    }
 
     if (editId) {
       const idx = state.confirmaciones.findIndex(c => c.id === editId);
@@ -3641,6 +4052,8 @@
     document.getElementById('confForm').reset();
     document.getElementById('confEditId').value = '';
     document.getElementById('confComPct').value = '3.00';
+    document.getElementById('confMoneda').value = 'USD';
+    toggleMonedaFields('conf');
     setCodigoAUFieldValue('conf', '');
     document.getElementById('confFormTitle').textContent = 'Registrar Nueva Confirmación';
     document.getElementById('confCancelBtn').style.display = 'none';
@@ -3662,6 +4075,10 @@
     document.getElementById('confMarca').value = c.marca;
     document.getElementById('confMercaderia').value = c.mercaderia;
     document.getElementById('confExportador').value = c.exportador;
+    document.getElementById('confMoneda').value = c.moneda || 'USD';
+    document.getElementById('confMontoJpy').value = c.montoJpy ? Math.round(c.montoJpy).toLocaleString('en-US') : '';
+    document.getElementById('confTipoCambio').value = c.tipoCambio || '';
+    toggleMonedaFields('conf');
     document.getElementById('confMonto').value = formatNumberDisplay(c.monto);
     document.getElementById('confComPct').value = (c.comPct !== undefined ? Number(c.comPct) : 3.00).toFixed(2);
     document.getElementById('confComUsd').value = formatNumberDisplay(getConfComUsd(c));
@@ -3681,6 +4098,10 @@
   }
 
   function goToFacturar(confId) {
+    if (!isProtectedUnlocked()) {
+      requireProtectedAccess(() => goToFacturar(confId), 'Ingresa la contraseña para registrar o ver Facturas.');
+      return;
+    }
     switchTab('facturas', null);
     resetFactForm();
     document.getElementById('factConfId').value = confId;
@@ -3720,6 +4141,42 @@
     return 'SIN ASIGNAR';
   }
 
+  function isFacturaJpy(f) {
+    if (!f) return false;
+    if (f.moneda === 'JPY') return true;
+    return (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+  }
+
+  function fmtJpy(n) {
+    return '¥' + Math.round(Number(n) || 0).toLocaleString('en-US');
+  }
+
+  function getFacturaSaldoJpy(f) {
+    const isLegacy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+    const montoJpy = Number(f.montoJpy) || (isLegacy ? Number(f.monto) : 0);
+    const tcMain = Number(f.tipoCambio) || 0;
+    const antJpy = Number(f.anticipoJpy) || ((Number(f.anticipo) > 0 && tcMain > 0) ? Number(f.anticipo) * tcMain : (isLegacy ? Number(f.anticipo || 0) : 0));
+    const pagJpy = Number(f.pagosJpy) || ((Number(f.pagos) > 0 && tcMain > 0) ? Number(f.pagos) * tcMain : (isLegacy ? Number(f.pagos || 0) : 0));
+    const ncJpy = Number(f.notaCreditoJpy) || ((Number(f.notaCredito) > 0 && tcMain > 0) ? Number(f.notaCredito) * tcMain : (isLegacy ? Number(f.notaCredito || 0) : 0));
+    return Math.max(0, Math.round(montoJpy - antJpy - pagJpy - ncJpy));
+  }
+
+  function getFacturaMontoDisplay(f) {
+    if (isFacturaJpy(f)) {
+      const isLegacy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+      const jpy = Number(f.montoJpy) || (isLegacy ? Number(f.monto) : 0);
+      return fmtJpy(jpy);
+    }
+    return fmtMoney(f.monto);
+  }
+
+  function getFacturaSaldoDisplay(f) {
+    if (isFacturaJpy(f)) {
+      return fmtJpy(getFacturaSaldoJpy(f));
+    }
+    return fmtMoney(getFacturaSaldo(f));
+  }
+
   function getFacturaSaldo(f) {
     const monto = Number(f.monto) || 0;
     const anticipo = Number(f.anticipo) || 0;
@@ -3737,10 +4194,170 @@
     document.getElementById('factSaldo').value = formatNumberDisplay(saldo);
   }
 
-  function calcComision() {
+  let factComTiersState = [];
+
+  function getFactBaseComisionable() {
     const monto = parseMoney(document.getElementById('factMonto').value);
-    const pct = parseMoney(document.getElementById('factComPct').value);
-    document.getElementById('factComUsd').value = formatNumberDisplay(monto * (pct / 100));
+    const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+    const nc = descontarNc ? parseMoney(document.getElementById('factNotaCredito').value) : 0;
+    return Math.max(0, parseFloat((monto - nc).toFixed(2)));
+  }
+
+  function onToggleComDescontarNc() {
+    const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
+    if (isMulti && factComTiersState.length > 0) {
+      completarRestoComTier();
+    } else {
+      calcComision();
+    }
+  }
+
+  function toggleFactMultiCom(keepExisting = false) {
+    const isMulti = document.getElementById('factMultiComToggle').checked;
+    document.getElementById('factComSingleRow').style.display = isMulti ? 'none' : 'grid';
+    document.getElementById('factComMultiBox').style.display = isMulti ? 'block' : 'none';
+    if (isMulti) {
+      if (!keepExisting || factComTiersState.length === 0) {
+        const baseNeta = getFactBaseComisionable();
+        const pctActual = parseMoney(document.getElementById('factComPct').value) || 2;
+        factComTiersState = [
+          { baseUsd: baseNeta, pct: pctActual },
+          { baseUsd: 0, pct: 5 }
+        ];
+      }
+      renderFactComTiers();
+    }
+    calcComision();
+  }
+
+  function addFactComTierRow(baseUsd = 0, pct = 5) {
+    factComTiersState.push({ baseUsd: Number(baseUsd) || 0, pct: Number(pct) || 0 });
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function removeFactComTierRow(idx) {
+    if (factComTiersState.length <= 1) return;
+    factComTiersState.splice(idx, 1);
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function completarRestoComTier() {
+    if (factComTiersState.length === 0) return;
+    const baseNeta = getFactBaseComisionable();
+    const lastIdx = factComTiersState.length - 1;
+    let sumPrev = 0;
+    for (let i = 0; i < lastIdx; i++) {
+      sumPrev += Number(factComTiersState[i].baseUsd) || 0;
+    }
+    factComTiersState[lastIdx].baseUsd = Math.max(0, parseFloat((baseNeta - sumPrev).toFixed(2)));
+    renderFactComTiers();
+    calcComision();
+  }
+
+  function onFactComTierInput(idx, field, el) {
+    el.value = el.value.replace(/[^0-9.,]/g, '');
+    if (!factComTiersState[idx]) return;
+    factComTiersState[idx][field] = parseMoney(el.value);
+    updateFactComTiersCalculated(idx);
+  }
+
+  function formatFactComTierBlur(idx, field, el) {
+    const val = parseMoney(el.value);
+    if (factComTiersState[idx]) factComTiersState[idx][field] = val;
+    el.value = field === 'pct' ? val.toFixed(2) : formatNumberDisplay(val);
+    updateFactComTiersCalculated(idx);
+  }
+
+  function updateFactComTiersCalculated(changedIdx) {
+    if (changedIdx !== undefined && factComTiersState[changedIdx]) {
+      const t = factComTiersState[changedIdx];
+      const subEl = document.getElementById('factComTierSub_' + changedIdx);
+      if (subEl) {
+        subEl.value = formatNumberDisplay((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100));
+      }
+    }
+    calcComision();
+  }
+
+  function renderFactComTiers() {
+    const listEl = document.getElementById('factComTiersList');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    factComTiersState.forEach((t, idx) => {
+      const subCom = (Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:grid; grid-template-columns: 1.4fr 0.9fr 1.1fr auto; gap:8px; align-items:end; background:#ffffff; padding:8px; border-radius:6px; border:1px solid #cbd5e1;';
+      row.innerHTML = `
+        <div class="form-group">
+          <label style="font-size:0.72rem;">Base Monto (USD) — Tramo ${idx + 1}</label>
+          <input type="text" inputmode="decimal" class="money-input" value="${t.baseUsd ? formatNumberDisplay(t.baseUsd) : ''}" placeholder="0.00"
+                 oninput="onFactComTierInput(${idx}, 'baseUsd', this)"
+                 onblur="formatFactComTierBlur(${idx}, 'baseUsd', this)">
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.72rem;">% Comisión</label>
+          <input type="text" inputmode="decimal" class="money-input" value="${(Number(t.pct) || 0).toFixed(2)}" placeholder="5.00"
+                 oninput="onFactComTierInput(${idx}, 'pct', this)"
+                 onblur="formatFactComTierBlur(${idx}, 'pct', this)">
+        </div>
+        <div class="form-group">
+          <label style="font-size:0.72rem;">Comisión Tramo (USD)</label>
+          <input type="text" class="money-input" id="factComTierSub_${idx}" value="${formatNumberDisplay(subCom)}" readonly style="background:#f0fdf4; color:#166534; font-weight:700;">
+        </div>
+        <div>
+          <button type="button" class="btn btn-danger btn-sm" style="padding:8px 10px;" title="Quitar tramo" ${factComTiersState.length <= 1 ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''} onclick="removeFactComTierRow(${idx})">✕</button>
+        </div>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+
+  function calcComision() {
+    const baseNeta = getFactBaseComisionable();
+    const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
+    if (isMulti) {
+      let sumBase = 0;
+      let sumCom = 0;
+      factComTiersState.forEach(t => {
+        const b = Number(t.baseUsd) || 0;
+        const p = Number(t.pct) || 0;
+        sumBase += b;
+        sumCom += b * (p / 100);
+      });
+      document.getElementById('factComUsd').value = formatNumberDisplay(sumCom);
+      const effPct = baseNeta > 0 ? ((sumCom / baseNeta) * 100) : 0;
+      document.getElementById('factComPct').value = effPct.toFixed(2);
+      const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+      const baseLabel = descontarNc ? 'Neto (Fact. - NC)' : 'Factura';
+      const sumEl = document.getElementById('factComMultiSummary');
+      if (sumEl) {
+        const diff = parseFloat((baseNeta - sumBase).toFixed(2));
+        let diffHtml = '';
+        if (Math.abs(diff) <= 0.02) {
+          diffHtml = `<span style="color:#16a34a;">✓ Cuadra con ${baseLabel}</span>`;
+        } else if (diff > 0) {
+          diffHtml = `<span style="color:#d97706;">Falta asignar: ${fmtMoney(diff)}</span>`;
+        } else {
+          diffHtml = `<span style="color:#dc2626;">Excede ${baseLabel} por: ${fmtMoney(Math.abs(diff))}</span>`;
+        }
+        sumEl.innerHTML = `
+          <span>Base asignada: <strong>${fmtMoney(sumBase)}</strong> / ${baseLabel}: <strong>${fmtMoney(baseNeta)}</strong> (${diffHtml})</span>
+          <span style="color:#166534; font-size:0.86rem;">Comisión Total: ${fmtMoney(sumCom)}</span>
+        `;
+      }
+    } else {
+      const pct = parseMoney(document.getElementById('factComPct').value);
+      document.getElementById('factComUsd').value = formatNumberDisplay(baseNeta * (pct / 100));
+      const lbl = document.getElementById('factComUsdLabel');
+      const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
+      if (lbl) {
+        lbl.innerHTML = descontarNc
+          ? 'Comisión (USD) <span style="font-weight:400; color:#b45309;">(Fact. − Nota Créd.)</span>'
+          : 'Comisión (USD)';
+      }
+    }
   }
 
   function recalcFacturaAll() {
@@ -3780,33 +4397,20 @@
     const existingFact = editId ? state.facturas.find(f => f.id === editId) : null;
     const recordId = editId || 'FACT-' + Date.now();
 
-    const factNumVal = document.getElementById('factNumero').value.trim();
-    const factCliVal = document.getElementById('factCliente').value.trim().toUpperCase();
-    let mainCloudUrl = existingFact ? (existingFact.fileUrl || '') : '';
-
-    // Guardar en IndexedDB y subir a Google Drive todos los archivos nuevos de stagedFactDocs
+    // Guardar en IndexedDB todos los archivos nuevos de stagedFactDocs
     const savedDocsMeta = [];
     for (const d of stagedFactDocs) {
-      let docUrl = d.fileUrl || '';
       if (d.buffer) {
         await saveAttachedFileToDB(d.fileId, {
           fileName: d.fileName,
           mimeType: d.mimeType,
           buffer: d.buffer
         });
-        const uploadedUrl = await uploadFileToGoogleDrive(
-          { fileName: d.fileName, mimeType: d.mimeType, buffer: d.buffer },
-          'Facturas',
-          `${factNumVal} - ${factCliVal}`
-        );
-        if (uploadedUrl) docUrl = uploadedUrl;
       }
-      if (!mainCloudUrl && docUrl) mainCloudUrl = docUrl;
       savedDocsMeta.push({
         fileId: d.fileId,
         docType: d.docType,
-        fileName: d.fileName,
-        fileUrl: docUrl
+        fileName: d.fileName
       });
     }
 
@@ -3817,9 +4421,17 @@
 
     if (stagedFile.fact && savedDocsMeta.length === 0) {
       await saveAttachedFileToDB(recordId, stagedFile.fact);
-      const uploadedUrl = await uploadFileToGoogleDrive(stagedFile.fact, 'Facturas', `${factNumVal} - ${factCliVal}`);
-      if (uploadedUrl) mainCloudUrl = uploadedUrl;
     }
+
+    const factMoneda = document.getElementById('factMoneda').value;
+    const factMontoJpy = factMoneda === 'JPY' ? parseMoney(document.getElementById('factMontoJpy').value) : 0;
+    const factTipoCambio = factMoneda === 'JPY' ? parseMoney(document.getElementById('factTipoCambio').value) : 0;
+    const factAnticipoJpy = factMoneda === 'JPY' ? parseMoney(document.getElementById('factAnticipoJpy').value) : 0;
+    const factAnticipoTc = factMoneda === 'JPY' ? parseMoney(document.getElementById('factAnticipoTc').value) : 0;
+    const factPagosJpy = factMoneda === 'JPY' ? parseMoney(document.getElementById('factPagosJpy').value) : 0;
+    const factPagosTc = factMoneda === 'JPY' ? parseMoney(document.getElementById('factPagosTc').value) : 0;
+    const factNotaCreditoJpy = factMoneda === 'JPY' ? parseMoney(document.getElementById('factNotaCreditoJpy').value) : 0;
+    const factNotaCreditoTc = factMoneda === 'JPY' ? parseMoney(document.getElementById('factNotaCreditoTc').value) : 0;
 
     const item = {
       id: recordId,
@@ -3833,14 +4445,38 @@
       marca: document.getElementById('factMarca').value.trim().toUpperCase(),
       mercaderia: document.getElementById('factMercaderia').value.trim().toUpperCase(),
       exportador: document.getElementById('factExportador').value.trim().toUpperCase(),
+      moneda: factMoneda,
+      montoJpy: factMontoJpy,
+      tipoCambio: factTipoCambio,
       monto: monto,
+      anticipoJpy: factAnticipoJpy,
+      anticipoTc: factAnticipoTc,
       anticipo: anticipo,
       fechaPagoAnticipo: document.getElementById('factFechaPagoAnticipo').value,
+      pagosJpy: factPagosJpy,
+      pagosTc: factPagosTc,
       pagos: pagos,
       fechaPago: document.getElementById('factFechaPago').value,
+      notaCreditoJpy: factNotaCreditoJpy,
+      notaCreditoTc: factNotaCreditoTc,
       notaCredito: notaCredito,
-      comPct: comPct,
-      comUsd: parseFloat((monto * (comPct / 100)).toFixed(2)),
+      comDescontarNc: document.getElementById('factComDescontarNcToggle').checked,
+      comTiers: document.getElementById('factMultiComToggle').checked
+        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0 || (Number(t.pct) || 0) > 0).map(t => ({
+            baseUsd: parseFloat((Number(t.baseUsd) || 0).toFixed(2)),
+            pct: parseFloat((Number(t.pct) || 0).toFixed(2)),
+            comUsd: parseFloat(((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100)).toFixed(2))
+          }))
+        : [],
+      comPct: document.getElementById('factMultiComToggle').checked
+        ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(2)) : 0)
+        : comPct,
+      comPctLabel: document.getElementById('factMultiComToggle').checked
+        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${Number(t.pct).toFixed(2).replace(/\.00$/, '')}%`).join(' + ')
+        : '',
+      comUsd: document.getElementById('factMultiComToggle').checked
+        ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
+        : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2)),
       fechaCobroCom: document.getElementById('factFechaCobroCom').value,
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
@@ -3852,7 +4488,6 @@
       estadoDoc: document.getElementById('factEstadoDoc').value,
       hasFile: hasAttached,
       fileName: attachedName,
-      fileUrl: mainCloudUrl,
       docs: savedDocsMeta
     };
 
@@ -3872,8 +4507,18 @@
     document.getElementById('factForm').reset();
     document.getElementById('factEditId').value = '';
     document.getElementById('factComPct').value = '3.00';
+    factComTiersState = [];
+    if (document.getElementById('factComDescontarNcToggle')) {
+      document.getElementById('factComDescontarNcToggle').checked = false;
+    }
+    if (document.getElementById('factMultiComToggle')) {
+      document.getElementById('factMultiComToggle').checked = false;
+      toggleFactMultiCom(false);
+    }
     document.getElementById('factEstadoCom').value = 'PENDIENTE';
     document.getElementById('factSaldo').value = '0.00';
+    document.getElementById('factMoneda').value = 'USD';
+    toggleMonedaFields('fact');
     setCodigoAUFieldValue('fact', '');
     document.getElementById('factFormTitle').textContent = 'Registrar Nueva Factura (Commercial Invoice)';
     document.getElementById('factCancelBtn').style.display = 'none';
@@ -3893,8 +4538,8 @@
     const facturaNo = f.numero || '-';
     const exportador = f.exportador || '-';
     const cliente = f.cliente || '-';
-    const montoFact = fmtMoney(f.monto);
-    const saldoPendiente = fmtMoney(getFacturaSaldo(f));
+    const montoFact = getFacturaMontoDisplay(f);
+    const saldoPendiente = getFacturaSaldoDisplay(f);
     const fechaEmbarque = f.fechaEmbarque || f.etd || '-';
     const credito = (f.credito !== undefined && f.credito !== '') ? `${f.credito} días` : '-';
     const vencimiento = f.fechaVencimiento || '-';
@@ -3936,6 +4581,7 @@
         `• Factura No.: ${facturaNo}`,
         `• Exportador: ${exportador}`,
         `• Monto Fact.: ${montoFact}`,
+        `• Saldo Pendiente: ${saldoPendiente}`,
         `• Fecha Embarque: ${fechaEmbarque}`,
         `• Crédito: ${credito}`,
         `• Vencimiento: ${vencimiento}`,
@@ -3988,15 +4634,53 @@
     document.getElementById('factMarca').value = f.marca;
     document.getElementById('factMercaderia').value = f.mercaderia;
     document.getElementById('factExportador').value = f.exportador;
-    document.getElementById('factMonto').value = formatNumberDisplay(f.monto);
+    const isLegacyJpy = (!f.moneda && (f.exportador || '').toUpperCase() === 'CENTRAL' && Number(f.monto) >= 500000);
+    const activeMoneda = f.moneda || (isLegacyJpy ? 'JPY' : 'USD');
+    document.getElementById('factMoneda').value = activeMoneda;
+    const jpyVal = f.montoJpy || (isLegacyJpy ? Number(f.monto) : 0);
+    document.getElementById('factMontoJpy').value = jpyVal ? Math.round(jpyVal).toLocaleString('en-US') : '';
+    document.getElementById('factTipoCambio').value = f.tipoCambio || '';
+
+    document.getElementById('factAnticipoJpy').value = f.anticipoJpy ? Math.round(f.anticipoJpy).toLocaleString('en-US') : '';
+    document.getElementById('factAnticipoTc').value = f.anticipoTc || '';
+    document.getElementById('factPagosJpy').value = f.pagosJpy ? Math.round(f.pagosJpy).toLocaleString('en-US') : '';
+    document.getElementById('factPagosTc').value = f.pagosTc || '';
+    document.getElementById('factNotaCreditoJpy').value = f.notaCreditoJpy ? Math.round(f.notaCreditoJpy).toLocaleString('en-US') : '';
+    document.getElementById('factNotaCreditoTc').value = f.notaCreditoTc || '';
+
+    toggleMonedaFields('fact');
+    if (activeMoneda !== 'JPY') {
+      document.getElementById('factMonto').value = formatNumberDisplay(f.monto);
+    }
     document.getElementById('factAnticipo').value = f.anticipo ? formatNumberDisplay(f.anticipo) : '';
     document.getElementById('factFechaPagoAnticipo').value = f.fechaPagoAnticipo || '';
     document.getElementById('factPagos').value = f.pagos ? formatNumberDisplay(f.pagos) : '';
     document.getElementById('factFechaPago').value = f.fechaPago || '';
     document.getElementById('factNotaCredito').value = f.notaCredito ? formatNumberDisplay(f.notaCredito) : '';
     document.getElementById('factSaldo').value = formatNumberDisplay(getFacturaSaldo(f));
-    document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
-    document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+    const inferredDescontarNc = f.comDescontarNc !== undefined
+      ? Boolean(f.comDescontarNc)
+      : (Number(f.notaCredito) > 0 && Math.abs((Number(f.comUsd) || 0) - ((Number(f.monto) - Number(f.notaCredito)) * ((Number(f.comPct) || 0) / 100))) < 0.05);
+    if (document.getElementById('factComDescontarNcToggle')) {
+      document.getElementById('factComDescontarNcToggle').checked = inferredDescontarNc;
+    }
+    if (Array.isArray(f.comTiers) && f.comTiers.length > 0) {
+      factComTiersState = f.comTiers.map(t => ({ baseUsd: Number(t.baseUsd) || 0, pct: Number(t.pct) || 0 }));
+      document.getElementById('factMultiComToggle').checked = true;
+      toggleFactMultiCom(true);
+    } else {
+      factComTiersState = [];
+      document.getElementById('factMultiComToggle').checked = false;
+      toggleFactMultiCom(false);
+      document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
+      document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+      const lbl = document.getElementById('factComUsdLabel');
+      if (lbl) {
+        lbl.innerHTML = inferredDescontarNc
+          ? 'Comisión (USD) <span style="font-weight:400; color:#b45309;">(Fact. − Nota Créd.)</span>'
+          : 'Comisión (USD)';
+      }
+    }
     document.getElementById('factFechaCobroCom').value = f.fechaCobroCom || '';
     document.getElementById('factEstadoCom').value = f.estadoCom || 'PENDIENTE';
     document.getElementById('factFechaEmbarque').value = f.fechaEmbarque || f.etd || '';
@@ -4097,15 +4781,50 @@
     return (Number(c.monto) || 0) * (pct / 100);
   }
 
-  function renderConfirmaciones() {
+  function getFilteredConfirmaciones() {
     const yearFilter = document.getElementById('filterConfYear').value;
+    const expFilter = (document.getElementById('filterConfExportador').value || '').trim().toUpperCase();
+    const cliFilter = (document.getElementById('filterConfCliente').value || '').trim().toUpperCase();
+    const marFilter = (document.getElementById('filterConfMarca').value || '').trim().toUpperCase();
+    const prodFilter = (document.getElementById('filterConfProducto').value || '').trim().toUpperCase();
     const q = document.getElementById('filterConfSearch').value.toLowerCase();
     const estFilter = document.getElementById('filterConfEstado').value;
+
+    const results = [];
+    state.confirmaciones.forEach(c => {
+      if (yearFilter && !(c.fecha || '').startsWith(yearFilter)) return;
+      if (expFilter && (c.exportador || '').trim().toUpperCase() !== expFilter) return;
+      if (cliFilter && (c.cliente || '').trim().toUpperCase() !== cliFilter) return;
+      if (marFilter && (c.marca || '').trim().toUpperCase() !== marFilter) return;
+      if (prodFilter && (c.mercaderia || '').trim().toUpperCase() !== prodFilter) return;
+
+      const ordenVal = c.orden || c.proforma || '-';
+      const snVal = c.salesNote || '-';
+      const facturado = getFacturadoPorConf(c.id);
+      let estado = 'PENDIENTE';
+      if (facturado >= c.monto - 0.01 && c.monto > 0) {
+        estado = 'COMPLETO';
+      } else if (facturado > 0) {
+        estado = 'PARCIAL';
+      }
+
+      if (estFilter && estado !== estFilter) return;
+      const blob = `${ordenVal} ${snVal} ${c.cliente} ${c.vendedor || ''} ${c.codigoAU} ${c.marca} ${c.mercaderia} ${c.exportador}`.toLowerCase();
+      if (q && !blob.includes(q)) return;
+
+      results.push(c);
+    });
+    return results;
+  }
+
+  function renderConfirmaciones() {
     const tbody = document.getElementById('confTableBody');
     tbody.innerHTML = '';
 
-    state.confirmaciones.forEach(c => {
-      if (yearFilter && !(c.fecha || '').startsWith(yearFilter)) return;
+    let filteredCount = 0;
+    let filteredTotalMonto = 0;
+
+    getFilteredConfirmaciones().forEach(c => {
       const ordenVal = c.orden || c.proforma || '-';
       const snVal = c.salesNote || '-';
       const comPct = c.comPct !== undefined ? Number(c.comPct) : 0;
@@ -4122,13 +4841,9 @@
         badgeClass = 'badge-partial';
       }
 
-      if (estFilter && estado !== estFilter) return;
-      const blob = `${ordenVal} ${snVal} ${c.cliente} ${c.vendedor || ''} ${c.codigoAU} ${c.marca} ${c.mercaderia} ${c.exportador}`.toLowerCase();
-      if (q && !blob.includes(q)) return;
-
       const tr = document.createElement('tr');
-      const ordenCellHtml = (c.hasFile || c.fileUrl)
-        ? `<button type="button" class="file-link-btn" title="Ver / Descargar documento adjunto: ${c.fileName || ordenVal}" onclick="downloadAttachedFile('${c.id}', '${(c.fileName || ordenVal).replace(/'/g, '')}', '${(c.fileUrl || '').replace(/'/g, '')}')">📎 ${ordenVal}</button>`
+      const ordenCellHtml = c.hasFile
+        ? `<button type="button" class="file-link-btn" title="Clic para descargar archivo adjunto: ${c.fileName || ordenVal}" onclick="downloadAttachedFile('${c.id}', '${(c.fileName || ordenVal).replace(/'/g, '')}')">📎 ${ordenVal}</button>`
         : `<strong>${ordenVal}</strong>`;
 
       tr.innerHTML = `
@@ -4140,7 +4855,7 @@
         <td>${c.vendedor || '<span style="color:#94a3b8">Sin asignar</span>'}</td>
         <td><span class="badge" style="background:#e2e8f0">${c.codigoAU}</span></td>
         <td>${c.marca} — ${c.mercaderia}</td>
-        <td class="num">${fmtMoney(c.monto)}</td>
+        <td class="num">${fmtMoney(c.monto)}${(c.moneda === 'JPY' && c.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(c.montoJpy).toLocaleString('en-US')} (TC: ${c.tipoCambio})</div>` : ''}</td>
         <td class="num">${comPct.toFixed(2)}%</td>
         <td class="num" style="color:var(--primary-light)">${fmtMoney(comUsd)}</td>
         <td class="num" style="color:var(--success)">${fmtMoney(facturado)}</td>
@@ -4153,7 +4868,14 @@
         </td>
       `;
       tbody.appendChild(tr);
+      filteredCount++;
+      filteredTotalMonto += (Number(c.monto) || 0);
     });
+
+    const sumBadge = document.getElementById('confFilteredSummary');
+    if (sumBadge) {
+      sumBadge.textContent = `${filteredCount} ${filteredCount === 1 ? 'orden' : 'órdenes'} • Total: ${fmtMoney(filteredTotalMonto)}`;
+    }
   }
 
   function renderFacturas() {
@@ -4202,29 +4924,25 @@
         f.docs.forEach(d => docEntries.push({
           fileId: d.fileId,
           label: DOC_TYPE_LABELS[d.docType] || 'Doc.',
-          fileName: d.fileName || 'documento',
-          fileUrl: d.fileUrl || f.fileUrl || ''
+          fileName: d.fileName || 'documento'
         }));
-      } else if (f.hasFile || f.fileUrl) {
+      } else if (f.hasFile) {
         docEntries.push({
           fileId: f.id,
           label: 'Factura',
-          fileName: f.fileName || f.numero,
-          fileUrl: f.fileUrl || ''
+          fileName: f.fileName || f.numero
         });
       }
 
       if (docEntries.length === 1) {
         const d = docEntries[0];
         const safeName = d.fileName.replace(/'/g, '');
-        const safeUrl = (d.fileUrl || '').replace(/'/g, '');
-        docsBadgesHtml = `<span class="docs-popover-wrap"><button type="button" class="docs-compact-btn" title="Abrir / Descargar ${d.label}: ${safeName}" onclick="event.stopPropagation(); downloadAttachedFile('${d.fileId}', '${safeName}', '${safeUrl}')">📎 ${d.label}</button></span>`;
+        docsBadgesHtml = `<span class="docs-popover-wrap"><button type="button" class="docs-compact-btn" title="Descargar ${d.label}: ${safeName}" onclick="event.stopPropagation(); downloadAttachedFile('${d.fileId}', '${safeName}')">📎 ${d.label}</button></span>`;
       } else if (docEntries.length > 1) {
         const menuId = `docs-menu-${f.id}`;
         const itemsHtml = docEntries.map(d => {
           const safeName = d.fileName.replace(/'/g, '');
-          const safeUrl = (d.fileUrl || '').replace(/'/g, '');
-          return `<button type="button" class="docs-popover-item" title="${safeName}" onclick="event.stopPropagation(); closeAllDocMenus(); downloadAttachedFile('${d.fileId}', '${safeName}', '${safeUrl}')"><span>📄 ${d.label}</span><span style="color:#16a34a;">⬇</span></button>`;
+          return `<button type="button" class="docs-popover-item" title="${safeName}" onclick="event.stopPropagation(); closeAllDocMenus(); downloadAttachedFile('${d.fileId}', '${safeName}')"><span>📄 ${d.label}</span><span style="color:#16a34a;">⬇</span></button>`;
         }).join('');
         docsBadgesHtml = `
           <span class="docs-popover-wrap">
@@ -4246,12 +4964,12 @@
         <td>${vendLabel}</td>
         <td><span class="badge" style="background:#e2e8f0">${f.codigoAU}</span></td>
         <td>${f.marca} — ${f.mercaderia}</td>
-        <td class="num" style="font-weight:700">${fmtMoney(f.monto)}</td>
-        <td class="num">${fmtMoney(f.anticipo || 0)}</td>
+        <td class="num" style="font-weight:700">${fmtMoney(f.monto)}${(f.moneda === 'JPY' && f.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted); font-weight:400;">¥${Math.round(f.montoJpy).toLocaleString('en-US')} (TC: ${f.tipoCambio})</div>` : ''}</td>
+        <td class="num">${fmtMoney(f.anticipo || 0)}${(f.moneda === 'JPY' && f.anticipoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(f.anticipoJpy).toLocaleString('en-US')} (TC: ${f.anticipoTc})</div>` : ''}</td>
         <td>${f.fechaPagoAnticipo || '-'}</td>
-        <td class="num">${fmtMoney(f.pagos || 0)}</td>
+        <td class="num">${fmtMoney(f.pagos || 0)}${(f.moneda === 'JPY' && f.pagosJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(f.pagosJpy).toLocaleString('en-US')} (TC: ${f.pagosTc})</div>` : ''}</td>
         <td>${f.fechaPago || '-'}</td>
-        <td class="num">${fmtMoney(f.notaCredito || 0)}</td>
+        <td class="num">${fmtMoney(f.notaCredito || 0)}${(f.moneda === 'JPY' && f.notaCreditoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(f.notaCreditoJpy).toLocaleString('en-US')} (TC: ${f.notaCreditoTc})</div>` : ''}</td>
         <td class="num" style="${saldoStyle}">${fmtMoney(saldoVal)}</td>
         <td>${embVal}</td>
         <td class="num">${credVal}</td>
@@ -4259,7 +4977,7 @@
         <td>${f.bl || '-'} / ${f.contenedor || '-'}</td>
         <td>${f.eta || '-'}</td>
         <td><span class="badge badge-partial">${f.estadoDoc}</span></td>
-        <td class="num">${fmtMoney(f.comUsd)} (${f.comPct}%)</td>
+        <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
         <td><strong>${f.fechaCobroCom || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
@@ -4319,7 +5037,7 @@
           <td>${vencVal}</td>
           <td>${f.fechaCobroCom || '-'}</td>
           <td>${estadoBadge}</td>
-          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPct}%)</td>
+          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
           <td>${btnAccion}</td>
         </tr>
       `;
@@ -5260,21 +5978,128 @@
   }
 
   function updateOverdueBanner() {
+    if (!isProtectedUnlocked()) {
+      document.getElementById('kpiVencidasSub').textContent = '🔒 Requiere clave';
+      document.getElementById('overdueAlertBanner').classList.remove('visible');
+      return;
+    }
     const overdueFacts = state.facturas.filter(f => getFacturaVencimientoStatus(f).status === 'VENCIDA');
     const banner = document.getElementById('overdueAlertBanner');
-    const totalVenc = overdueFacts.reduce((acc, f) => acc + getFacturaSaldo(f), 0);
+    const totalVencUsd = overdueFacts.filter(f => !isFacturaJpy(f)).reduce((acc, f) => acc + getFacturaSaldo(f), 0);
+    const totalVencJpy = overdueFacts.filter(f => isFacturaJpy(f)).reduce((acc, f) => acc + getFacturaSaldoJpy(f), 0);
+    const resumenTotales = [
+      totalVencUsd > 0 ? fmtMoney(totalVencUsd) : '',
+      totalVencJpy > 0 ? fmtJpy(totalVencJpy) : ''
+    ].filter(Boolean).join(' + ') || '$0.00';
 
-    document.getElementById('kpiVencidasSub').textContent = `${overdueFacts.length} vencidas (${fmtMoney(totalVenc)})`;
+    document.getElementById('kpiVencidasSub').textContent = `${overdueFacts.length} vencidas (${resumenTotales})`;
 
     if (overdueFacts.length > 0) {
       banner.classList.add('visible');
       document.getElementById('overdueAlertTitle').textContent =
-        `⚠️ Aviso de Cartera: Tiene ${overdueFacts.length} factura(s) vencida(s) por ${fmtMoney(totalVenc)}`;
-      const nums = overdueFacts.slice(0, 5).map(f => `${f.numero} (${f.cliente}: ${fmtMoney(getFacturaSaldo(f))})`).join(' | ');
+        `⚠️ Aviso de Cartera: Tiene ${overdueFacts.length} factura(s) vencida(s) por ${resumenTotales}`;
+      const nums = overdueFacts.slice(0, 5).map(f => `${f.numero} (${f.cliente}: ${getFacturaSaldoDisplay(f)})`).join(' | ');
       document.getElementById('overdueAlertSub').textContent = nums + (overdueFacts.length > 5 ? ' ...' : '');
     } else {
       banner.classList.remove('visible');
     }
+  }
+
+  function populateConfSearchSelects() {
+    const selExp = document.getElementById('filterConfExportador');
+    const selCli = document.getElementById('filterConfCliente');
+    const selMar = document.getElementById('filterConfMarca');
+    const selProd = document.getElementById('filterConfProducto');
+    const selYear = document.getElementById('filterConfYear');
+    if (!selExp || !selCli || !selMar || !selProd) return;
+
+    const curYear = selYear ? selYear.value : '';
+    const curExp = selExp.value;
+    const curCli = selCli.value;
+    const curMar = selMar.value;
+    const curProd = selProd.value;
+
+    const baseYearList = state.confirmaciones.filter(c => !curYear || (c.fecha || '').startsWith(curYear));
+
+    // 1. Exportadores disponibles
+    const expSet = new Set();
+    baseYearList.forEach(c => {
+      const v = (c.exportador || '').trim().toUpperCase();
+      if (v) expSet.add(v);
+    });
+    selExp.innerHTML = '<option value="">Todos los exportadores</option>';
+    Array.from(expSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selExp.appendChild(opt);
+    });
+    if (curExp && expSet.has(curExp)) selExp.value = curExp;
+
+    // 2. Clientes disponibles (filtrados por Año + Exportador seleccionado)
+    const afterExp = baseYearList.filter(c => !selExp.value || (c.exportador || '').trim().toUpperCase() === selExp.value);
+    const cliSet = new Set();
+    afterExp.forEach(c => {
+      const v = (c.cliente || '').trim().toUpperCase();
+      if (v) cliSet.add(v);
+    });
+    selCli.innerHTML = '<option value="">Todos los clientes</option>';
+    Array.from(cliSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selCli.appendChild(opt);
+    });
+    if (curCli && cliSet.has(curCli)) selCli.value = curCli;
+
+    // 3. Marcas disponibles (filtradas por Año + Exportador + Cliente seleccionado)
+    const afterCli = afterExp.filter(c => !selCli.value || (c.cliente || '').trim().toUpperCase() === selCli.value);
+    const marSet = new Set();
+    afterCli.forEach(c => {
+      const v = (c.marca || '').trim().toUpperCase();
+      if (v) marSet.add(v);
+    });
+    selMar.innerHTML = '<option value="">Todas las marcas</option>';
+    Array.from(marSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selMar.appendChild(opt);
+    });
+    if (curMar && marSet.has(curMar)) selMar.value = curMar;
+
+    // 4. Productos / Mercaderías disponibles (filtradas por Año + Exportador + Cliente + Marca seleccionada)
+    const afterMar = afterCli.filter(c => !selMar.value || (c.marca || '').trim().toUpperCase() === selMar.value);
+    const prodSet = new Set();
+    afterMar.forEach(c => {
+      const v = (c.mercaderia || '').trim().toUpperCase();
+      if (v) prodSet.add(v);
+    });
+    selProd.innerHTML = '<option value="">Todos los productos</option>';
+    Array.from(prodSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selProd.appendChild(opt);
+    });
+    if (curProd && prodSet.has(curProd)) selProd.value = curProd;
+  }
+
+  function onChangeConfCascadingFilter(source) {
+    populateConfSearchSelects();
+    renderConfirmaciones();
+  }
+
+  function limpiarFiltrosConfirmaciones() {
+    document.getElementById('filterConfExportador').value = '';
+    document.getElementById('filterConfCliente').value = '';
+    document.getElementById('filterConfMarca').value = '';
+    document.getElementById('filterConfProducto').value = '';
+    document.getElementById('filterConfYear').value = '';
+    document.getElementById('filterConfEstado').value = '';
+    document.getElementById('filterConfSearch').value = '';
+    populateConfSearchSelects();
+    renderConfirmaciones();
   }
 
   function populateYearSelects() {
@@ -5316,6 +6141,7 @@
   function refreshAll() {
     populateCodigoAUSelects();
     populateYearSelects();
+    populateConfSearchSelects();
 
     const totalConf = state.confirmaciones.reduce((a, b) => a + (Number(b.monto) || 0), 0);
     const totalConfCom = state.confirmaciones.reduce((a, b) => a + getConfComUsd(b), 0);
@@ -5323,13 +6149,14 @@
     const totalSaldoFact = state.facturas.reduce((a, b) => a + getFacturaSaldo(b), 0);
     const totalCom = state.facturas.reduce((a, b) => a + (Number(b.comUsd) || 0), 0);
 
+    const unlocked = isProtectedUnlocked();
     document.getElementById('kpiConfirmado').textContent = fmtMoney(totalConf);
     document.getElementById('kpiConfCount').textContent = `${state.confirmaciones.length} órdenes`;
-    document.getElementById('kpiFacturado').textContent = fmtMoney(totalFact);
-    document.getElementById('kpiFactCount').textContent = `${state.facturas.length} facturas`;
-    document.getElementById('kpiSaldoFacturas').textContent = fmtMoney(totalSaldoFact);
-    document.getElementById('kpiComision').textContent = fmtMoney(totalCom);
-    document.getElementById('kpiComisionConfSub').textContent = `Est. conf.: ${fmtMoney(totalConfCom)}`;
+    document.getElementById('kpiFacturado').textContent = unlocked ? fmtMoney(totalFact) : '🔒 Protegido';
+    document.getElementById('kpiFactCount').textContent = unlocked ? `${state.facturas.length} facturas` : 'Requiere clave';
+    document.getElementById('kpiSaldoFacturas').textContent = unlocked ? fmtMoney(totalSaldoFact) : '🔒 Protegido';
+    document.getElementById('kpiComision').textContent = unlocked ? fmtMoney(totalCom) : fmtMoney(totalConfCom);
+    document.getElementById('kpiComisionConfSub').textContent = unlocked ? `Est. conf.: ${fmtMoney(totalConfCom)}` : 'Comisión est. confirmaciones';
 
     updateOverdueBanner();
 
@@ -5442,7 +6269,153 @@
     XLSX.writeFile(wb, filename);
   }
 
+  function exportConfirmacionesFiltradasExcel() {
+    const lista = getFilteredConfirmaciones();
+    if (!lista || lista.length === 0) {
+      alert('No hay confirmaciones que coincidan con el filtro actual para descargar.');
+      return;
+    }
+
+    const wb = XLSX.utils.book_new();
+    const fechaHoy = new Date().toISOString().slice(0, 10);
+
+    // Construir descripción legible de los filtros aplicados
+    const filtrosActivos = [];
+    const expF = (document.getElementById('filterConfExportador').value || '').trim();
+    const cliF = (document.getElementById('filterConfCliente').value || '').trim();
+    const marF = (document.getElementById('filterConfMarca').value || '').trim();
+    const prodF = (document.getElementById('filterConfProducto').value || '').trim();
+    const yearF = (document.getElementById('filterConfYear').value || '').trim();
+    const estF = (document.getElementById('filterConfEstado').value || '').trim();
+    const qF = (document.getElementById('filterConfSearch').value || '').trim();
+
+    if (expF) filtrosActivos.push(`Exportador: ${expF}`);
+    if (cliF) filtrosActivos.push(`Cliente: ${cliF}`);
+    if (marF) filtrosActivos.push(`Marca: ${marF}`);
+    if (prodF) filtrosActivos.push(`Producto: ${prodF}`);
+    if (yearF) filtrosActivos.push(`Año: ${yearF}`);
+    if (estF) filtrosActivos.push(`Estado: ${estF}`);
+    if (qF) filtrosActivos.push(`Búsqueda: "${qF}"`);
+
+    const subtituloFiltro = filtrosActivos.length > 0
+      ? `Generado el ${fechaHoy} | Filtros: ${filtrosActivos.join(' • ')} | Órdenes: ${lista.length}`
+      : `Generado el ${fechaHoy} | Todas las confirmaciones | Órdenes: ${lista.length}`;
+
+    // =========================================================================
+    // HOJA 1: CONSOLIDADO (Agrupado por Exportador / Cliente / Marca / Producto)
+    // =========================================================================
+    const totalGlobal = lista.reduce((s, c) => s + (Number(c.monto) || 0), 0);
+    const consolMap = {};
+
+    lista.forEach(c => {
+      const exp = (c.exportador || 'SIN EXPORTADOR').trim();
+      const cli = (c.cliente || 'SIN CLIENTE').trim();
+      const mar = (c.marca || 'S/M').trim();
+      const prod = (c.mercaderia || 'SIN DESCRIPCIÓN').trim();
+      const vend = (c.vendedor || 'SIN ASIGNAR').trim();
+      const key = `${exp}|||${cli}|||${mar}|||${prod}`;
+      if (!consolMap[key]) {
+        consolMap[key] = {
+          exportador: exp,
+          cliente: cli,
+          marca: mar,
+          mercaderia: prod,
+          vendedores: new Set(),
+          ordenesSet: new Set(),
+          registros: 0,
+          monto: 0
+        };
+      }
+      if (vend) consolMap[key].vendedores.add(vend);
+      const ordNum = (c.orden || c.proforma || c.salesNote || c.id || '').trim();
+      if (ordNum) consolMap[key].ordenesSet.add(ordNum);
+      consolMap[key].registros += 1;
+      consolMap[key].monto += (Number(c.monto) || 0);
+    });
+
+    const consolHeaders = [
+      'Exportador', 'Cliente', 'Marca', 'Mercadería', 'Vendedor(es)',
+      'Cant. Órdenes', 'Ítems / SN', 'Total Confirmado (USD)', '% Participación'
+    ];
+
+    const consolRows = Object.values(consolMap)
+      .sort((a, b) => b.monto - a.monto)
+      .map(item => {
+        const pct = totalGlobal > 0 ? parseFloat(((item.monto / totalGlobal) * 100).toFixed(2)) : 0;
+        return [
+          item.exportador,
+          item.cliente,
+          item.marca,
+          item.mercaderia,
+          Array.from(item.vendedores).join(', '),
+          item.ordenesSet.size || item.registros,
+          item.registros,
+          parseFloat(item.monto.toFixed(2)),
+          pct
+        ];
+      });
+
+    const wsConsolidado = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — CONSOLIDADO DE CONFIRMACIONES',
+      subtituloFiltro,
+      consolHeaders,
+      consolRows,
+      [5, 6, 7],
+      [7],
+      [8]
+    );
+    XLSX.utils.book_append_sheet(wb, wsConsolidado, 'Consolidado');
+
+    // =========================================================================
+    // HOJA 2: DETALLE DE CONFIRMACIONES FILTRADAS (Tal como estaba antes)
+    // =========================================================================
+    const headers = [
+      'Fecha', 'N.º Orden', 'Sales Note', 'Exportador', 'Cliente', 'Vendedor',
+      'Código AU', 'Marca', 'Mercadería', 'Confirmado (USD)', 'Forma de Pago', 'ETD'
+    ];
+
+    const rows = lista.map(c => {
+      const monto = Number(c.monto) || 0;
+      return [
+        c.fecha || '',
+        c.orden || c.proforma || '',
+        c.salesNote || '',
+        c.exportador || '',
+        c.cliente || '',
+        c.vendedor || '',
+        c.codigoAU || '',
+        c.marca || '',
+        c.mercaderia || '',
+        monto,
+        c.pago || '',
+        c.etd || ''
+      ];
+    });
+
+    const wsDetalle = buildStyledExcelSheet(
+      'AUTOFLEX S.A. — DETALLE CONFIRMACIONES FILTRADAS',
+      subtituloFiltro,
+      headers,
+      rows,
+      [9],
+      [9],
+      []
+    );
+    XLSX.utils.book_append_sheet(wb, wsDetalle, 'Detalle Órdenes');
+
+    const tagArchivo = [expF, cliF, marF].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 35);
+    const nombreArchivo = tagArchivo
+      ? `AUTOFLEX_CONFIRMACIONES_${tagArchivo}_${fechaHoy}.xlsx`
+      : `AUTOFLEX_CONFIRMACIONES_FILTRADAS_${fechaHoy}.xlsx`;
+
+    downloadWorkbook(wb, nombreArchivo);
+  }
+
   function exportExcel(type) {
+    if (['facturas', 'comisiones', 'comisiones_vendedor', 'facturas_exportador'].includes(type) && !isProtectedUnlocked()) {
+      requireProtectedAccess(() => exportExcel(type), 'Ingresa la contraseña para exportar reportes de Facturas y Comisiones.');
+      return;
+    }
     const wb = XLSX.utils.book_new();
     const fechaHoy = new Date().toISOString().slice(0, 10);
 
@@ -5647,6 +6620,10 @@
   }
 
   function exportEstadisticasExcel(mode = 'VS') {
+    if ((mode === 'FACT' || mode === 'VS') && !isProtectedUnlocked()) {
+      requireProtectedAccess(() => exportEstadisticasExcel(mode), 'Ingresa la contraseña para exportar estadísticas de Facturas.');
+      return;
+    }
     const wb = XLSX.utils.book_new();
     const fechaHoy = new Date().toISOString().slice(0, 10);
     const monthFilter = document.getElementById('statsFilterMonth').value;
@@ -6009,6 +6986,204 @@
     reader.readAsText(file);
   }
 
+  function vaciarConfirmaciones() {
+    requireAlwaysPassword(() => {
+      if (state.confirmaciones.length === 0) {
+        alert('No hay confirmaciones registradas para vaciar.');
+        return;
+      }
+      if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS CONFIRMACIONES (${state.confirmaciones.length} registros)?\n\nEsta acción eliminará todas las órdenes de la tabla (el Catálogo AU y las Facturas se conservarán).`)) return;
+      state.confirmaciones = [];
+      resetConfForm(false);
+      saveState();
+      alert('✓ Todas las confirmaciones han sido eliminadas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODAS LAS CONFIRMACIONES.');
+  }
+
+  function vaciarFacturas() {
+    requireAlwaysPassword(() => {
+      if (state.facturas.length === 0) {
+        alert('No hay facturas registradas para vaciar.');
+        return;
+      }
+      if (!confirm(`⚠️ ¿Seguro que deseas VACIAR TODAS LAS FACTURAS (${state.facturas.length} registros)?\n\nEsta acción eliminará todas las facturas emitidas (el Catálogo AU y las Confirmaciones se conservarán).`)) return;
+      state.facturas = [];
+      resetFactForm(false);
+      saveState();
+      alert('✓ Todas las facturas han sido eliminadas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODAS LAS FACTURAS.');
+  }
+
+  function vaciarTodo() {
+    requireAlwaysPassword(() => {
+      const total = state.confirmaciones.length + state.facturas.length;
+      if (total === 0) {
+        alert('El gestor ya está vacío.');
+        return;
+      }
+      if (!confirm(`⚠️ ATENCIÓN: ¿Deseas VACIAR TODO el gestor?\n\nSe eliminarán:\n• ${state.confirmaciones.length} Confirmaciones\n• ${state.facturas.length} Facturas\n\n(Tu Catálogo Maestro de Códigos AU se mantendrá intacto).`)) return;
+      state.confirmaciones = [];
+      state.facturas = [];
+      resetConfForm(false);
+      resetFactForm(false);
+      saveState();
+      alert('✓ Se vaciaron todas las confirmaciones y facturas.');
+    }, 'Ingresa el código de seguridad para poder VACIAR TODO EL GESTOR.');
+  }
+
+  function descargarPlantillaExcel(tipo) {
+    if (!window.XLSX) {
+      alert('La librería Excel no está disponible.');
+      return;
+    }
+    const wb = XLSX.utils.book_new();
+    if (tipo === 'conf') {
+      const rows = [
+        [
+          'Fecha Confirmacion',
+          'N. Orden',
+          'Sales Note',
+          'Cliente',
+          'Codigo AU',
+          'Marca',
+          'Mercaderia',
+          'Exportador',
+          'Moneda',
+          'Monto Yenes',
+          'Tipo de Cambio',
+          'Monto Confirmado',
+          '% Comision',
+          'Forma de Pago',
+          'Vendedor',
+          'Fecha Entrega ETD',
+          'Observaciones'
+        ],
+        [
+          '2026-12-15',
+          'CT-26-180',
+          'S131909-0000860',
+          'COJAPAN',
+          'AU00006',
+          'GMB',
+          'MISCELANEOS CENTRAL',
+          'CENTRAL',
+          'USD',
+          '',
+          '',
+          25400.50,
+          5.00,
+          'T/T 120 DIAS',
+          'DANIEL',
+          '2027-03-15',
+          'EJEMPLO EN DOLARES'
+        ],
+        [
+          '2026-12-16',
+          'CT-26-181',
+          'S131909-0000861',
+          'HIVIMAR',
+          'AU00019',
+          'TP',
+          'JGO RINES',
+          'CENTRAL',
+          'JPY',
+          4500000,
+          155.00,
+          29032.26,
+          5.00,
+          'T/T 120 DIAS',
+          'DANIEL',
+          '2027-03-20',
+          'EJEMPLO EN YENES'
+        ]
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 18 }, { wch: 15 }, { wch: 18 }, { wch: 18 }, { wch: 12 },
+        { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 10 }, { wch: 15 },
+        { wch: 15 }, { wch: 18 }, { wch: 12 }, { wch: 18 }, { wch: 15 },
+        { wch: 18 }, { wch: 25 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla_Confirmaciones');
+      XLSX.writeFile(wb, 'PLANTILLA_CONFIRMACIONES_AUTOFLEX.xlsx');
+    } else {
+      const rows = [
+        [
+          'Fecha Factura',
+          'N. Factura',
+          'N. Orden',
+          'Cliente',
+          'Vendedor',
+          'Codigo AU',
+          'Marca',
+          'Mercaderia',
+          'Exportador',
+          'Moneda',
+          'Monto Yenes',
+          'Tipo de Cambio',
+          'Monto Facturado',
+          'Anticipo',
+          'Fecha Pago Anticipo',
+          'Pagos',
+          'Fecha Pago',
+          'Notas Credito',
+          '% Comision',
+          'Fecha Cobro Comision',
+          'Estado Comision',
+          'Fecha Embarque',
+          'Credito Dias',
+          'Fecha Vencimiento',
+          'Contenedor',
+          'BL',
+          'ETA',
+          'Estado Documental'
+        ],
+        [
+          '2026-12-15',
+          'I131909-0000180',
+          'CT-26-180',
+          'COJAPAN',
+          'DANIEL',
+          'AU00006',
+          'GMB',
+          'MISCELANEOS CENTRAL',
+          'CENTRAL',
+          'USD',
+          '',
+          '',
+          25400.50,
+          0,
+          '',
+          0,
+          '',
+          0,
+          5.00,
+          '2027-04-01',
+          'PENDIENTE',
+          '2026-12-15',
+          120,
+          '2027-04-14',
+          '1x40HQ / MSKU1234567',
+          'MEDU1234567',
+          '2027-01-20',
+          'EN TRANSITO'
+        ]
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 15 }, { wch: 18 }, { wch: 14 }, { wch: 18 }, { wch: 14 },
+        { wch: 12 }, { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 10 },
+        { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 12 }, { wch: 18 },
+        { wch: 12 }, { wch: 15 }, { wch: 14 }, { wch: 12 }, { wch: 18 },
+        { wch: 16 }, { wch: 16 }, { wch: 13 }, { wch: 18 }, { wch: 22 },
+        { wch: 16 }, { wch: 14 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla_Facturas');
+      XLSX.writeFile(wb, 'PLANTILLA_FACTURAS_AUTOFLEX.xlsx');
+    }
+  }
+
+  updateProtectedTabsUI();
   renderFactDocSlots();
   refreshAll();
   syncFromCloud(false);
