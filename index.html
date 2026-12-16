@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=VDc2Vk6PPAQNUN6OsvrqAeHaSdQpTK8NTcrmmb-fer05QFOpPmr2E-XyZiFHVxJ3QT60KrVkjt3LQM8oNwjwdz22BABdxsxGfFNvIc3OJaMe6jkbRTV6orKbvwOVymedYm0x7y16F4FX_7vgo5gbMuc_btL5S1X8jIBpyL3YYyAwCSBrhr1gAeV8DRH2ilPb3fHSDSq0NWZqlN70J0ToVU_amnYe8Vqj723OYywY41kfCgYw3ubmLyIIcvNPO2WVnGzsYUQDuauQNq7G0y2CxGvT0Meol3leMRKTyCLZ-OSYp8bxpc2tnlwPNQxSmWprAHNm12S2wxKHTiyfHQehen-GnMG5oNoKDQgkCoFPPFA" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCalpUWmhNVE01TkdWa09UVXdNbVUyTURBd05qWXlZelF5T0RjM09HUmxOVEE0T0RRNVpqSmtNVFl3WldVMU5USVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9BQ1RVQUxJWkFETy5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=CISlHNHlKQPoyKK5T80W9d-arZiWidJSlRYd5Mrf6YnliFaU6ZLZj5Ed2c8OPEzB_CoZAhpW9vE_KsVJAD3JyT4Pao0cMEaHCtsFr1a7cZJEmm9Eyo7buBvGrHSsjL1OLXJRx2n6gK0xpbcEWPZY8g-q1nSSffm27KDD6t_6AHoODx2fZv9YKz25u7zHh9yq7hlLfnallsFsm7K9uB6mf4xfczfzGTx8m9cPdyQTcXKtyFSD08Rsj_Sr2uUK0vJf1ibsMPpamXjjEz4MNsOGfx6G6-CunY0yXGicZgCZDGGBEB7ABDpGPrxYIjmDUqC7DPM2m97Q-9nKm7xUSm8Fa-Ii4mj4dzYl2HgNOtfuY88" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM09USmhPVFF3Tmpaall6STJZVE0wTURBd05qWXlZelEwWmpNeE1qa3hZekE0T0RRNVpqSmtNVFl3WldVMU5USVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9BQ1RVQUxJWkFETy5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -781,8 +781,6 @@
   </div>
   <div class="header-actions">
     <button class="btn btn-success" id="btnSyncNow" onclick="syncFromCloud(true)">↻ Sincronizar Nube</button>
-    <button class="btn btn-outline" title="Copia el enlace del gestor incluyendo la conexión a tu nube para compartirlo con compañeros" onclick="copiarLinkConNube()">🔗 Copiar Link Compartible</button>
-    <button class="btn btn-outline" title="Forzar subida de los datos actuales hacia Google Sheets" onclick="forzarSubidaNube()">☁↑ Subir a Nube</button>
     <button class="btn btn-outline" onclick="configurarUrlNube()">⚙️ URL Nube</button>
     <button class="btn btn-outline" title="Desconectar URL de prueba y pasar a Modo Local" onclick="quitarUrlNube()">🔌 Quitar URL</button>
     <button class="btn btn-outline" onclick="exportExcel('confirmaciones')">📊 Excel Confirmaciones</button>
@@ -1322,8 +1320,8 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Fecha Cobro Comisión</label>
-            <input type="date" id="factFechaCobroCom">
+            <label>Fecha Cobro Comisión (Ej. 27-01)</label>
+            <input type="text" id="factFechaCobroCom" placeholder="Ej. 27-01" maxlength="10" onblur="this.value = formatFechaCobroComShort(this.value) || this.value.trim()">
           </div>
           <div class="form-group">
             <label>Estado Comisión</label>
@@ -1378,15 +1376,60 @@
         <span>Listado de Facturas Emitidas</span>
         <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
       </h2>
-      <div class="filter-bar">
-        <input type="text" id="filterFactSearch" placeholder="Buscar factura, orden, cliente, vendedor, BL..." oninput="renderFacturas()">
-        <select id="filterFactSaldo" onchange="renderFacturas()">
-          <option value="">Todas las facturas</option>
-          <option value="VENCIDA">⚠️ Vencidas (Con Saldo)</option>
-          <option value="POR_VENCER">Por Vencer (Próximos 15 días)</option>
-          <option value="CON_SALDO">Con Saldo Pendiente</option>
-          <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
-        </select>
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda de Facturas</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span id="factFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 facturas • Total: $0.00</span>
+            <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosFacturas()">✕ Limpiar Filtros</button>
+          </div>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">1. Exportador</label>
+            <select id="filterFactExportador" onchange="onChangeFactCascadingFilter('exportador')">
+              <option value="">Todos los exportadores</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">2. Cliente</label>
+            <select id="filterFactCliente" onchange="onChangeFactCascadingFilter('cliente')">
+              <option value="">Todos los clientes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">3. Marca</label>
+            <select id="filterFactMarca" onchange="onChangeFactCascadingFilter('marca')">
+              <option value="">Todas las marcas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">4. Producto / Mercadería</label>
+            <select id="filterFactProducto" onchange="renderFacturas()">
+              <option value="">Todos los productos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">5. Fecha Cobro Com. (Ej. 27-01)</label>
+            <select id="filterFactFechaCobroCom" onchange="renderFacturas()">
+              <option value="">Todas las fechas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Estado Cartera</label>
+            <select id="filterFactSaldo" onchange="renderFacturas()">
+              <option value="">Todas las facturas</option>
+              <option value="VENCIDA">⚠️ Vencidas (Con Saldo)</option>
+              <option value="POR_VENCER">Por Vencer (Próximos 15 días)</option>
+              <option value="CON_SALDO">Con Saldo Pendiente</option>
+              <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label style="font-size:0.74rem;">Búsqueda Rápida (N.º Factura, Orden, Vendedor, BL...)</label>
+            <input type="text" id="filterFactSearch" placeholder="Escribe factura, orden, cliente, vendedor o BL..." oninput="renderFacturas()">
+          </div>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -3362,6 +3405,52 @@
     return '';
   }
 
+
+  // Convierte cualquier formato ('27-01', '2027-01', '2027-01-01', '01/27') a 'YYYY-MM-01' para cálculos internos
+  function normalizeFechaCobroCom(val) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    // YY-MM (ej. 27-01)
+    let m = s.match(/^(\d{2})[-\/](\d{1,2})$/);
+    if (m) {
+      const mm = m[2].padStart(2, '0');
+      if (Number(mm) >= 1 && Number(mm) <= 12) return `20${m[1]}-${mm}-01`;
+    }
+    // MM-YY (ej. 01-27)
+    m = s.match(/^(\d{1,2})[-\/](\d{2})$/);
+    if (m && Number(m[1]) >= 1 && Number(m[1]) <= 12) {
+      return `20${m[2]}-${m[1].padStart(2, '0')}-01`;
+    }
+    // YYYY-MM o YYYY-MM-DD
+    m = s.match(/^(\d{4})[-\/](\d{1,2})(?:[-\/](\d{1,2}))?$/);
+    if (m) {
+      const mm = m[2].padStart(2, '0');
+      if (Number(mm) >= 1 && Number(mm) <= 12) return `${m[1]}-${mm}-01`;
+    }
+    const norm = normalizeDateValue(s);
+    if (norm && norm.length >= 7) return norm.slice(0, 7) + '-01';
+    return s;
+  }
+
+  // Muestra Fecha Cobro Comisión en formato corto AA-MM (ej. '27-01')
+  function formatFechaCobroComShort(val) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    let m = s.match(/^(\d{2})[-\/](\d{1,2})$/);
+    if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) {
+      return `${m[1]}-${m[2].padStart(2, '0')}`;
+    }
+    m = s.match(/^(\d{4})[-\/](\d{1,2})(?:[-\/](\d{1,2}))?$/);
+    if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) {
+      return `${m[1].slice(2)}-${m[2].padStart(2, '0')}`;
+    }
+    const norm = normalizeFechaCobroCom(s);
+    if (/^\d{4}-\d{2}/.test(norm)) {
+      return `${norm.slice(2, 4)}-${norm.slice(5, 7)}`;
+    }
+    return s;
+  }
+
   function detectClienteFromText(textUpper) {
     // Limpiar datos de Autoflex para no confundir agente con cliente
     const cleaned = textUpper
@@ -3562,7 +3651,7 @@
       const fechaEmb = normalizeDateValue(pick('fechaembarque', 'embarque', 'etd', 'shippeddate', 'onboard'));
       const credRaw = String(pick('creditodias', 'credito', 'dias', 'days')).replace(/[^0-9]/g, '');
       const fechaVenc = normalizeDateValue(pick('fechavencimiento', 'vencimiento', 'duedate'));
-      const fechaCobroCom = normalizeDateValue(pick('fechacobrocomision', 'fechacobrocom', 'mescobro'));
+      const fechaCobroCom = normalizeFechaCobroCom(pick('fechacobrocomision', 'fechacobrocom', 'mescobro'));
       const estadoComRaw = String(pick('estadocomision', 'estadocom')).trim().toUpperCase();
       const estadoCom = estadoComRaw.includes('COBRAD') ? 'COBRADA' : 'PENDIENTE';
       const contenedor = String(pick('contenedor', 'carga', 'container')).trim();
@@ -3883,7 +3972,7 @@
     if (p.pagos) document.getElementById('factPagos').value = formatNumberDisplay(p.pagos);
     if (p.notaCredito) document.getElementById('factNotaCredito').value = formatNumberDisplay(p.notaCredito);
     if (p.comPct !== undefined) document.getElementById('factComPct').value = Number(p.comPct).toFixed(2);
-    if (p.fechaCobroCom) document.getElementById('factFechaCobroCom').value = p.fechaCobroCom;
+    if (p.fechaCobroCom) document.getElementById('factFechaCobroCom').value = formatFechaCobroComShort(p.fechaCobroCom);
     if (p.fechaEmbarque) document.getElementById('factFechaEmbarque').value = p.fechaEmbarque;
     if (p.credito !== undefined && p.credito !== '') {
       document.getElementById('factCredito').value = p.credito;
@@ -4477,7 +4566,7 @@
       comUsd: document.getElementById('factMultiComToggle').checked
         ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
         : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2)),
-      fechaCobroCom: document.getElementById('factFechaCobroCom').value,
+      fechaCobroCom: normalizeFechaCobroCom(document.getElementById('factFechaCobroCom').value),
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
       credito: creditoRaw !== '' ? parseInt(creditoRaw, 10) : '',
@@ -4681,7 +4770,7 @@
           : 'Comisión (USD)';
       }
     }
-    document.getElementById('factFechaCobroCom').value = f.fechaCobroCom || '';
+    document.getElementById('factFechaCobroCom').value = formatFechaCobroComShort(f.fechaCobroCom || '');
     document.getElementById('factEstadoCom').value = f.estadoCom || 'PENDIENTE';
     document.getElementById('factFechaEmbarque').value = f.fechaEmbarque || f.etd || '';
     document.getElementById('factCredito').value = f.credito !== undefined ? f.credito : '';
@@ -4723,10 +4812,10 @@
     if (!actualmenteCobrada) {
       f.estadoCom = 'COBRADA';
       if (!f.fechaCobroCom) {
-        const hoy = new Date().toISOString().slice(0, 10);
-        const fechaIng = prompt('Confirme o ingrese la Fecha de Comisión (AAAA-MM-DD):', hoy);
+        const hoyShort = formatFechaCobroComShort(new Date().toISOString().slice(0, 10));
+        const fechaIng = prompt('Confirme o ingrese el Mes/Fecha de Comisión (Ej. 27-01):', hoyShort);
         if (fechaIng !== null && fechaIng.trim() !== '') {
-          f.fechaCobroCom = fechaIng.trim();
+          f.fechaCobroCom = normalizeFechaCobroCom(fechaIng.trim());
         }
       }
     } else {
@@ -4738,10 +4827,10 @@
   function editarFechaComision(factId) {
     const f = state.facturas.find(x => x.id === factId);
     if (!f) return;
-    const hoy = new Date().toISOString().slice(0, 10);
-    const fechaIng = prompt('Ingrese la Fecha de Comisión (AAAA-MM-DD):', f.fechaCobroCom || hoy);
+    const hoyShort = formatFechaCobroComShort(new Date().toISOString().slice(0, 10));
+    const fechaIng = prompt('Ingrese el Mes/Fecha de Comisión (Ej. 27-01):', formatFechaCobroComShort(f.fechaCobroCom) || hoyShort);
     if (fechaIng === null) return;
-    f.fechaCobroCom = fechaIng.trim();
+    f.fechaCobroCom = normalizeFechaCobroCom(fechaIng.trim());
     saveState();
   }
 
@@ -4879,12 +4968,27 @@
   }
 
   function renderFacturas() {
+    const expFilter = (document.getElementById('filterFactExportador').value || '').trim().toUpperCase();
+    const cliFilter = (document.getElementById('filterFactCliente').value || '').trim().toUpperCase();
+    const marFilter = (document.getElementById('filterFactMarca').value || '').trim().toUpperCase();
+    const prodFilter = (document.getElementById('filterFactProducto').value || '').trim().toUpperCase();
+    const fccFilter = (document.getElementById('filterFactFechaCobroCom').value || '').trim();
     const q = document.getElementById('filterFactSearch').value.toLowerCase();
     const saldoFilter = document.getElementById('filterFactSaldo').value;
     const tbody = document.getElementById('factTableBody');
     tbody.innerHTML = '';
 
+    let filteredFactCount = 0;
+    let filteredFactTotal = 0;
+    let filteredFactComTotal = 0;
+
     state.facturas.forEach(f => {
+      if (expFilter && (f.exportador || '').trim().toUpperCase() !== expFilter) return;
+      if (cliFilter && (f.cliente || '').trim().toUpperCase() !== cliFilter) return;
+      if (marFilter && (f.marca || '').trim().toUpperCase() !== marFilter) return;
+      if (prodFilter && (f.mercaderia || '').trim().toUpperCase() !== prodFilter) return;
+      const fccShort = formatFechaCobroComShort(f.fechaCobroCom);
+      if (fccFilter && fccShort !== fccFilter) return;
       const conf = state.confirmaciones.find(c => c.id === f.confId);
       const refLabel = conf
         ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
@@ -4978,7 +5082,7 @@
         <td>${f.eta || '-'}</td>
         <td><span class="badge badge-partial">${f.estadoDoc}</span></td>
         <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
-        <td><strong>${f.fechaCobroCom || '-'}</strong></td>
+        <td><strong>${formatFechaCobroComShort(f.fechaCobroCom) || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
           ${vencInfo.status === 'POR_VENCER' ? `<button class="btn btn-warn btn-sm" onclick="abrirAvisoCliente('${f.id}')">✉️ Avisar a Cliente</button>` : ''}
@@ -4988,7 +5092,15 @@
         </td>
       `;
       tbody.appendChild(tr);
+      filteredFactCount++;
+      filteredFactTotal += (Number(f.monto) || 0);
+      filteredFactComTotal += (Number(f.comUsd) || 0);
     });
+
+    const factBadge = document.getElementById('factFilteredSummary');
+    if (factBadge) {
+      factBadge.textContent = `${filteredFactCount} ${filteredFactCount === 1 ? 'factura' : 'facturas'} • Facturado: ${fmtMoney(filteredFactTotal)} • Com.: ${fmtMoney(filteredFactComTotal)}`;
+    }
   }
 
   // --- 3. COMISIONES POR COBRAR POR MES (ENERO A DICIEMBRE) ---
@@ -5035,7 +5147,7 @@
           <td class="num" style="font-weight:700">${fmtMoney(montoFact)}</td>
           <td>${embVal}</td>
           <td>${vencVal}</td>
-          <td>${f.fechaCobroCom || '-'}</td>
+          <td>${formatFechaCobroComShort(f.fechaCobroCom) || '-'}</td>
           <td>${estadoBadge}</td>
           <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
           <td>${btnAccion}</td>
@@ -5098,7 +5210,7 @@
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
-      const dateStr = (f.fechaCobroCom || '').trim();
+      const dateStr = normalizeFechaCobroCom(f.fechaCobroCom);
       if (!dateStr || dateStr.length < 7) return;
       const [yy, mm] = dateStr.slice(0, 7).split('-');
       if (anioFilter !== 'ALL' && yy !== anioFilter) return;
@@ -5211,7 +5323,7 @@
           <td class="num" style="font-weight:700">${fmtMoney(montoFact)}</td>
           <td>${embVal}</td>
           <td><strong>${vencVal}</strong></td>
-          <td>${f.fechaCobroCom || '-'}</td>
+          <td>${formatFechaCobroComShort(f.fechaCobroCom) || '-'}</td>
           <td>${estadoBadge}</td>
           <td class="num">${fmtMoney(baseCom)}</td>
           <td class="num" style="font-weight:700; color:${isFijo ? 'var(--success)' : 'var(--primary-light)'}">${fmtMoney(pagar)}</td>
@@ -5276,7 +5388,7 @@
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
 
-      const dateStr = (f.fechaCobroCom || '').trim();
+      const dateStr = normalizeFechaCobroCom(f.fechaCobroCom);
       if (!dateStr || dateStr.length < 7) return;
       const [yy, mm] = dateStr.slice(0, 7).split('-');
       if (anioFilter !== 'ALL' && yy !== anioFilter) return;
@@ -6087,6 +6199,7 @@
 
   function onChangeConfCascadingFilter(source) {
     populateConfSearchSelects();
+    populateFactSearchSelects();
     renderConfirmaciones();
   }
 
@@ -6101,6 +6214,117 @@
     populateConfSearchSelects();
     renderConfirmaciones();
   }
+
+  function populateFactSearchSelects() {
+    const selExp = document.getElementById('filterFactExportador');
+    const selCli = document.getElementById('filterFactCliente');
+    const selMar = document.getElementById('filterFactMarca');
+    const selProd = document.getElementById('filterFactProducto');
+    const selFcc = document.getElementById('filterFactFechaCobroCom');
+    if (!selExp || !selCli || !selMar || !selProd || !selFcc) return;
+
+    const curExp = selExp.value;
+    const curCli = selCli.value;
+    const curMar = selMar.value;
+    const curProd = selProd.value;
+    const curFcc = selFcc.value;
+
+    // 1. Exportadores
+    const expSet = new Set();
+    state.facturas.forEach(f => {
+      const v = (f.exportador || '').trim().toUpperCase();
+      if (v) expSet.add(v);
+    });
+    selExp.innerHTML = '<option value="">Todos los exportadores</option>';
+    Array.from(expSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selExp.appendChild(opt);
+    });
+    if (curExp && expSet.has(curExp)) selExp.value = curExp;
+
+    // 2. Clientes
+    const afterExp = state.facturas.filter(f => !selExp.value || (f.exportador || '').trim().toUpperCase() === selExp.value);
+    const cliSet = new Set();
+    afterExp.forEach(f => {
+      const v = (f.cliente || '').trim().toUpperCase();
+      if (v) cliSet.add(v);
+    });
+    selCli.innerHTML = '<option value="">Todos los clientes</option>';
+    Array.from(cliSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selCli.appendChild(opt);
+    });
+    if (curCli && cliSet.has(curCli)) selCli.value = curCli;
+
+    // 3. Marcas
+    const afterCli = afterExp.filter(f => !selCli.value || (f.cliente || '').trim().toUpperCase() === selCli.value);
+    const marSet = new Set();
+    afterCli.forEach(f => {
+      const v = (f.marca || '').trim().toUpperCase();
+      if (v) marSet.add(v);
+    });
+    selMar.innerHTML = '<option value="">Todas las marcas</option>';
+    Array.from(marSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selMar.appendChild(opt);
+    });
+    if (curMar && marSet.has(curMar)) selMar.value = curMar;
+
+    // 4. Productos / Mercaderías
+    const afterMar = afterCli.filter(f => !selMar.value || (f.marca || '').trim().toUpperCase() === selMar.value);
+    const prodSet = new Set();
+    afterMar.forEach(f => {
+      const v = (f.mercaderia || '').trim().toUpperCase();
+      if (v) prodSet.add(v);
+    });
+    selProd.innerHTML = '<option value="">Todos los productos</option>';
+    Array.from(prodSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selProd.appendChild(opt);
+    });
+    if (curProd && prodSet.has(curProd)) selProd.value = curProd;
+
+    // 5. Fecha Cobro Com. (formato corto AA-MM, ej. 27-01)
+    const fccSet = new Set();
+    state.facturas.forEach(f => {
+      const v = formatFechaCobroComShort(f.fechaCobroCom);
+      if (v) fccSet.add(v);
+    });
+    selFcc.innerHTML = '<option value="">Todas las fechas</option>';
+    Array.from(fccSet).sort().forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v;
+      opt.textContent = v;
+      selFcc.appendChild(opt);
+    });
+    if (curFcc && fccSet.has(curFcc)) selFcc.value = curFcc;
+  }
+
+  function onChangeFactCascadingFilter(source) {
+    populateFactSearchSelects();
+    renderFacturas();
+  }
+
+  function limpiarFiltrosFacturas() {
+    document.getElementById('filterFactExportador').value = '';
+    document.getElementById('filterFactCliente').value = '';
+    document.getElementById('filterFactMarca').value = '';
+    document.getElementById('filterFactProducto').value = '';
+    document.getElementById('filterFactFechaCobroCom').value = '';
+    document.getElementById('filterFactSaldo').value = '';
+    document.getElementById('filterFactSearch').value = '';
+    populateFactSearchSelects();
+    renderFacturas();
+  }
+
 
   function populateYearSelects() {
     const confYears = new Set(['2025', '2026', '2027']);
@@ -6481,7 +6705,7 @@
           getFacturaSaldo(f),
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0,
-          f.fechaCobroCom || '',
+          formatFechaCobroComShort(f.fechaCobroCom) || '',
           isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
           f.fechaEmbarque || f.etd || '',
           f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
@@ -6738,7 +6962,7 @@
       const cobrada = isFacturaComCobrada(f);
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
-      const dateStr = (f.fechaCobroCom || '').trim();
+      const dateStr = normalizeFechaCobroCom(f.fechaCobroCom);
       if (dateStr.length < 7) return;
       const [yy, mm] = dateStr.slice(0, 7).split('-');
       if (anioFilter !== 'ALL' && yy !== anioFilter) return;
@@ -6791,7 +7015,7 @@
           Number(f.monto) || 0,
           f.fechaEmbarque || f.etd || '',
           f.fechaVencimiento || '',
-          f.fechaCobroCom || '',
+          formatFechaCobroComShort(f.fechaCobroCom) || '',
           isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0
@@ -6851,7 +7075,7 @@
       const cobrada = isFacturaComCobrada(f);
       if (estFilter === 'PENDIENTE' && cobrada) return;
       if (estFilter === 'COBRADA' && !cobrada) return;
-      const dateStr = (f.fechaCobroCom || '').trim();
+      const dateStr = normalizeFechaCobroCom(f.fechaCobroCom);
       if (dateStr.length < 7) return;
       const [yy, mm] = dateStr.slice(0, 7).split('-');
       if (anioFilter !== 'ALL' && yy !== anioFilter) return;
@@ -7158,7 +7382,7 @@
           '',
           0,
           5.00,
-          '2027-04-01',
+          '27-04',
           'PENDIENTE',
           '2026-12-15',
           120,
