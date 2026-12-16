@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=3Mwm9lIBXeXSKoIZ5YAgld89XS5SIaxevx24hhBW8Hm2-zDS3k_TOx0oiqmOd_Y31cwoTEXFAVw__nKndp8p8j2GDgdDftjMFwbZvjyW5j-vzBBQWV32CrJ0Avsq-_xwaU3T2EQyacEuQP4iiAXkOnVjRSqfvL8Mve-VWtrYaxuno27WUPxM8hQTZNI6M1wgih4elYEho6wQmEIlAPiv15z8B76j62dTeMERmxlofnh778B_G7BSNtpecDGWv38PPc0bNJE5JVkAmXmS6w6rBwyJkJhe1C0cg7Gpr1H5RlKJtqG6sZDPImPmmPXbRpYoKg4acyae2lIqHZGwjm-pN-9bS0sITi3rpU5q-VglZfc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCalltUTJNbVkxTnpkaVpHWmhNak0yTURBd05qWXlZelUyT0RFME1UTTJOakF4TXpBM05HUTJPV1V4TmpNNVptVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF81REVDSU1BTEVTLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=1wyNFK-PoeDj-oBUZctlyWMbQw_TJr3CisFbwsYqFIAzD1HjA3j-lYlpGGYRtxz2pWLGuerAXL1740d3EF_frngokbKEDCHBnKOHeXaxqtIIN5_9fFG8rxcMwwIk_0SGvlhrKdNb92aGWyc7mrTKGRnBrs2JrYgI8XUpYBoTtJEHEsnwgR8XT2yFbmgBixSS3SaF_hsWROuyprgVj3c5GNfuk0_yaP0KXJQ0-O8Aj7miAom1t95XZU-wm7ns_7MJJy6scrBZIKYZNG5MAayyoQRmwHwCjj99aoRuCqfAaxJ06M-THkibLxJHAmA7W_VkKQN9AWEYIJFjYBM3r6oMHT-_XpaDHvv-JUCCIU9wnuo" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCa1ltSTJNbU5tTXpObFkyWmlPR1V6TURBd05qWXlZelZoTkRKaFpqRTVaVEExWWpBNU1EZzFOREV4WmpBMVpUWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9TSU5fUENULmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -949,12 +949,17 @@
             <input type="text" inputmode="decimal" class="money-input" id="confMonto" placeholder="Ej. 15,300.20" oninput="onMoneyInput(this, calcConfComision)" onblur="formatMoneyInput(this, calcConfComision)" required>
           </div>
           <div class="form-group">
-            <label>% Comisión</label>
+            <label style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span>% Comisión</span>
+              <span style="font-size:0.72rem; font-weight:700; color:#1e40af; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                <input type="checkbox" id="confSinPctToggle" onchange="toggleConfSinPct()"> Sin % (Monto fijo)
+              </span>
+            </label>
             <input type="text" inputmode="decimal" class="money-input" id="confComPct" value="3.00" oninput="onMoneyInput(this, calcConfComision)" onblur="formatPctInput(this, calcConfComision)">
           </div>
           <div class="form-group">
-            <label>Comisión Est. (USD)</label>
-            <input type="text" class="money-input" id="confComUsd" readonly style="background:#f8fafc; font-weight:700;">
+            <label id="confComUsdLabel">Comisión Est. (USD)</label>
+            <input type="text" inputmode="decimal" class="money-input" id="confComUsd" readonly style="background:#f8fafc; font-weight:700;" oninput="onMoneyInput(this, null)" onblur="formatMoneyInput(this, null)">
           </div>
           <div class="form-group">
             <label>Forma de Pago</label>
@@ -1290,6 +1295,10 @@
                 <input type="checkbox" id="factComDescontarNcToggle" onchange="onToggleComDescontarNc()">
                 Descontar Nota de Crédito de la comisión
               </label>
+              <label style="font-size:0.78rem; font-weight:700; color:#1e3a8a; text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#dbeafe; padding:4px 10px; border-radius:6px; border:1px solid #93c5fd;">
+                <input type="checkbox" id="factSinPctToggle" onchange="toggleFactSinPct()">
+                Sin % (Ingresar monto comisión directo)
+              </label>
               <label style="font-size:0.78rem; font-weight:700; color:var(--primary-light); text-transform:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; background:#eff6ff; padding:4px 10px; border-radius:6px; border:1px solid #bfdbfe;">
                 <input type="checkbox" id="factMultiComToggle" onchange="toggleFactMultiCom()">
                 Dividir en varios % de comisión (Ej. LP 2% y 5%)
@@ -1303,7 +1312,7 @@
             </div>
             <div class="form-group">
               <label id="factComUsdLabel">Comisión (USD)</label>
-              <input type="text" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;">
+              <input type="text" inputmode="decimal" class="money-input" id="factComUsd" readonly style="background:#f8fafc; font-weight:700;" oninput="onMoneyInput(this, null)" onblur="formatMoneyInput(this, null)">
             </div>
           </div>
           <div id="factComMultiBox" style="display:none; grid-column: 1 / -1; background:#f8fafc; border:1px solid #93c5fd; border-radius:8px; padding:12px;">
@@ -4100,7 +4109,36 @@
     alert(`¡Listo! Se importaron ${list.length} registros correctamente.`);
   }
 
+  function toggleConfSinPct() {
+    const sinPct = document.getElementById('confSinPctToggle') && document.getElementById('confSinPctToggle').checked;
+    const pctInp = document.getElementById('confComPct');
+    const usdInp = document.getElementById('confComUsd');
+    const usdLbl = document.getElementById('confComUsdLabel');
+    if (sinPct) {
+      pctInp.value = '';
+      pctInp.placeholder = 'Sin %';
+      pctInp.disabled = true;
+      pctInp.style.background = '#f1f5f9';
+      usdInp.readOnly = false;
+      usdInp.style.background = '#f0fdf4';
+      usdInp.style.color = '#166534';
+      if (usdLbl) usdLbl.textContent = 'Comisión Est. (USD — Monto Directo)';
+      usdInp.focus();
+    } else {
+      pctInp.disabled = false;
+      pctInp.placeholder = '';
+      pctInp.style.background = '#ffffff';
+      if (!pctInp.value.trim()) pctInp.value = '3.00';
+      usdInp.readOnly = true;
+      usdInp.style.background = '#f8fafc';
+      usdInp.style.color = 'var(--text)';
+      if (usdLbl) usdLbl.textContent = 'Comisión Est. (USD)';
+      calcConfComision();
+    }
+  }
+
   function calcConfComision() {
+    if (document.getElementById('confSinPctToggle') && document.getElementById('confSinPctToggle').checked) return;
     const monto = parseMoney(document.getElementById('confMonto').value);
     const pct = parseMoney(document.getElementById('confComPct').value);
     document.getElementById('confComUsd').value = formatNumberDisplay(monto * (pct / 100));
@@ -4110,7 +4148,11 @@
     e.preventDefault();
     const editId = document.getElementById('confEditId').value;
     const monto = parseMoney(document.getElementById('confMonto').value);
-    const comPct = parseMoney(document.getElementById('confComPct').value);
+    const confSinPct = document.getElementById('confSinPctToggle') && document.getElementById('confSinPctToggle').checked;
+    const comPct = confSinPct ? 0 : parseMoney(document.getElementById('confComPct').value);
+    const comUsdVal = confSinPct
+      ? parseFloat(parseMoney(document.getElementById('confComUsd').value).toFixed(2))
+      : parseFloat((monto * (comPct / 100)).toFixed(2));
     const codigoAU = getSelectedCodigoAU('conf');
 
     const confMoneda = document.getElementById('confMoneda').value;
@@ -4136,8 +4178,9 @@
       montoJpy: confMontoJpy,
       tipoCambio: confTipoCambio,
       monto: monto,
+      sinPct: confSinPct,
       comPct: comPct,
-      comUsd: parseFloat((monto * (comPct / 100)).toFixed(2)),
+      comUsd: comUsdVal,
       pago: document.getElementById('confPago').value.trim(),
       vendedor: document.getElementById('confVendedor').value.trim().toUpperCase(),
       etd: document.getElementById('confETD').value,
@@ -4165,6 +4208,10 @@
   function resetConfForm(preserveStagedFile = false) {
     document.getElementById('confForm').reset();
     document.getElementById('confEditId').value = '';
+    if (document.getElementById('confSinPctToggle')) {
+      document.getElementById('confSinPctToggle').checked = false;
+      toggleConfSinPct();
+    }
     document.getElementById('confComPct').value = '3.00';
     document.getElementById('confMoneda').value = 'USD';
     toggleMonedaFields('conf');
@@ -4194,7 +4241,14 @@
     document.getElementById('confTipoCambio').value = c.tipoCambio || '';
     toggleMonedaFields('conf');
     document.getElementById('confMonto').value = formatNumberDisplay(c.monto);
-    document.getElementById('confComPct').value = formatPctDisplay(c.comPct !== undefined ? Number(c.comPct) : 3.00);
+    const isConfSinPct = Boolean(c.sinPct) || (Number(c.comPct) === 0 && Number(c.comUsd) > 0);
+    if (document.getElementById('confSinPctToggle')) {
+      document.getElementById('confSinPctToggle').checked = isConfSinPct;
+      toggleConfSinPct();
+    }
+    if (!isConfSinPct) {
+      document.getElementById('confComPct').value = formatPctDisplay(c.comPct !== undefined ? Number(c.comPct) : 3.00);
+    }
     document.getElementById('confComUsd').value = formatNumberDisplay(getConfComUsd(c));
     document.getElementById('confPago').value = c.pago;
     document.getElementById('confVendedor').value = c.vendedor;
@@ -4330,8 +4384,46 @@
     }
   }
 
+  function toggleFactSinPct() {
+    const sinPct = document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked;
+    const multiToggle = document.getElementById('factMultiComToggle');
+    const pctInp = document.getElementById('factComPct');
+    const usdInp = document.getElementById('factComUsd');
+    const usdLbl = document.getElementById('factComUsdLabel');
+    if (sinPct) {
+      if (multiToggle && multiToggle.checked) {
+        multiToggle.checked = false;
+        document.getElementById('factComSingleRow').style.display = 'grid';
+        document.getElementById('factComMultiBox').style.display = 'none';
+      }
+      pctInp.value = '';
+      pctInp.placeholder = 'Sin %';
+      pctInp.disabled = true;
+      pctInp.style.background = '#f1f5f9';
+      usdInp.readOnly = false;
+      usdInp.style.background = '#f0fdf4';
+      usdInp.style.color = '#166534';
+      if (usdLbl) usdLbl.textContent = 'Comisión (USD — Monto Directo)';
+      usdInp.focus();
+    } else {
+      pctInp.disabled = false;
+      pctInp.placeholder = '';
+      pctInp.style.background = '#ffffff';
+      if (!pctInp.value.trim()) pctInp.value = '3.00';
+      usdInp.readOnly = true;
+      usdInp.style.background = '#f8fafc';
+      usdInp.style.color = 'var(--text)';
+      if (usdLbl) usdLbl.textContent = 'Comisión (USD)';
+      calcComision();
+    }
+  }
+
   function toggleFactMultiCom(keepExisting = false) {
     const isMulti = document.getElementById('factMultiComToggle').checked;
+    if (isMulti && document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked) {
+      document.getElementById('factSinPctToggle').checked = false;
+      toggleFactSinPct();
+    }
     document.getElementById('factComSingleRow').style.display = isMulti ? 'none' : 'grid';
     document.getElementById('factComMultiBox').style.display = isMulti ? 'block' : 'none';
     if (isMulti) {
@@ -4433,6 +4525,7 @@
   }
 
   function calcComision() {
+    if (document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked) return;
     const baseNeta = getFactBaseComisionable();
     const isMulti = document.getElementById('factMultiComToggle') && document.getElementById('factMultiComToggle').checked;
     if (isMulti) {
@@ -4586,15 +4679,22 @@
             comUsd: parseFloat(((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100)).toFixed(2))
           }))
         : [],
-      comPct: document.getElementById('factMultiComToggle').checked
-        ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(5)) : 0)
-        : comPct,
-      comPctLabel: document.getElementById('factMultiComToggle').checked
-        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${formatPctDisplay(t.pct).replace(/\.00$/, '')}%`).join(' + ')
-        : '',
-      comUsd: document.getElementById('factMultiComToggle').checked
+      sinPct: Boolean(document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked),
+      comPct: (document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked)
+        ? 0
+        : (document.getElementById('factMultiComToggle').checked
+          ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(5)) : 0)
+          : comPct),
+      comPctLabel: (document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked)
+        ? 'Monto directo'
+        : (document.getElementById('factMultiComToggle').checked
+          ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${formatPctDisplay(t.pct).replace(/\.00$/, '')}%`).join(' + ')
+          : ''),
+      comUsd: (document.getElementById('factSinPctToggle') && document.getElementById('factSinPctToggle').checked)
         ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
-        : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2)),
+        : (document.getElementById('factMultiComToggle').checked
+          ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
+          : parseFloat((getFactBaseComisionable() * (comPct / 100)).toFixed(2))),
       fechaCobroCom: normalizeFechaCobroCom(document.getElementById('factFechaCobroCom').value),
       estadoCom: document.getElementById('factEstadoCom').value,
       fechaEmbarque: document.getElementById('factFechaEmbarque').value,
@@ -4628,6 +4728,10 @@
     factComTiersState = [];
     if (document.getElementById('factComDescontarNcToggle')) {
       document.getElementById('factComDescontarNcToggle').checked = false;
+    }
+    if (document.getElementById('factSinPctToggle')) {
+      document.getElementById('factSinPctToggle').checked = false;
+      toggleFactSinPct();
     }
     if (document.getElementById('factMultiComToggle')) {
       document.getElementById('factMultiComToggle').checked = false;
@@ -4782,11 +4886,29 @@
     if (document.getElementById('factComDescontarNcToggle')) {
       document.getElementById('factComDescontarNcToggle').checked = inferredDescontarNc;
     }
-    if (Array.isArray(f.comTiers) && f.comTiers.length > 0) {
+    const isFactSinPct = Boolean(f.sinPct) || f.comPctLabel === 'Monto directo' || (Number(f.comPct) === 0 && Number(f.comUsd) > 0 && (!Array.isArray(f.comTiers) || f.comTiers.length === 0));
+    if (isFactSinPct) {
+      factComTiersState = [];
+      document.getElementById('factMultiComToggle').checked = false;
+      toggleFactMultiCom(false);
+      if (document.getElementById('factSinPctToggle')) {
+        document.getElementById('factSinPctToggle').checked = true;
+        toggleFactSinPct();
+      }
+      document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
+    } else if (Array.isArray(f.comTiers) && f.comTiers.length > 0) {
+      if (document.getElementById('factSinPctToggle')) {
+        document.getElementById('factSinPctToggle').checked = false;
+        toggleFactSinPct();
+      }
       factComTiersState = f.comTiers.map(t => ({ baseUsd: Number(t.baseUsd) || 0, pct: Number(t.pct) || 0 }));
       document.getElementById('factMultiComToggle').checked = true;
       toggleFactMultiCom(true);
     } else {
+      if (document.getElementById('factSinPctToggle')) {
+        document.getElementById('factSinPctToggle').checked = false;
+        toggleFactSinPct();
+      }
       factComTiersState = [];
       document.getElementById('factMultiComToggle').checked = false;
       toggleFactMultiCom(false);
@@ -4978,7 +5100,7 @@
         <td><span class="badge" style="background:#e2e8f0">${c.codigoAU}</span></td>
         <td>${c.marca} — ${c.mercaderia}</td>
         <td class="num">${fmtMoney(c.monto)}${(c.moneda === 'JPY' && c.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(c.montoJpy).toLocaleString('en-US')} (TC: ${c.tipoCambio})</div>` : ''}</td>
-        <td class="num">${formatPctDisplay(comPct)}%</td>
+        <td class="num">${(c.sinPct || (comPct === 0 && comUsd > 0)) ? "Sin %" : (formatPctDisplay(comPct) + "%")}</td>
         <td class="num" style="color:var(--primary-light)">${fmtMoney(comUsd)}</td>
         <td class="num" style="color:var(--success)">${fmtMoney(facturado)}</td>
         <td class="num" style="font-weight:700">${fmtMoney(Math.max(0, saldo))}</td>
@@ -7604,7 +7726,7 @@
       const baseNeto = f.comDescontarNc
         ? Math.max(0, (Number(f.monto) || 0) - (Number(f.notaCredito) || 0))
         : (Number(f.monto) || 0);
-      const pctLabel = f.comPctLabel || (formatPctDisplay(f.comPct) + '%');
+      const pctLabel = (f.sinPct || f.comPctLabel === 'Monto directo') ? '—' : (f.comPctLabel || (formatPctDisplay(f.comPct) + '%'));
       const comUsd = Number(f.comUsd) || 0;
       return {
         item: idx + 1,
