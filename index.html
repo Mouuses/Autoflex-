@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=2DV1tzRIRc9rjOk_PjfU722RIotRzZC0qAOBG7q1_rI6QAv0rkMFNdpvbFKCMz4_C6ApqgFcfxvGV_X0n42vxW7LGOKzMo4R-1nYXdAtgY3KVRNFdD5nR3HQjlWoS2jMyzhm_pesz398i3jxCL6q8litg-6WhmYZjbPlSPKoLNMyH4YFxWcAHPrCZiPLl4z5ASM55oe_STeVmYoYvURwZf_rYo0JuKFaVixV2RaxSTiIMXX2Odg4-nP2LVVXG3Pu-9A3ZhiITLj5_Ay4WgQRnWVwS8gjy5W8VSwNB_5q3xY66ANB164I2h2-6M0ZncAusTsUrvI2Xkcd7drAgtH4Uamw9LoHGJSZAhG1nfQlbNk" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBeVl6SmlaRE14TkdObE5tRTFOREZrTURBd05qWXlZelJrTVRjNU9XVTNNREE0T0RSaU9ERmhOVE15WWpBME1EWVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9GSU5BTC5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=m-zULBaiX7EDF08nEzXxQUKBKv2NMA7fBJe5l16tyoRMdmP6wzGbhzIYGBJVL_dcLB1pv0dy5vrT_NiV1uwWWH1-DGMY9nWbUudPHOdLXnMOIBcCFSEfX-5ViZD7QBPiZywLFIA3NOlzdtbjGSDH0BKUxh-O-JT6vg2yIBLmKqoSvPGGVivZ-KsGUsBoxFaNk71sphJdFZy9-5KSX7c31ygOiEoGvyGiQ_74jC7uaWa4ob3kxnid5q5JaIX2PkOCtye0qloc8bSFmHb84rD-rKyjSWummlcUfchom7CeVnP4qrWUdmP6iInDxooEQcpNrcTP_P97gTTbc_FnOo07sdxfUXEeGA4gcH_VMbTZTjM" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBME1USTJaVFF4WVRVeVptUTNZamhrTURBd05qWXlZelJtTUdWaVltWTRZakExWWpCaVpETTBZVEV4TlRNME16UVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9DT1JSRUdJRE8uaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -8175,6 +8175,34 @@
     window.onload = function() { setTimeout(function() { window.print(); }, 350); };
   <\/script>
 
+</body>
+</html>`);
+    printWin.document.close();
+  }
+
+</script>
+<!-- MODAL AVISAR A CLIENTE -->
+<div id="avisoClienteModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalAviso()">
+  <div class="modal-box">
+    <h3 id="avisoModalTitle">Aviso de Vencimiento de Factura</h3>
+    <p id="avisoModalSub">Texto listo para copiar o enviar por email al cliente:</p>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>Asunto del Correo</label>
+      <input type="text" id="avisoEmailSubject" readonly style="background:#f8fafc; font-weight:600;">
+    </div>
+    <div class="form-group">
+      <label>Mensaje para el Cliente</label>
+      <textarea id="avisoEmailBody"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger btn-sm" onclick="cerrarModalAviso()">Cerrar</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnCopiarAviso" onclick="copiarTextoAviso()">📋 Copiar Texto</button>
+      <a id="btnAbrirMailto" href="#" class="btn btn-success btn-sm" style="text-decoration:none;">✉️ Abrir en Correo</a>
+    </div>
+  </div>
+</div>
+
+
 <!-- MODAL CREAR FACTURA DE COMISIÓN -->
 <div id="facturaComisionModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalFacturaComision()">
   <div class="modal-box" style="max-width:960px; width:100%; max-height:92vh; overflow-y:auto;">
@@ -8253,33 +8281,6 @@
         <button type="button" class="btn btn-success" onclick="descargarFacturaComisionExcel()">📊 Descargar Excel (.xlsx)</button>
         <button type="button" class="btn btn-primary" onclick="descargarFacturaComisionPDF()">📄 Descargar PDF</button>
       </div>
-    </div>
-  </div>
-</div>
-
-</body>
-</html>`);
-    printWin.document.close();
-  }
-
-</script>
-<!-- MODAL AVISAR A CLIENTE -->
-<div id="avisoClienteModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalAviso()">
-  <div class="modal-box">
-    <h3 id="avisoModalTitle">Aviso de Vencimiento de Factura</h3>
-    <p id="avisoModalSub">Texto listo para copiar o enviar por email al cliente:</p>
-    <div class="form-group" style="margin-bottom:10px;">
-      <label>Asunto del Correo</label>
-      <input type="text" id="avisoEmailSubject" readonly style="background:#f8fafc; font-weight:600;">
-    </div>
-    <div class="form-group">
-      <label>Mensaje para el Cliente</label>
-      <textarea id="avisoEmailBody"></textarea>
-    </div>
-    <div class="modal-actions">
-      <button type="button" class="btn btn-danger btn-sm" onclick="cerrarModalAviso()">Cerrar</button>
-      <button type="button" class="btn btn-primary btn-sm" id="btnCopiarAviso" onclick="copiarTextoAviso()">📋 Copiar Texto</button>
-      <a id="btnAbrirMailto" href="#" class="btn btn-success btn-sm" style="text-decoration:none;">✉️ Abrir en Correo</a>
     </div>
   </div>
 </div>
