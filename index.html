@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=m-zULBaiX7EDF08nEzXxQUKBKv2NMA7fBJe5l16tyoRMdmP6wzGbhzIYGBJVL_dcLB1pv0dy5vrT_NiV1uwWWH1-DGMY9nWbUudPHOdLXnMOIBcCFSEfX-5ViZD7QBPiZywLFIA3NOlzdtbjGSDH0BKUxh-O-JT6vg2yIBLmKqoSvPGGVivZ-KsGUsBoxFaNk71sphJdFZy9-5KSX7c31ygOiEoGvyGiQ_74jC7uaWa4ob3kxnid5q5JaIX2PkOCtye0qloc8bSFmHb84rD-rKyjSWummlcUfchom7CeVnP4qrWUdmP6iInDxooEQcpNrcTP_P97gTTbc_FnOo07sdxfUXEeGA4gcH_VMbTZTjM" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBME1USTJaVFF4WVRVeVptUTNZamhrTURBd05qWXlZelJtTUdWaVltWTRZakExWWpCaVpETTBZVEV4TlRNME16UVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9DT1JSRUdJRE8uaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=3Mwm9lIBXeXSKoIZ5YAgld89XS5SIaxevx24hhBW8Hm2-zDS3k_TOx0oiqmOd_Y31cwoTEXFAVw__nKndp8p8j2GDgdDftjMFwbZvjyW5j-vzBBQWV32CrJ0Avsq-_xwaU3T2EQyacEuQP4iiAXkOnVjRSqfvL8Mve-VWtrYaxuno27WUPxM8hQTZNI6M1wgih4elYEho6wQmEIlAPiv15z8B76j62dTeMERmxlofnh778B_G7BSNtpecDGWv38PPc0bNJE5JVkAmXmS6w6rBwyJkJhe1C0cg7Gpr1H5RlKJtqG6sZDPImPmmPXbRpYoKg4acyae2lIqHZGwjm-pN-9bS0sITi3rpU5q-VglZfc" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCalltUTJNbVkxTnpkaVpHWmhNak0yTURBd05qWXlZelUyT0RFME1UTTJOakF4TXpBM05HUTJPV1V4TmpNNVptVVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF81REVDSU1BTEVTLmh0bWwmb3BpPTEwMzEzNTA1MCZhdXRodXNlcj0x"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -2242,9 +2242,19 @@
     if (callback) callback();
   }
 
+
+  function formatPctDisplay(val) {
+    const num = Number(val) || 0;
+    const rounded = parseFloat(num.toFixed(5));
+    const str = String(rounded);
+    if (!str.includes('.')) return rounded.toFixed(2);
+    const decPart = str.split('.')[1];
+    return decPart.length < 2 ? rounded.toFixed(2) : str;
+  }
+
   function formatPctInput(el, callback) {
     const val = parseMoney(el.value);
-    el.value = val.toFixed(2);
+    el.value = formatPctDisplay(val);
     if (callback) callback();
   }
 
@@ -3610,7 +3620,7 @@
     const fechaVal = normalizeDateValue(pick('fechaconfirmacion', 'fechafactura', 'fecha', 'invoicedate', 'date'));
     const pctRaw = pick('comisionpct', 'pctcom', 'comision', 'porcentaje', 'pct');
     let comPct = pctRaw !== '' ? parseFloat(String(pctRaw).replace('%', '').replace(',', '.')) : 0;
-    if (comPct > 0 && comPct < 1) comPct = parseFloat((comPct * 100).toFixed(2));
+    if (comPct > 0 && comPct < 1) comPct = parseFloat((comPct * 100).toFixed(5));
 
     const monedaRaw = String(pick('moneda', 'currency')).trim().toUpperCase();
     const montoJpyVal = parseSmartNumber(pick('montoyenes', 'montojpy', 'yenes', 'jpy'));
@@ -3948,7 +3958,7 @@
       toggleMonedaFields('conf');
       if (p.monto) document.getElementById('confMonto').value = formatNumberDisplay(p.monto);
     }
-    if (p.comPct !== undefined) document.getElementById('confComPct').value = Number(p.comPct).toFixed(2);
+    if (p.comPct !== undefined) document.getElementById('confComPct').value = formatPctDisplay(p.comPct);
     if (p.pago) document.getElementById('confPago').value = p.pago;
     if (p.vendedor) document.getElementById('confVendedor').value = p.vendedor;
     if (p.etd) document.getElementById('confETD').value = p.etd;
@@ -3986,7 +3996,7 @@
     if (p.anticipo) document.getElementById('factAnticipo').value = formatNumberDisplay(p.anticipo);
     if (p.pagos) document.getElementById('factPagos').value = formatNumberDisplay(p.pagos);
     if (p.notaCredito) document.getElementById('factNotaCredito').value = formatNumberDisplay(p.notaCredito);
-    if (p.comPct !== undefined) document.getElementById('factComPct').value = Number(p.comPct).toFixed(2);
+    if (p.comPct !== undefined) document.getElementById('factComPct').value = formatPctDisplay(p.comPct);
     if (p.fechaCobroCom) document.getElementById('factFechaCobroCom').value = formatFechaCobroComShort(p.fechaCobroCom);
     if (p.fechaEmbarque) document.getElementById('factFechaEmbarque').value = p.fechaEmbarque;
     if (p.credito !== undefined && p.credito !== '') {
@@ -4184,7 +4194,7 @@
     document.getElementById('confTipoCambio').value = c.tipoCambio || '';
     toggleMonedaFields('conf');
     document.getElementById('confMonto').value = formatNumberDisplay(c.monto);
-    document.getElementById('confComPct').value = (c.comPct !== undefined ? Number(c.comPct) : 3.00).toFixed(2);
+    document.getElementById('confComPct').value = formatPctDisplay(c.comPct !== undefined ? Number(c.comPct) : 3.00);
     document.getElementById('confComUsd').value = formatNumberDisplay(getConfComUsd(c));
     document.getElementById('confPago').value = c.pago;
     document.getElementById('confVendedor').value = c.vendedor;
@@ -4227,7 +4237,7 @@
       document.getElementById('factMarca').value = c.marca;
       document.getElementById('factMercaderia').value = c.mercaderia;
       document.getElementById('factExportador').value = c.exportador;
-      document.getElementById('factComPct').value = (c.comPct !== undefined ? Number(c.comPct) : 3.00).toFixed(2);
+      document.getElementById('factComPct').value = formatPctDisplay(c.comPct !== undefined ? Number(c.comPct) : 3.00);
       const facturado = getFacturadoPorConf(c.id);
       const saldo = Math.max(0, c.monto - facturado);
       document.getElementById('factMonto').value = formatNumberDisplay(saldo);
@@ -4374,7 +4384,7 @@
   function formatFactComTierBlur(idx, field, el) {
     const val = parseMoney(el.value);
     if (factComTiersState[idx]) factComTiersState[idx][field] = val;
-    el.value = field === 'pct' ? val.toFixed(2) : formatNumberDisplay(val);
+    el.value = field === 'pct' ? formatPctDisplay(val) : formatNumberDisplay(val);
     updateFactComTiersCalculated(idx);
   }
 
@@ -4406,7 +4416,7 @@
         </div>
         <div class="form-group">
           <label style="font-size:0.72rem;">% Comisión</label>
-          <input type="text" inputmode="decimal" class="money-input" value="${(Number(t.pct) || 0).toFixed(2)}" placeholder="5.00"
+          <input type="text" inputmode="decimal" class="money-input" value="${formatPctDisplay(t.pct)}" placeholder="5.00"
                  oninput="onFactComTierInput(${idx}, 'pct', this)"
                  onblur="formatFactComTierBlur(${idx}, 'pct', this)">
         </div>
@@ -4436,7 +4446,7 @@
       });
       document.getElementById('factComUsd').value = formatNumberDisplay(sumCom);
       const effPct = baseNeta > 0 ? ((sumCom / baseNeta) * 100) : 0;
-      document.getElementById('factComPct').value = effPct.toFixed(2);
+      document.getElementById('factComPct').value = formatPctDisplay(effPct);
       const descontarNc = document.getElementById('factComDescontarNcToggle') && document.getElementById('factComDescontarNcToggle').checked;
       const baseLabel = descontarNc ? 'Neto (Fact. - NC)' : 'Factura';
       const sumEl = document.getElementById('factComMultiSummary');
@@ -4572,15 +4582,15 @@
       comTiers: document.getElementById('factMultiComToggle').checked
         ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0 || (Number(t.pct) || 0) > 0).map(t => ({
             baseUsd: parseFloat((Number(t.baseUsd) || 0).toFixed(2)),
-            pct: parseFloat((Number(t.pct) || 0).toFixed(2)),
+            pct: parseFloat((Number(t.pct) || 0).toFixed(5)),
             comUsd: parseFloat(((Number(t.baseUsd) || 0) * ((Number(t.pct) || 0) / 100)).toFixed(2))
           }))
         : [],
       comPct: document.getElementById('factMultiComToggle').checked
-        ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(2)) : 0)
+        ? (getFactBaseComisionable() > 0 ? parseFloat(((parseMoney(document.getElementById('factComUsd').value) / getFactBaseComisionable()) * 100).toFixed(5)) : 0)
         : comPct,
       comPctLabel: document.getElementById('factMultiComToggle').checked
-        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${Number(t.pct).toFixed(2).replace(/\.00$/, '')}%`).join(' + ')
+        ? factComTiersState.filter(t => (Number(t.baseUsd) || 0) > 0).map(t => `${formatPctDisplay(t.pct).replace(/\.00$/, '')}%`).join(' + ')
         : '',
       comUsd: document.getElementById('factMultiComToggle').checked
         ? parseFloat(parseMoney(document.getElementById('factComUsd').value).toFixed(2))
@@ -4780,7 +4790,7 @@
       factComTiersState = [];
       document.getElementById('factMultiComToggle').checked = false;
       toggleFactMultiCom(false);
-      document.getElementById('factComPct').value = (Number(f.comPct) || 0).toFixed(2);
+      document.getElementById('factComPct').value = formatPctDisplay(f.comPct);
       document.getElementById('factComUsd').value = formatNumberDisplay(f.comUsd);
       const lbl = document.getElementById('factComUsdLabel');
       if (lbl) {
@@ -4968,7 +4978,7 @@
         <td><span class="badge" style="background:#e2e8f0">${c.codigoAU}</span></td>
         <td>${c.marca} — ${c.mercaderia}</td>
         <td class="num">${fmtMoney(c.monto)}${(c.moneda === 'JPY' && c.montoJpy) ? `<div style="font-size:0.72rem; color:var(--muted);">¥${Math.round(c.montoJpy).toLocaleString('en-US')} (TC: ${c.tipoCambio})</div>` : ''}</td>
-        <td class="num">${comPct.toFixed(2)}%</td>
+        <td class="num">${formatPctDisplay(comPct)}%</td>
         <td class="num" style="color:var(--primary-light)">${fmtMoney(comUsd)}</td>
         <td class="num" style="color:var(--success)">${fmtMoney(facturado)}</td>
         <td class="num" style="font-weight:700">${fmtMoney(Math.max(0, saldo))}</td>
@@ -5143,7 +5153,7 @@
         <td>${f.bl || '-'} / ${f.contenedor || '-'}</td>
         <td>${f.eta || '-'}</td>
         <td><span class="badge badge-partial">${f.estadoDoc}</span></td>
-        <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
+        <td class="num">${fmtMoney(f.comUsd)} (${f.comPctLabel || (formatPctDisplay(f.comPct) + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.71rem; color:var(--muted);">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
         <td><strong>${formatFechaCobroComShort(f.fechaCobroCom) || '-'}</strong></td>
         <td>${estadoComBadge}</td>
         <td>
@@ -5212,7 +5222,7 @@
           <td>${vencVal}</td>
           <td>${formatFechaCobroComShort(f.fechaCobroCom) || '-'}</td>
           <td>${estadoBadge}</td>
-          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (f.comPct + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
+          <td class="num" style="color:var(--primary-light); font-weight:700">${fmtMoney(comVal)} (${f.comPctLabel || (formatPctDisplay(f.comPct) + '%')})${(Array.isArray(f.comTiers) && f.comTiers.length > 0) ? `<div style="font-size:0.7rem; color:var(--muted); font-weight:400;">${f.comTiers.map(t => `${fmtMoney(t.baseUsd)} × ${t.pct}%`).join(' | ')}</div>` : ''}</td>
           <td>${btnAccion}</td>
         </tr>
       `;
@@ -6527,7 +6537,7 @@
       });
       pctColIndices.forEach(cIdx => {
         const ref = XLSX.utils.encode_cell({ r, c: cIdx });
-        if (ws[ref]) ws[ref].z = '0.00"%"';
+        if (ws[ref]) ws[ref].z = '0.00###"%"';
       });
     }
 
@@ -7594,7 +7604,7 @@
       const baseNeto = f.comDescontarNc
         ? Math.max(0, (Number(f.monto) || 0) - (Number(f.notaCredito) || 0))
         : (Number(f.monto) || 0);
-      const pctLabel = f.comPctLabel || ((Number(f.comPct) || 0).toFixed(2) + '%');
+      const pctLabel = f.comPctLabel || (formatPctDisplay(f.comPct) + '%');
       const comUsd = Number(f.comUsd) || 0;
       return {
         item: idx + 1,
