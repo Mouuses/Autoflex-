@@ -7,8 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AUTOFLEX">
   <title>Gestor - Confirmaciones y Facturas - AUTOFLEX S.A.</title>
-  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=CISlHNHlKQPoyKK5T80W9d-arZiWidJSlRYd5Mrf6YnliFaU6ZLZj5Ed2c8OPEzB_CoZAhpW9vE_KsVJAD3JyT4Pao0cMEaHCtsFr1a7cZJEmm9Eyo7buBvGrHSsjL1OLXJRx2n6gK0xpbcEWPZY8g-q1nSSffm27KDD6t_6AHoODx2fZv9YKz25u7zHh9yq7hlLfnallsFsm7K9uB6mf4xfczfzGTx8m9cPdyQTcXKtyFSD08Rsj_Sr2uUK0vJf1ibsMPpamXjjEz4MNsOGfx6G6-CunY0yXGicZgCZDGGBEB7ABDpGPrxYIjmDUqC7DPM2m97Q-9nKm7xUSm8Fa-Ii4mj4dzYl2HgNOtfuY88" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBM09USmhPVFF3Tmpaall6STJZVE0wTURBd05qWXlZelEwWmpNeE1qa3hZekE0T0RRNVpqSmtNVFl3WldVMU5USVNDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9BQ1RVQUxJWkFETy5odG1sJm9waT0xMDMxMzUwNTAmYXV0aHVzZXI9MQ"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=7-Mw81Uv1Fo6gQX19EcvwyCJDE1HGrsJbrKpUnETDWeDFdJjk_6hzBghIFiATtjH-0t1v5fmVp400hMiYApOT-P8_NYvtye51j8M2_mEtwH-R1PkNY9ty9j5WEsLMcz1kL373ZW6Ubf_Fu_gzUAXpNJLT3hEbxyoRQza8LkvDkoQKjD-8yB1qb7yDugbpfp0pWo7GZfYkTfhrT2LyBqWcCsDacCiGSV8VvLef8iYblsn7hQVSKHJJKja1UooHGOF38_ehn93vRU4G6eQvye9wlmJQVhIOtTnK0z4WMNQhhdAers7gjMZsKffMf42SWNyNWL7ijlnLp1TH95sKBTs6s9WITP9_bAsR7g7x-lwyyQ" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24tcnQudXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBMk16UXdaV00wT1RVMU1HWXdZVEZsTURBd05qWXlZelJpTXpReFpETm1PVEF4TXpBM05Ua3laV013WVdFMFpEa1NDeElIRUl2YWhvZm9HaGdCJmZpbGVuYW1lPUdFU1RPUl9BVVRPRkxFWF9QUk9URUdJRE8uaHRtbCZvcGk9MTAzMTM1MDUwJmF1dGh1c2VyPTE"/><script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>if (!window.XLSX) { document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>'); }</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -794,9 +795,9 @@
       Cargar JSON
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
     </label>
-    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
-    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las facturas" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
-    <button class="btn btn-sm" style="background:#991b1b; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones y facturas" onclick="vaciarTodo()">🗑️ Vaciar Todo</button>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones" onclick="vaciarConfirmaciones()">🔒 Vaciar Confirmaciones</button>
+    <button class="btn btn-sm" style="background:#dc2626; color:white; border:1px solid #fca5a5;" title="Eliminar todas las facturas" onclick="vaciarFacturas()">🔒 Vaciar Facturas</button>
+    <button class="btn btn-sm" style="background:#991b1b; color:white; border:1px solid #fca5a5;" title="Eliminar todas las confirmaciones y facturas" onclick="vaciarTodo()">🔒 Vaciar Todo</button>
     <button class="btn btn-outline btn-sm" title="Cambiar contraseña de acceso" onclick="cambiarPasswordAcceso()">🔑 Cambiar Clave</button>
     <button class="btn btn-outline btn-sm" id="btnLockProtected" title="Bloquear Facturas y Comisiones" onclick="bloquearGestor()">🔒 Bloquear Fact./Com.</button>
   </div>
@@ -982,7 +983,7 @@
     <div class="card">
       <h2>
         <span>Listado de Confirmaciones</span>
-        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarConfirmaciones()">🗑️ Vaciar Confirmaciones</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarConfirmaciones()">🔒 Vaciar Confirmaciones</button>
       </h2>
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1326,8 +1327,9 @@
           <div class="form-group">
             <label>Estado Comisión</label>
             <select id="factEstadoCom">
-              <option value="PENDIENTE">Pendiente por Cobrar</option>
-              <option value="COBRADA">Ya Cobrada</option>
+              <option value="POR_ENVIAR">Por enviar</option>
+              <option value="PENDIENTE">Por Cobrar</option>
+              <option value="COBRADA">Cobrada</option>
             </select>
           </div>
           <div class="form-group">
@@ -1374,13 +1376,14 @@
     <div class="card">
       <h2>
         <span>Listado de Facturas Emitidas</span>
-        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🗑️ Vaciar Facturas</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="vaciarFacturas()">🔒 Vaciar Facturas</button>
       </h2>
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span style="font-size:0.8rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.3px;">🔍 Filtros de Búsqueda de Facturas</span>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span id="factFilteredSummary" style="font-size:0.82rem; font-weight:700; color:#166534; background:#dcfce7; padding:4px 10px; border-radius:999px;">0 facturas • Total: $0.00</span>
+            <button type="button" id="btnCrearFacturaComision" class="btn btn-primary btn-sm" style="padding:5px 12px; min-height:30px; font-size:0.78rem; box-shadow:0 2px 6px rgba(30,58,138,0.25);" onclick="abrirModalFacturaComision()">🧾 Crear Factura de Comisión</button>
             <button type="button" class="btn btn-sm" style="background:#e2e8f0; color:#334155; padding:5px 10px; min-height:30px; font-size:0.78rem;" onclick="limpiarFiltrosFacturas()">✕ Limpiar Filtros</button>
           </div>
         </div>
@@ -1416,6 +1419,15 @@
             </select>
           </div>
           <div class="form-group">
+            <label style="font-size:0.74rem; color:var(--primary);">6. Estado Comisión</label>
+            <select id="filterFactEstadoCom" onchange="renderFacturas()">
+              <option value="">Todos los estados com.</option>
+              <option value="POR_ENVIAR">📤 Por enviar</option>
+              <option value="PENDIENTE">⏳ Por Cobrar</option>
+              <option value="COBRADA">✅ Cobrada</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label style="font-size:0.74rem;">Estado Cartera</label>
             <select id="filterFactSaldo" onchange="renderFacturas()">
               <option value="">Todas las facturas</option>
@@ -1425,9 +1437,9 @@
               <option value="PAGADA">Saldadas / Pagadas ($0.00)</option>
             </select>
           </div>
-          <div class="form-group" style="grid-column: span 2;">
-            <label style="font-size:0.74rem;">Búsqueda Rápida (N.º Factura, Orden, Vendedor, BL...)</label>
-            <input type="text" id="filterFactSearch" placeholder="Escribe factura, orden, cliente, vendedor o BL..." oninput="renderFacturas()">
+          <div class="form-group">
+            <label style="font-size:0.74rem;">Búsqueda Rápida (Factura, Orden, BL...)</label>
+            <input type="text" id="filterFactSearch" placeholder="Buscar factura, orden, cliente, BL..." oninput="renderFacturas()">
           </div>
         </div>
       </div>
@@ -2021,10 +2033,12 @@
   }
 
   function quitarUrlNube() {
-    localStorage.removeItem('autoflex_cloud_url');
-    isSyncing = false;
-    setSyncStatus('Modo Local (URL desconectada)', '#cbd5e1');
-    alert('Se quitó la URL de la nube. Ahora estás trabajando en Modo Local.');
+    requireAlwaysPassword(() => {
+      localStorage.removeItem('autoflex_cloud_url');
+      isSyncing = false;
+      setSyncStatus('Modo Local (URL desconectada)', '#cbd5e1');
+      alert('Se quitó la URL de la nube. Ahora estás trabajando en Modo Local.');
+    }, 'Ingresa la contraseña de seguridad para desconectar la URL de la nube.');
   }
 
   function configurarUrlNube() {
@@ -3653,7 +3667,7 @@
       const fechaVenc = normalizeDateValue(pick('fechavencimiento', 'vencimiento', 'duedate'));
       const fechaCobroCom = normalizeFechaCobroCom(pick('fechacobrocomision', 'fechacobrocom', 'mescobro'));
       const estadoComRaw = String(pick('estadocomision', 'estadocom')).trim().toUpperCase();
-      const estadoCom = estadoComRaw.includes('COBRAD') ? 'COBRADA' : 'PENDIENTE';
+      const estadoCom = estadoComRaw.includes('COBRAD') ? 'COBRADA' : (estadoComRaw.includes('ENVIAR') ? 'POR_ENVIAR' : 'PENDIENTE');
       const contenedor = String(pick('contenedor', 'carga', 'container')).trim();
       const bl = String(pick('bl', 'blawb', 'awb')).trim();
       const eta = normalizeDateValue(pick('eta', 'arribo'));
@@ -4181,9 +4195,13 @@
   }
 
   function deleteConfirmacion(id) {
-    if (!confirm('¿Eliminar esta confirmación?')) return;
-    state.confirmaciones = state.confirmaciones.filter(c => c.id !== id);
-    saveState();
+    const c = state.confirmaciones.find(x => x.id === id);
+    const label = c ? (c.orden || c.salesNote || id) : id;
+    requireAlwaysPassword(() => {
+      if (!confirm(`⚠️ ¿Eliminar permanentemente la confirmación "${label}"?`)) return;
+      state.confirmaciones = state.confirmaciones.filter(x => x.id !== id);
+      saveState();
+    }, `Ingresa la contraseña de seguridad para eliminar la confirmación ${label}.`);
   }
 
   function goToFacturar(confId) {
@@ -4800,9 +4818,13 @@
   }
 
   function deleteFactura(id) {
-    if (!confirm('¿Eliminar esta factura?')) return;
-    state.facturas = state.facturas.filter(f => f.id !== id);
-    saveState();
+    const f = state.facturas.find(x => x.id === id);
+    const label = f ? (f.numero || id) : id;
+    requireAlwaysPassword(() => {
+      if (!confirm(`⚠️ ¿Eliminar permanentemente la factura "${label}"?`)) return;
+      state.facturas = state.facturas.filter(x => x.id !== id);
+      saveState();
+    }, `Ingresa la contraseña de seguridad para eliminar la factura ${label}.`);
   }
 
   function toggleEstadoComision(factId) {
@@ -4967,17 +4989,45 @@
     }
   }
 
+  let lastFilteredFacturas = [];
+
+  function getNormalizedEstadoCom(f) {
+    const raw = (f.estadoCom || 'PENDIENTE').trim().toUpperCase();
+    if (raw === 'COBRADA') return 'COBRADA';
+    if (raw === 'POR_ENVIAR' || raw === 'POR ENVIAR') return 'POR_ENVIAR';
+    return 'PENDIENTE';
+  }
+
+  function getEstadoComLabel(f) {
+    const est = getNormalizedEstadoCom(f);
+    if (est === 'COBRADA') return 'Cobrada';
+    if (est === 'POR_ENVIAR') return 'Por enviar';
+    return 'Por Cobrar';
+  }
+
+  function setFacturaEstadoComInline(factId, newEstado) {
+    const f = state.facturas.find(x => x.id === factId);
+    if (!f) return;
+    f.estadoCom = newEstado;
+    if (newEstado === 'COBRADA' && !f.fechaCobroCom) {
+      f.fechaCobroCom = normalizeFechaCobroCom(new Date().toISOString().slice(0, 10));
+    }
+    saveState();
+  }
+
   function renderFacturas() {
     const expFilter = (document.getElementById('filterFactExportador').value || '').trim().toUpperCase();
     const cliFilter = (document.getElementById('filterFactCliente').value || '').trim().toUpperCase();
     const marFilter = (document.getElementById('filterFactMarca').value || '').trim().toUpperCase();
     const prodFilter = (document.getElementById('filterFactProducto').value || '').trim().toUpperCase();
     const fccFilter = (document.getElementById('filterFactFechaCobroCom').value || '').trim();
+    const estComFilter = (document.getElementById('filterFactEstadoCom')?.value || '').trim().toUpperCase();
     const q = document.getElementById('filterFactSearch').value.toLowerCase();
     const saldoFilter = document.getElementById('filterFactSaldo').value;
     const tbody = document.getElementById('factTableBody');
     tbody.innerHTML = '';
 
+    lastFilteredFacturas = [];
     let filteredFactCount = 0;
     let filteredFactTotal = 0;
     let filteredFactComTotal = 0;
@@ -4989,6 +5039,8 @@
       if (prodFilter && (f.mercaderia || '').trim().toUpperCase() !== prodFilter) return;
       const fccShort = formatFechaCobroComShort(f.fechaCobroCom);
       if (fccFilter && fccShort !== fccFilter) return;
+      const normEstCom = getNormalizedEstadoCom(f);
+      if (estComFilter && normEstCom !== estComFilter) return;
       const conf = state.confirmaciones.find(c => c.id === f.confId);
       const refLabel = conf
         ? `${conf.orden || conf.proforma || ''}${conf.salesNote ? ' / ' + conf.salesNote : ''}`
@@ -5005,10 +5057,19 @@
       if (saldoFilter === 'CON_SALDO' && saldoVal <= 0.009) return;
       if (saldoFilter === 'PAGADA' && saldoVal > 0.009) return;
 
-      const cobrada = isFacturaComCobrada(f);
-      const estadoComBadge = cobrada
-        ? '<span class="badge badge-complete">Cobrada</span>'
-        : '<span class="badge badge-pending">Por Cobrar</span>';
+      const estComColors = {
+        POR_ENVIAR: 'background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;',
+        PENDIENTE: 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;',
+        COBRADA: 'background:#dcfce7; color:#166534; border:1px solid #86efac;'
+      };
+      const estadoComBadge = `
+        <select onchange="setFacturaEstadoComInline('${f.id}', this.value)"
+                style="padding:4px 8px; border-radius:999px; font-size:0.74rem; font-weight:700; cursor:pointer; outline:none; ${estComColors[normEstCom] || estComColors.PENDIENTE}">
+          <option value="POR_ENVIAR" ${normEstCom === 'POR_ENVIAR' ? 'selected' : ''}>📤 Por enviar</option>
+          <option value="PENDIENTE" ${normEstCom === 'PENDIENTE' ? 'selected' : ''}>⏳ Por Cobrar</option>
+          <option value="COBRADA" ${normEstCom === 'COBRADA' ? 'selected' : ''}>✅ Cobrada</option>
+        </select>
+      `;
 
       const saldoStyle = saldoVal > 0.009
         ? 'color:var(--danger); font-weight:700;'
@@ -5092,6 +5153,7 @@
         </td>
       `;
       tbody.appendChild(tr);
+      lastFilteredFacturas.push(f);
       filteredFactCount++;
       filteredFactTotal += (Number(f.monto) || 0);
       filteredFactComTotal += (Number(f.comUsd) || 0);
@@ -6319,6 +6381,7 @@
     document.getElementById('filterFactMarca').value = '';
     document.getElementById('filterFactProducto').value = '';
     document.getElementById('filterFactFechaCobroCom').value = '';
+    if (document.getElementById('filterFactEstadoCom')) document.getElementById('filterFactEstadoCom').value = '';
     document.getElementById('filterFactSaldo').value = '';
     document.getElementById('filterFactSearch').value = '';
     populateFactSearchSelects();
@@ -6706,7 +6769,7 @@
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0,
           formatFechaCobroComShort(f.fechaCobroCom) || '',
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+          getEstadoComLabel(f),
           f.fechaEmbarque || f.etd || '',
           f.credito !== undefined && f.credito !== '' ? Number(f.credito) : '',
           f.fechaVencimiento || '',
@@ -6756,7 +6819,7 @@
           Number(f.comUsd) || 0,
           f.fechaVencimiento || '',
           getFacturaVencimientoStatus(f).label,
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+          getEstadoComLabel(f)
         ];
       });
       const wsAll = buildStyledExcelSheet(
@@ -6797,7 +6860,7 @@
             Number(f.comUsd) || 0,
             f.fechaVencimiento || '',
             getFacturaVencimientoStatus(f).label,
-            isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+            getEstadoComLabel(f)
           ];
         });
         const wsExp = buildStyledExcelSheet(
@@ -7016,7 +7079,7 @@
           f.fechaEmbarque || f.etd || '',
           f.fechaVencimiento || '',
           formatFechaCobroComShort(f.fechaCobroCom) || '',
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar',
+          getEstadoComLabel(f),
           Number(f.comPct) || 0,
           Number(f.comUsd) || 0
         ];
@@ -7161,7 +7224,7 @@
           parseFloat((baseCom * 0.03).toFixed(2)),
           parseFloat((baseCom * 0.10).toFixed(2)),
           parseFloat((baseCom * 0.02).toFixed(2)),
-          isFacturaComCobrada(f) ? 'Cobrada' : 'Por Cobrar'
+          getEstadoComLabel(f)
         ]);
       });
     });
@@ -7194,20 +7257,23 @@
   function importJSON(e) {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      try {
-        const parsed = JSON.parse(ev.target.result);
-        if (parsed.confirmaciones && parsed.facturas) {
-          state = parsed;
-          saveState();
-          alert('Respaldo restaurado correctamente.');
+    e.target.value = '';
+    requireAlwaysPassword(() => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.confirmaciones && parsed.facturas) {
+            state = parsed;
+            saveState();
+            alert('Respaldo restaurado correctamente.');
+          }
+        } catch (err) {
+          alert('Error al leer el archivo JSON.');
         }
-      } catch (err) {
-        alert('Error al leer el archivo JSON.');
-      }
-    };
-    reader.readAsText(file);
+      };
+      reader.readAsText(file);
+    }, 'Ingresa la contraseña de seguridad para restaurar un respaldo JSON (sobrescribe los datos actuales).');
   }
 
   function vaciarConfirmaciones() {
@@ -7416,6 +7482,690 @@
       syncFromCloud(false);
     }
   }, 45000);
+
+  // =========================================================================
+  // GENERADOR DE FACTURA DE COMISIÓN (EXCEL CON LOGO + PDF CON LOGO AZUL)
+  // =========================================================================
+  const AUTOFLEX_LOGO_DATA_URI = "data:image/png;base64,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";
+
+  function getCommissionInvoiceSourceList() {
+    // Si hay facturas filtradas en la vista actual (por ej. agrupadas en "Por enviar" + Exportador), usar esas
+    if (Array.isArray(lastFilteredFacturas) && lastFilteredFacturas.length > 0) {
+      return lastFilteredFacturas;
+    }
+    const porEnviar = state.facturas.filter(f => getNormalizedEstadoCom(f) === 'POR_ENVIAR');
+    if (porEnviar.length > 0) return porEnviar;
+    return state.facturas;
+  }
+
+  function abrirModalFacturaComision() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) {
+      alert('No hay facturas seleccionadas o filtradas para generar la Factura de Comisión.');
+      return;
+    }
+
+    const hoy = new Date().toISOString().slice(0, 10);
+    const exporters = [...new Set(list.map(f => (f.exportador || '').trim().toUpperCase()).filter(Boolean))];
+    const mainExp = exporters.length === 1 ? exporters[0] : (exporters.join(' / ') || 'EXPORTADOR');
+    const clientes = [...new Set(list.map(f => (f.cliente || '').trim().toUpperCase()).filter(Boolean))];
+    const mainCli = clientes.length === 1 ? clientes[0] : 'VARIOS CLIENTES';
+    const periodos = [...new Set(list.map(f => formatFechaCobroComShort(f.fechaCobroCom)).filter(Boolean))];
+    const periodoStr = periodos.join(', ') || formatFechaCobroComShort(hoy);
+
+    // Sugerir N° de Invoice de Comisión correlativo
+    const nextSeq = String(state.facturas.filter(f => getNormalizedEstadoCom(f) === 'COBRADA').length + 1).padStart(3, '0');
+    document.getElementById('comInvNumber').value = `AU-COM-${hoy.slice(2, 4)}-${nextSeq}`;
+    document.getElementById('comInvDate').value = hoy;
+    document.getElementById('comInvExporter').value = mainExp;
+    document.getElementById('comInvExporterAddress').value = 'ATTN: ACCOUNTS PAYABLE / EXPORT DEPARTMENT';
+    document.getElementById('comInvReference').value = `COMMISSION STATEMENT — PERIOD ${periodoStr} (${mainCli})`;
+    document.getElementById('comInvBankDetails').value = [
+      'BENEFICIARY: AUTOFLEX S.A.',
+      'BANK / ACCOUNT: WIRE TRANSFER IN USD (AS PER STANDING INSTRUCTIONS)'
+    ].join('\n');
+
+    renderComInvPreviewTable(list);
+    document.getElementById('facturaComisionModal').classList.add('open');
+  }
+
+  function cerrarModalFacturaComision() {
+    document.getElementById('facturaComisionModal').classList.remove('open');
+  }
+
+  function buildCommissionInvoiceRows(list) {
+    return list.map((f, idx) => {
+      const conf = state.confirmaciones.find(c => c.id === f.confId);
+      const ordenRef = conf
+        ? (conf.orden || conf.proforma || f.pedidoRef || '-')
+        : (f.pedidoRef || '-');
+      const baseNeto = f.comDescontarNc
+        ? Math.max(0, (Number(f.monto) || 0) - (Number(f.notaCredito) || 0))
+        : (Number(f.monto) || 0);
+      const pctLabel = f.comPctLabel || ((Number(f.comPct) || 0).toFixed(2) + '%');
+      const comUsd = Number(f.comUsd) || 0;
+      return {
+        item: idx + 1,
+        fechaFact: f.fecha || '-',
+        facturaNo: f.numero || '-',
+        ordenRef: ordenRef,
+        cliente: f.cliente || '-',
+        marcaMerc: `${f.marca || ''} - ${f.mercaderia || ''}`.replace(/^ - | - $/g, '') || '-',
+        montoFact: Number(f.monto) || 0,
+        notaCred: Number(f.notaCredito) || 0,
+        baseCom: baseNeto,
+        pctLabel: pctLabel,
+        comUsd: comUsd
+      };
+    });
+  }
+
+  function renderComInvPreviewTable(list) {
+    const rows = buildCommissionInvoiceRows(list);
+    const tbody = document.getElementById('comInvPreviewBody');
+    tbody.innerHTML = '';
+    let totFact = 0;
+    let totBase = 0;
+    let totCom = 0;
+
+    rows.forEach(r => {
+      totFact += r.montoFact;
+      totBase += r.baseCom;
+      totCom += r.comUsd;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${r.item}</td>
+        <td>${r.fechaFact}</td>
+        <td><strong>${r.facturaNo}</strong></td>
+        <td>${r.ordenRef}</td>
+        <td>${r.cliente}</td>
+        <td>${r.marcaMerc}</td>
+        <td class="num">${fmtMoney(r.baseCom)}</td>
+        <td class="num">${r.pctLabel}</td>
+        <td class="num" style="font-weight:700; color:#1e3a8a;">${fmtMoney(r.comUsd)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('comInvTotalsSummary').innerHTML = `
+      <span>Ítems incluidos: <strong>${rows.length}</strong></span>
+      <span>Base Facturada Total: <strong>${fmtMoney(totBase)}</strong></span>
+      <span style="font-size:1rem; color:#1e3a8a; background:#dbeafe; padding:4px 12px; border-radius:8px;">TOTAL COMISIÓN A COBRAR: <strong>${fmtMoney(totCom)} USD</strong></span>
+    `;
+  }
+
+  function marcarComisionesComoPorCobrar() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) return;
+    let changed = 0;
+    list.forEach(f => {
+      if (getNormalizedEstadoCom(f) === 'POR_ENVIAR') {
+        f.estadoCom = 'PENDIENTE';
+        changed++;
+      }
+    });
+    if (changed > 0) {
+      saveState();
+      alert(`✓ Se actualizaron ${changed} factura(s) de "Por enviar" a "Por Cobrar".`);
+    } else {
+      alert('Las facturas seleccionadas ya estaban marcadas como "Por Cobrar" o "Cobrada".');
+    }
+  }
+
+  async function descargarFacturaComisionExcel() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) return;
+
+    const invNo = (document.getElementById('comInvNumber').value || 'AU-COM-001').trim();
+    const invDate = (document.getElementById('comInvDate').value || new Date().toISOString().slice(0, 10)).trim();
+    const exporterName = (document.getElementById('comInvExporter').value || '').trim().toUpperCase();
+    const exporterAddr = (document.getElementById('comInvExporterAddress').value || '').trim();
+    const refText = (document.getElementById('comInvReference').value || '').trim();
+    const bankText = (document.getElementById('comInvBankDetails').value || '').trim();
+    const rowsData = buildCommissionInvoiceRows(list);
+
+    if (!window.ExcelJS) {
+      // Fallback con SheetJS si ExcelJS no cargó
+      const wb = XLSX.utils.book_new();
+      const aoa = [
+        ['AUTOFLEX S.A. — COMMISSION INVOICE'],
+        [`Invoice No.: ${invNo} | Date: ${invDate}`],
+        [`Bill To: ${exporterName} — ${exporterAddr}`],
+        [`Reference: ${refText}`],
+        [],
+        ['#', 'Invoice Date', 'Commercial Invoice No.', 'Order Ref.', 'Customer', 'Brand / Goods', 'Commissionable Base (USD)', 'Comm. %', 'Commission Due (USD)'],
+        ...rowsData.map(r => [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd])
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      XLSX.utils.book_append_sheet(wb, ws, 'Commission Invoice');
+      XLSX.writeFile(wb, `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`);
+      return;
+    }
+
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = 'AUTOFLEX S.A.';
+    workbook.created = new Date();
+    const ws = workbook.addWorksheet('Commission Invoice', {
+      views: [{ showGridLines: true }],
+      pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+    });
+
+    ws.columns = [
+      { width: 7 },
+      { width: 14 },
+      { width: 22 },
+      { width: 16 },
+      { width: 20 },
+      { width: 28 },
+      { width: 22 },
+      { width: 13 },
+      { width: 22 }
+    ];
+
+    // Insertar Logo de AUTOFLEX en la esquina superior izquierda (A1:B3)
+    try {
+      const base64Clean = AUTOFLEX_LOGO_DATA_URI.split(',')[1];
+      const imageId = workbook.addImage({
+        base64: base64Clean,
+        extension: 'png'
+      });
+      ws.addImage(imageId, {
+        tl: { col: 0.15, row: 0.2 },
+        ext: { width: 148, height: 62 }
+      });
+    } catch (e) {
+      console.warn('No se pudo incrustar imagen en ExcelJS:', e);
+    }
+
+    // Encabezado corporativo azul marino (Filas 1-3)
+    ws.getRow(1).height = 26;
+    ws.getRow(2).height = 20;
+    ws.getRow(3).height = 20;
+
+    ws.mergeCells('C1:I1');
+    const c1 = ws.getCell('C1');
+    c1.value = 'AUTOFLEX S.A. — COMMISSION INVOICE / DEBIT NOTE';
+    c1.font = { name: 'Calibri', size: 16, bold: true, color: { argb: 'FFFFFFFF' } };
+    c1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+    c1.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+
+    ws.mergeCells('C2:I2');
+    const c2 = ws.getCell('C2');
+    c2.value = 'INTERNATIONAL SALES AGENTS • GUAYAQUIL, ECUADOR';
+    c2.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFDBEAFE' } };
+    c2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E40AF' } };
+    c2.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+
+    ws.mergeCells('C3:I3');
+    const c3 = ws.getCell('C3');
+    c3.value = `INVOICE NO.: ${invNo}    |    DATE: ${invDate}`;
+    c3.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+    c3.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+    c3.alignment = { vertical: 'middle', horizontal: 'right', indent: 1 };
+
+    // Bloque de datos del Exportador (Filas 5-7)
+    ws.getRow(4).height = 10;
+    ws.mergeCells('A5:F5');
+    ws.getCell('A5').value = `BILL TO (EXPORTER / SUPPLIER): ${exporterName}`;
+    ws.getCell('A5').font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+    ws.getCell('A5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+
+    ws.mergeCells('G5:I5');
+    ws.getCell('G5').value = 'CURRENCY: USD ($)';
+    ws.getCell('G5').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E3A8A' } };
+    ws.getCell('G5').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+    ws.getCell('G5').alignment = { horizontal: 'right' };
+
+    ws.mergeCells('A6:I6');
+    ws.getCell('A6').value = exporterAddr;
+    ws.getCell('A6').font = { name: 'Calibri', size: 10, color: { argb: 'FF334155' } };
+
+    ws.mergeCells('A7:I7');
+    ws.getCell('A7').value = `REFERENCE: ${refText}`;
+    ws.getCell('A7').font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E40AF' } };
+
+    ws.getRow(8).height = 10;
+
+    // Encabezados de tabla (Fila 9)
+    const headerRow = ws.getRow(9);
+    headerRow.height = 26;
+    const headers = [
+      'ITEM',
+      'INV. DATE',
+      'COMMERCIAL INVOICE',
+      'ORDER REF.',
+      'CUSTOMER',
+      'BRAND / DESCRIPTION',
+      'BASE AMOUNT (USD)',
+      'COMM. %',
+      'COMMISSION DUE (USD)'
+    ];
+    headers.forEach((h, i) => {
+      const cell = headerRow.getCell(i + 1);
+      cell.value = h;
+      cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      cell.alignment = { vertical: 'middle', horizontal: i >= 6 ? 'right' : (i === 0 ? 'center' : 'left'), wrapText: true };
+      cell.border = {
+        top: { style: 'thin', color: { argb: 'FF1E3A8A' } },
+        bottom: { style: 'medium', color: { argb: 'FF1E3A8A' } },
+        left: { style: 'thin', color: { argb: 'FF93C5FD' } },
+        right: { style: 'thin', color: { argb: 'FF93C5FD' } }
+      };
+    });
+
+    // Filas de detalle
+    let currentRowIdx = 10;
+    const firstDataRow = 10;
+    rowsData.forEach((r, idx) => {
+      const row = ws.getRow(currentRowIdx);
+      row.height = 21;
+      const vals = [r.item, r.fechaFact, r.facturaNo, r.ordenRef, r.cliente, r.marcaMerc, r.baseCom, r.pctLabel, r.comUsd];
+      const isEven = idx % 2 === 1;
+      vals.forEach((v, cIdx) => {
+        const cell = row.getCell(cIdx + 1);
+        cell.value = v;
+        cell.font = {
+          name: 'Calibri',
+          size: 10,
+          bold: cIdx === 2 || cIdx === 8,
+          color: { argb: cIdx === 8 ? 'FF1E3A8A' : 'FF0F172A' }
+        };
+        if (isEven) {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+        }
+        cell.alignment = {
+          vertical: 'middle',
+          horizontal: (cIdx === 6 || cIdx === 8) ? 'right' : ((cIdx === 0 || cIdx === 1 || cIdx === 7) ? 'center' : 'left')
+        };
+        if (cIdx === 6 || cIdx === 8) {
+          cell.numFmt = '$#,##0.00';
+        }
+        cell.border = {
+          top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+          left: { style: 'thin', color: { argb: 'FFE2E8F0' } },
+          right: { style: 'thin', color: { argb: 'FFE2E8F0' } }
+        };
+      });
+      currentRowIdx++;
+    });
+    const lastDataRow = currentRowIdx - 1;
+
+    // Fila de TOTALES
+    const totRow = ws.getRow(currentRowIdx);
+    totRow.height = 26;
+    ws.mergeCells(`A${currentRowIdx}:F${currentRowIdx}`);
+    totRow.getCell(1).value = `TOTAL COMMISSION PAYABLE (${rowsData.length} INVOICE${rowsData.length === 1 ? '' : 'S'})`;
+    totRow.getCell(1).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+    totRow.getCell(1).alignment = { vertical: 'middle', horizontal: 'right' };
+
+    totRow.getCell(7).value = { formula: `SUM(G${firstDataRow}:G${lastDataRow})` };
+    totRow.getCell(7).numFmt = '$#,##0.00';
+    totRow.getCell(7).font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+    totRow.getCell(7).alignment = { vertical: 'middle', horizontal: 'right' };
+
+    totRow.getCell(9).value = { formula: `SUM(I${firstDataRow}:I${lastDataRow})` };
+    totRow.getCell(9).numFmt = '$#,##0.00';
+    totRow.getCell(9).font = { name: 'Calibri', size: 12, bold: true, color: { argb: 'FFFFFFFF' } };
+    totRow.getCell(9).alignment = { vertical: 'middle', horizontal: 'right' };
+
+    for (let c = 1; c <= 9; c++) {
+      const cell = totRow.getCell(c);
+      if (c === 9) {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+      } else {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
+      }
+      cell.border = {
+        top: { style: 'medium', color: { argb: 'FF1E3A8A' } },
+        bottom: { style: 'double', color: { argb: 'FF1E3A8A' } }
+      };
+    }
+
+    // Instrucciones Bancarias / Pie de firma
+    const bankRowIdx = currentRowIdx + 2;
+    ws.mergeCells(`A${bankRowIdx}:I${bankRowIdx}`);
+    ws.getCell(`A${bankRowIdx}`).value = 'REMITTANCE / BANKING INSTRUCTIONS:';
+    ws.getCell(`A${bankRowIdx}`).font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF1E3A8A' } };
+
+    ws.mergeCells(`A${bankRowIdx + 1}:I${bankRowIdx + 2}`);
+    const bCell = ws.getCell(`A${bankRowIdx + 1}`);
+    bCell.value = bankText;
+    bCell.font = { name: 'Calibri', size: 9.5, color: { argb: 'FF334155' } };
+    bCell.alignment = { vertical: 'top', wrapText: true };
+    ws.getRow(bankRowIdx + 1).height = 28;
+
+    const buffer = await workbook.xlsx.writeBuffer();
+    const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `FACTURA_COMISION_${invNo.replace(/[^A-Za-z0-9_-]/g, '_')}.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  function descargarFacturaComisionPDF() {
+    const list = getCommissionInvoiceSourceList();
+    if (!list || list.length === 0) return;
+
+    const invNo = (document.getElementById('comInvNumber').value || 'AU-COM-001').trim();
+    const invDate = (document.getElementById('comInvDate').value || new Date().toISOString().slice(0, 10)).trim();
+    const exporterName = (document.getElementById('comInvExporter').value || '').trim().toUpperCase();
+    const exporterAddr = (document.getElementById('comInvExporterAddress').value || '').trim();
+    const refText = (document.getElementById('comInvReference').value || '').trim();
+    const bankText = (document.getElementById('comInvBankDetails').value || '').trim().replace(/\n/g, '<br>');
+    const rowsData = buildCommissionInvoiceRows(list);
+
+    let totBase = 0;
+    let totCom = 0;
+    const rowsHtml = rowsData.map(r => {
+      totBase += r.baseCom;
+      totCom += r.comUsd;
+      return `
+        <tr>
+          <td style="text-align:center;">${r.item}</td>
+          <td style="text-align:center;">${r.fechaFact}</td>
+          <td><strong>${r.facturaNo}</strong></td>
+          <td>${r.ordenRef}</td>
+          <td>${r.cliente}</td>
+          <td>${r.marcaMerc}</td>
+          <td style="text-align:right;">${fmtMoney(r.baseCom)}</td>
+          <td style="text-align:center;">${r.pctLabel}</td>
+          <td style="text-align:right; font-weight:700; color:#1e3a8a;">${fmtMoney(r.comUsd)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const printWin = window.open('', '_blank', 'width=1020,height=820');
+    if (!printWin) {
+      alert('Tu navegador bloqueó la ventana emergente. Permite ventanas emergentes para generar el PDF.');
+      return;
+    }
+
+    printWin.document.write(`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Factura de Comisión ${invNo} — AUTOFLEX S.A.</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 20px; color: #0f172a; background: #ffffff; }
+    .doc-wrap { max-width: 1050px; margin: 0 auto; border: 1.5px solid #1e3a8a; border-radius: 12px; overflow: hidden; }
+    .doc-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-box {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+    .logo-box img { height: 52px; width: auto; display: block; }
+    .doc-title-area { text-align: right; }
+    .doc-title-area h1 { margin: 0; font-size: 21px; letter-spacing: 0.6px; }
+    .doc-title-area p { margin: 4px 0 0; font-size: 11px; color: #dbeafe; font-weight: 600; }
+    .inv-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+      padding: 16px 24px;
+      background: #eff6ff;
+      border-bottom: 1.5px solid #bfdbfe;
+    }
+    .meta-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .meta-label { font-size: 10px; text-transform: uppercase; font-weight: 700; color: #2563eb; letter-spacing: 0.4px; }
+    .meta-val { font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 3px; }
+    .meta-sub { font-size: 11px; color: #475569; margin-top: 2px; }
+    .tbl-wrap { padding: 16px 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 9px 8px;
+      text-align: left;
+      font-weight: 700;
+      border: 1px solid #1e3a8a;
+    }
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #cbd5e1;
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .tot-row td {
+      background: #dbeafe !important;
+      border-top: 2px solid #1e3a8a;
+      border-bottom: 2px solid #1e3a8a;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 10px 8px;
+    }
+    .tot-due {
+      background: #1e3a8a !important;
+      color: #ffffff !important;
+      font-size: 13.5px !important;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      padding: 12px 24px 22px;
+      align-items: end;
+    }
+    .bank-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .sign-box {
+      text-align: center;
+      padding-top: 28px;
+    }
+    .sign-line {
+      border-top: 1.5px solid #1e3a8a;
+      padding-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .no-print-bar {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .print-btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      .no-print-bar { display: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
+  </div>
+  <div class="doc-wrap">
+    <div class="doc-header">
+      <div class="logo-box">
+        <img src="${AUTOFLEX_LOGO_DATA_URI}" alt="AUTOFLEX S.A.">
+      </div>
+      <div class="doc-title-area">
+        <h1>COMMISSION INVOICE / DEBIT NOTE</h1>
+        <p>AUTOFLEX S.A. — INTERNATIONAL SALES AGENTS • GUAYAQUIL, ECUADOR</p>
+        <div class="inv-badge">INVOICE NO.: ${invNo} &nbsp;|&nbsp; DATE: ${invDate}</div>
+      </div>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Bill To (Exporter / Supplier)</div>
+        <div class="meta-val">${exporterName}</div>
+        <div class="meta-sub">${exporterAddr}</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Statement Reference &amp; Currency</div>
+        <div class="meta-val">${refText}</div>
+        <div class="meta-sub">Currency: <strong>USD (United States Dollars)</strong></div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:center; width:42px;">#</th>
+            <th style="text-align:center;">Inv. Date</th>
+            <th>Commercial Invoice</th>
+            <th>Order Ref.</th>
+            <th>Customer</th>
+            <th>Brand / Goods</th>
+            <th style="text-align:right;">Base Amount (USD)</th>
+            <th style="text-align:center;">Comm. %</th>
+            <th style="text-align:right;">Commission Due (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          <tr class="tot-row">
+            <td colspan="6" style="text-align:right; color:#1e3a8a;">TOTAL COMMISSION PAYABLE (${rowsData.length} INVOICE${rowsData.length === 1 ? '' : 'S'})</td>
+            <td style="text-align:right;">${fmtMoney(totBase)}</td>
+            <td style="text-align:center;">—</td>
+            <td class="tot-due" style="text-align:right;">${fmtMoney(totCom)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-grid">
+      <div class="bank-box">
+        <strong style="color:#1e3a8a;">REMITTANCE / BANKING INSTRUCTIONS:</strong><br>
+        ${bankText}
+      </div>
+      <div class="sign-box">
+        <div class="sign-line">AUTOFLEX S.A.<br><span style="font-weight:400; color:#475569;">Authorized Signature</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.onload = function() { setTimeout(function() { window.print(); }, 350); };
+  <\/script>
+
+<!-- MODAL CREAR FACTURA DE COMISIÓN -->
+<div id="facturaComisionModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalFacturaComision()">
+  <div class="modal-box" style="max-width:960px; width:100%; max-height:92vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; background:linear-gradient(135deg,#0f172a,#1e3a8a); color:white; padding:14px 18px; border-radius:10px; margin-bottom:14px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div style="background:#ffffff; padding:5px 10px; border-radius:8px;">
+          <img src="data:image/png;base64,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" alt="AUTOFLEX" style="height:36px; width:auto; display:block;">
+        </div>
+        <div>
+          <h3 style="margin:0; color:#ffffff; font-size:1.05rem;">🧾 Factura de Comisión — AUTOFLEX S.A.</h3>
+          <p style="margin:2px 0 0; color:#dbeafe; font-size:0.78rem;">Genera y descarga la factura de cobro de comisiones en Excel o PDF con formato corporativo azul.</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="cerrarModalFacturaComision()">✕ Cerrar</button>
+    </div>
+
+    <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div class="form-group">
+        <label>N.º Factura de Comisión</label>
+        <input type="text" id="comInvNumber" placeholder="Ej. AU-COM-27-001">
+      </div>
+      <div class="form-group">
+        <label>Fecha de Emisión</label>
+        <input type="date" id="comInvDate">
+      </div>
+      <div class="form-group">
+        <label>Exportador / Fábrica (Bill To)</label>
+        <input type="text" id="comInvExporter">
+      </div>
+      <div class="form-group">
+        <label>Atención / Departamento</label>
+        <input type="text" id="comInvExporterAddress" value="ATTN: ACCOUNTS PAYABLE">
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Referencia / Concepto</label>
+        <input type="text" id="comInvReference">
+      </div>
+      <div class="form-group" style="grid-column: 1 / -1;">
+        <label>Instrucciones Bancarias / Notas</label>
+        <textarea id="comInvBankDetails" style="min-height:60px;"></textarea>
+      </div>
+    </div>
+
+    <div id="comInvTotalsSummary" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#eff6ff; border:1px solid #93c5fd; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:0.84rem;"></div>
+
+    <div class="table-wrap" style="max-height:280px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>N.º Factura</th>
+            <th>Orden</th>
+            <th>Cliente</th>
+            <th>Marca / Mercadería</th>
+            <th class="num">Base (USD)</th>
+            <th class="num">% Com.</th>
+            <th class="num">Comisión (USD)</th>
+          </tr>
+        </thead>
+        <tbody id="comInvPreviewBody"></tbody>
+      </table>
+    </div>
+
+    <div class="modal-actions" style="justify-content:space-between; align-items:center;">
+      <button type="button" class="btn btn-warn btn-sm" title="Cambia el estado de las facturas 'Por enviar' incluidas a 'Por Cobrar'" onclick="marcarComisionesComoPorCobrar()">✓ Marcar como "Por Cobrar" (Enviadas)</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-success" onclick="descargarFacturaComisionExcel()">📊 Descargar Excel (.xlsx)</button>
+        <button type="button" class="btn btn-primary" onclick="descargarFacturaComisionPDF()">📄 Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>`);
+    printWin.document.close();
+  }
+
 </script>
 <!-- MODAL AVISAR A CLIENTE -->
 <div id="avisoClienteModal" class="modal-overlay" onclick="if(event.target===this) cerrarModalAviso()">
